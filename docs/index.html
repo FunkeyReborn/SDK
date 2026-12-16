@@ -1,1 +1,413 @@
-<html><div><a>HELOOOOOOO</a></div></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunkeyReborn ModSDK documentation</title>
+<style>
+:root{--bg:#0f1117;--side:#13151d;--card:#181b25;--line:#272b39;--text:#e7e9f3;--muted:#8b90a7;--accent:#8e7bff;--accent2:#6c5cff;--code:#0b0d13;--ok:#4cd99a;--bad:#ff5d6c;--warn:#ffc857}
+:root[data-theme=light]{--bg:#fafbff;--side:#f0f1f8;--card:#ffffff;--line:#dfe2ee;--text:#1c1f2e;--muted:#667088;--accent:#5b46f0;--accent2:#4a37d8;--code:#f2f3fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;display:flex}
+nav{position:fixed;inset:0 auto 0 0;width:280px;background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:20px 16px 40px}
+nav .brand{font-weight:800;font-size:18px;letter-spacing:.2px}nav .brand span{color:var(--accent)}
+nav .ver{color:var(--muted);font-size:12px;margin-bottom:14px}
+nav input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin-bottom:10px;font:inherit;font-size:13px}
+nav h4{margin:16px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+nav a{display:block;padding:4px 10px;border-radius:6px;color:var(--text);text-decoration:none;font-size:13.5px}
+nav a:hover{background:var(--card)}nav a.on{background:var(--accent2);color:#fff}
+nav a code{font-size:12px}
+.tg{position:absolute;top:16px;right:14px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;cursor:pointer;padding:2px 8px;font-size:12px}
+main{margin-left:280px;max-width:980px;padding:44px 56px 120px;width:100%}
+h1{font-size:34px;margin:0 0 6px}h2{font-size:25px;margin:56px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:34px 0 6px}h3 code{font-size:15px}
+p{margin:10px 0}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:17px;margin-bottom:22px}
+code{font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:1px 6px;border-radius:5px;border:1px solid var(--line)}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;line-height:1.5;margin:12px 0}
+pre code{background:none;border:0;padding:0;font-size:13px;display:block;white-space:pre}
+.cp{position:absolute;top:8px;right:8px;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+tr:last-child td{border-bottom:0}
+.note,.warn,.ok{border-left:3px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{border-color:var(--warn)}.ok{border-color:var(--ok)}
+.sig{font-family:Consolas,Menlo,monospace;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:8px;display:block;margin:6px 0;font-size:13px;color:var(--accent)}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card b{display:block;margin-bottom:4px}
+.k{background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.85em}
+.hl .t{color:#8e7bff}.c{color:#6a7390}.s{color:#4cd99a}.n{color:#ffb86c}
+footer{margin-top:80px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:900px){nav{position:static;width:100%;border:0}body{display:block}main{margin:0;padding:24px}}
+</style>
+</head>
+<body>
+<nav>
+  <button class="tg" id="tg">light / dark</button>
+  <div class="brand">Funkey<span>Reborn</span></div>
+  <div class="ver">ModSDK documentation &middot; ModAPI 1.0</div>
+  <input id="q" placeholder="Filter the menu...">
+  <div id="menu">
+  <h4>Start</h4>
+  <a href="#overview">Overview</a><a href="#quickstart">Quick start</a><a href="#architecture">How it works</a><a href="#first-mod">Your first mod</a>
+  <h4>Writing mods</h4>
+  <a href="#language">The language (modc)</a><a href="#anatomy">Anatomy of a mod</a><a href="#events">Events</a><a href="#hooks">Hooks</a><a href="#persistence">Saving settings</a><a href="#widescreen">Widescreen &amp; coordinates</a>
+  <h4>ModAPI reference</h4>
+  <a href="#api-core"><code>core</code> events &amp; hooks</a><a href="#api-user"><code>user</code> money, items, profile</a><a href="#api-draw"><code>draw</code> clips, text, input</a><a href="#api-misc"><code>misc</code> cursor, quality, mods</a>
+  <h4>UI toolkit</h4>
+  <a href="#ui-palette">Palette &amp; shapes</a><a href="#ui-widgets">Widgets</a><a href="#ui-layout">Group &amp; window</a><a href="#ui-icons">Icons</a>
+  <h4>Game internals</h4>
+  <a href="#profile">Profile XML</a><a href="#zones">Zones &amp; screens</a>
+  <h4>Tools</h4>
+  <a href="#build">build.py</a><a href="#bench">Test bench</a><a href="#ruffle">Ruffle launcher</a><a href="#rdf">RDF files</a><a href="#bundled">Bundled mods</a>
+  <h4>Reference</h4>
+  <a href="#gotchas">Gotchas</a><a href="#limits">Known limits</a><a href="#credits">Credits &amp; license</a>
+  </div>
+</nav>
+<main>
+
+<h1>FunkeyReborn ModSDK</h1>
+<p class="lead">Write small mods for U.B. Funkeys that run inside the game itself, with an API for the game's data and a UI toolkit.</p>
+
+<h2 id="overview">Overview</h2>
+<p>The SDK has three parts:</p>
+<div class="grid">
+<div class="card"><b>modc</b>A small compiler from a JavaScript-like language to Flash bytecode (ActionScript 2 actions). No Flash tooling needed.</div>
+<div class="card"><b>ModAPI + UI</b>A runtime injected into the game's <code>Main.swf</code>: events, hooks, helpers for money, items and the profile, and a UI toolkit (windows, buttons, sliders...).</div>
+<div class="card"><b>Mods</b>Each mod is a tiny SWF in <code>Game/mods/</code> listed in <code>mods.txt</code> and loaded at startup.</div>
+</div>
+<div class="note">This is a fan project, not affiliated with Mattel / Radica. It contains no game files: you patch <em>your own</em> copy of the game.</div>
+
+<h2 id="quickstart">Quick start</h2>
+<p>You need Python 3 (on Windows the <code>py</code> launcher is enough) and your own installation of U.B. Funkeys. The build tool only uses the Python standard library.</p>
+<pre><code>py ModSDK\tools\build.py "C:\path\to\UBFunkeys\Game"</code></pre>
+<ul>
+<li><code>Main.swf</code> is copied to <code>Main.swf.orig</code> the first time. It is <strong>always patched from that backup</strong>, so running the build again is safe.</li>
+<li>Every <code>ModSDK/mods/*.as</code> is compiled to <code>Game/mods/&lt;name&gt;.swf</code>.</li>
+<li>New mods are added to <code>Game/mods/mods.txt</code> (existing lines and order are kept).</li>
+<li>To uninstall: copy <code>Main.swf.orig</code> back over <code>Main.swf</code>.</li>
+</ul>
+<p>Start the game with OpenFK, the original executable or the <a href="#ruffle">Ruffle launcher</a>. Press <span class="k">F8</span> for the mod menu.</p>
+
+<h2 id="architecture">How it works</h2>
+<pre><code>build.py
+  Main.swf.orig  --patch-->  Main.swf       (bootstrap: core.as + ui_base.as + ui_widgets.as)
+  mods/*.as      --modc---->  Game/mods/*.swf + mods.txt
+
+At runtime
+  Main.swf starts  -> ModAPI is created right after the game's `User` object
+                   -> ModAPI reads mods/mods.txt, loads each mod SWF into its own clip under ModAPI.top
+                   -> emits "ready"; then "frame" every frame, "key" on key presses</code></pre>
+<p>Everything lives in <code>_global</code> (<code>ModAPI</code>, <code>UI</code>) and in the root movie, so mods can read and change the game's own objects (<code>_level0.User</code>, <code>_level0.screenMng_mc</code>...). The overlay clip <code>ModAPI.top</code> sits above the game (depth 9990000).</p>
+<div class="warn">Mods are part of the <strong>AS2</strong> movie. They are hidden while an AS3 minigame is on top.</div>
+
+<h2 id="first-mod">Your first mod</h2>
+<p>Create <code>ModSDK/mods/hello.as</code>:</p>
+<pre><code>var label = ModAPI.text(ModAPI.top, "hello_txt", 8, 570, 400, 20, "hello!", 12, 0x00FF88);
+
+ModAPI.on("key", function (code) {
+    if (code == 121) {                  // F10
+        ModAPI.addMoney(500);
+        label.text = "+500 coins";
+    }
+});
+
+ModAPI.register({ name: "hello", version: "1.0" });</code></pre>
+<p>Run <code>build.py</code> again, start the game and press <span class="k">F10</span>. Key codes are the standard Flash ones (F8 = 119, F9 = 120, F10 = 121, PageUp = 33, PageDown = 34).</p>
+
+<h2 id="language">The language (modc)</h2>
+<p>Mods are written in a JavaScript-like subset, compiled by <code>tools/modc.py</code> to Flash 5-style actions that run on Flash Player 8+.</p>
+<table>
+<tr><th>Supported</th><th>Not supported</th></tr>
+<tr><td><code>var</code>, functions (anonymous and named), <code>if / else</code>, <code>while</code>, <code>for(;;)</code>, <code>for (k in obj)</code>, <code>return</code>, blocks<br>
+<code>= += -= *= /= ++ --</code> (as statements), member / index / call / <code>new</code>, object and array literals, ternary<br>
+<code>&amp;&amp; || ! - typeof + - * / %</code>, <code>== != === !== &lt; &gt; &lt;= &gt;=</code><br>
+strings, numbers (incl. <code>0x</code>), <code>true false null undefined this</code>, <code>//</code> and <code>/* */</code> comments</td>
+<td><code>break</code>, <code>continue</code>, <code>try / catch</code>, <code>switch</code>, <code>class</code> (use prototypes), <code>getTimer()</code> (use <code>new Date().getTime()</code>)</td></tr>
+</table>
+<p>Practical consequences:</p>
+<ul>
+<li>Loops end with a condition: <code>while (i &lt; n &amp;&amp; !found) {...}</code> instead of <code>break</code>.</li>
+<li><code>i++</code> and <code>x += 1</code> must be statements, not parts of a bigger expression.</li>
+<li>Strings and numbers behave like in ActionScript 2 (loose typing, <code>Number()</code> for conversion).</li>
+</ul>
+<h3>Build-time placeholders</h3>
+<p><code>build.py</code> replaces a few tokens in mod sources with data tables: <code>@IDS@</code> (item ids), <code>@FUNKEYS@</code>, <code>@FKG@</code>, <code>@ZACC@</code>, <code>@MARTS@</code>. They are used by the bundled mod menu.</p>
+
+<h2 id="anatomy">Anatomy of a mod</h2>
+<p>A mod is just a script run once when its SWF is loaded. Typical structure:</p>
+<pre><code>// 1. state (global object named after the mod, so other mods can use it)
+_global.MyMod = {};
+MyMod.on = true;
+
+// 2. functions
+MyMod.tick = function () { /* runs every frame */ };
+
+// 3. wire up events
+ModAPI.on("frame", MyMod.tick);
+
+// 4. announce
+ModAPI.register({ name: "mymod", version: "1.0" });</code></pre>
+<p>Order in <code>mods.txt</code> is load order. Put a mod after the ones it depends on (for example, a mod that adds a page to the F8 menu comes after <code>cheatmenu.swf</code>).</p>
+
+<h2 id="events">Events</h2>
+<table>
+<tr><th>Event</th><th>Arguments</th><th>When</th></tr>
+<tr><td><code>ready</code></td><td>-</td><td>Once, after the bootstrap ran and the mod list started loading. Mods listed in <code>mods.txt</code> may still be loading.</td></tr>
+<tr><td><code>key</code></td><td><code>code</code></td><td>A key was pressed (<code>Key.getCode()</code>).</td></tr>
+<tr><td><code>frame</code></td><td>-</td><td>Every frame (the game runs at 30 fps).</td></tr>
+<tr><td><code>balance</code></td><td><code>amount, currency</code></td><td>The game called <code>User.setBalance</code> (coins or coconuts).</td></tr>
+<tr><td><code>wide</code></td><td>-</td><td>Emitted by the <code>widescreen</code> mod when the extra width changes. Read <code>ModAPI.ex</code>.</td></tr>
+</table>
+<p>You can create your own events: <code>ModAPI.emit("myevent", a, b)</code> calls every function registered with <code>ModAPI.on("myevent", fn)</code> (up to two arguments).</p>
+
+<h2 id="hooks">Hooks</h2>
+<p><code>ModAPI.hook(obj, "method", before, after)</code> wraps an existing method.</p>
+<pre><code>ModAPI.hook(_global.CUser.prototype, "setBalance",
+    function (self, n, cur) { /* before: runs first */ },
+    function (self, result, n, cur) { /* after: gets the return value */ });</code></pre>
+<ul>
+<li><code>before(self, a, b, c, d, e)</code> and <code>after(self, result, a, b, c, d, e)</code>; either can be <code>null</code>.</li>
+<li>Up to five arguments are forwarded. The original return value is returned.</li>
+<li>Returns <code>false</code> (and does nothing) if the method does not exist.</li>
+<li>Hooks cannot cancel the original call. To change behaviour, change the arguments' effect through your own state, or replace the method yourself and keep a reference to the original.</li>
+</ul>
+
+<h2 id="persistence">Saving settings</h2>
+<p>Use a Flash <code>SharedObject</code>, one per mod:</p>
+<pre><code>MyMod.save = function () {
+    var so = SharedObject.getLocal("modsdk_mymod");
+    so.data.volume = MyMod.volume;
+    so.flush();
+};
+MyMod.load = function () {
+    var so = SharedObject.getLocal("modsdk_mymod");
+    if (so.data.volume != undefined) { MyMod.volume = so.data.volume; }
+};</code></pre>
+<p>This is per machine / per player of the Flash plugin, not per game profile. To store something <em>inside the profile</em> (so it follows it and is saved with it), add your own node to <code>User.data_xml</code> and call <code>ModAPI.saveProfile()</code>. The <code>cribs</code> mod does this with a <code>&lt;modsdk-cribs&gt;</code> node. See <a href="#profile">Profile XML</a>.</p>
+
+<h2 id="widescreen">Widescreen &amp; coordinates</h2>
+<p>The game's stage is 800&times;600. With the <code>widescreen</code> mod on a wider window, <code>ModAPI.ex</code> is the extra width on <strong>each side</strong>, in stage pixels (0 when the window is close to 4:3). So the visible area is <code>x = -ModAPI.ex ... 800 + ModAPI.ex</code>.</p>
+<pre><code>// keep something glued to the left edge, also in widescreen
+ModAPI.on("frame", function () { box._x = 8 - ModAPI.ex; });</code></pre>
+<p>Zone containers can scroll, so an effect that must stay fixed on screen has to cancel the container's position: <code>layer._x = -container._x; layer._y = -container._y;</code> (this is how the <code>weather</code> mod works).</p>
+
+<h2 id="api-core">ModAPI: events &amp; hooks</h2>
+<h3><code>ModAPI.on(event, fn)</code></h3><span class="sig">ModAPI.on(ev:String, fn:Function)</span>
+<p>Register a listener. Several listeners per event are allowed, called in registration order.</p>
+<h3><code>ModAPI.emit(event, a, b)</code></h3><span class="sig">ModAPI.emit(ev:String, a, b)</span>
+<p>Call all listeners of <code>ev</code>.</p>
+<h3><code>ModAPI.hook(obj, name, before, after)</code></h3><span class="sig">ModAPI.hook(obj, name:String, before:Function, after:Function) : Boolean</span>
+<p>See <a href="#hooks">Hooks</a>.</p>
+<h3><code>ModAPI.log(text)</code></h3><span class="sig">ModAPI.log(s:String)</span>
+<p><code>trace()</code>s <code>[ModAPI] ...</code>. Visible in the Flash log (OpenFK with <code>-debug</code>) or the Ruffle log.</p>
+
+<h2 id="api-user">ModAPI: money, items, profile</h2>
+<table>
+<tr><th>Call</th><th>Description</th></tr>
+<tr><td><code>ModAPI.user()</code></td><td>The game's <code>CUser</code> object (<code>_level0.User</code>). May be missing on the login screen.</td></tr>
+<tr><td><code>ModAPI.getMoney()</code> / <code>setMoney(n)</code> / <code>addMoney(n)</code></td><td>Coins, applied live (HUD updates).</td></tr>
+<tr><td><code>ModAPI.getCoconuts()</code> / <code>setCoconuts(n)</code></td><td>Coconuts.</td></tr>
+<tr><td><code>ModAPI.giveItem(id)</code></td><td>Add an item to the profile's inventory.</td></tr>
+<tr><td><code>ModAPI.giveItems([ids])</code></td><td>Add several items, then save. Log out and back in to see them in the inventory.</td></tr>
+<tr><td><code>ModAPI.saveProfile()</code></td><td>Calls <code>User.forceSaveProfile()</code>: the host (OpenFK or the Ruffle launcher) writes <code>data/&lt;name&gt;/profile.rdf</code>.</td></tr>
+<tr><td><code>ModAPI.child(node, name)</code></td><td>First child XML node called <code>name</code>, or <code>null</code>. Use it to walk <code>User.data_xml</code>.</td></tr>
+</table>
+<pre><code>if (ModAPI.user()) {
+    ModAPI.setMoney(100000);
+    ModAPI.saveProfile();
+}</code></pre>
+
+<h2 id="api-draw">ModAPI: clips, text, input</h2>
+<p>Low-level drawing helpers. For nicer controls use the <a href="#ui-widgets">UI toolkit</a>.</p>
+<table>
+<tr><th>Call</th><th>Description</th></tr>
+<tr><td><code>ModAPI.top</code></td><td>Overlay clip above the game. Parent your UI here.</td></tr>
+<tr><td><code>ModAPI.newClip(parent, name, x, y)</code></td><td>Creates an empty clip at the next free depth (<code>ModAPI.depth</code> is a counter). Returns the clip.</td></tr>
+<tr><td><code>ModAPI.rect(mc, x, y, w, h, color, alpha)</code></td><td>Filled rectangle drawn into <code>mc</code>. <code>color</code> is <code>0xRRGGBB</code>, <code>alpha</code> 0-100.</td></tr>
+<tr><td><code>ModAPI.frame(mc, x, y, w, h, color, thick)</code></td><td>Rectangle outline.</td></tr>
+<tr><td><code>ModAPI.text(parent, name, x, y, w, h, str, size, color)</code></td><td>Non-selectable <code>TextField</code> (<code>_sans</code> font). Returns it; set <code>.text</code> later.</td></tr>
+<tr><td><code>ModAPI.input(parent, name, x, y, w, h, str)</code></td><td>Numeric input field (restricted to <code>0-9</code>).</td></tr>
+<tr><td><code>ModAPI.button(parent, name, x, y, w, h, label, fn)</code></td><td>Simple legacy button (<code>fn</code> is called on click, no arguments). Prefer <code>UI.button</code>.</td></tr>
+<tr><td><code>ModAPI.draggable(handle, target)</code></td><td>Dragging <code>handle</code> moves <code>target</code>.</td></tr>
+<tr><td><code>ModAPI.capture(mc)</code></td><td>While the mouse is over <code>mc</code>, the game's custom cursor is hidden so the system cursor shows. Use it on panels.</td></tr>
+<tr><td><code>ModAPI.shown(mc)</code></td><td><code>true</code> if <code>mc</code> and all its parents are visible.</td></tr>
+</table>
+<div class="note">Clicks are handled by <strong>one global mouse listener</strong> doing hit tests on registered buttons, not by <code>onPress</code> on clips and not by <code>startDrag</code>. This keeps the game's own cursor and clicks working. If you build your own interactive clips, register them through <code>UI.button</code> / <code>ModAPI.button</code> instead of setting <code>onPress</code>.</div>
+<p>Animated components push an object with a <code>tick()</code> method into <code>ModAPI.anims</code>; <code>tick</code> is called every frame.</p>
+
+<h2 id="api-misc">ModAPI: cursor, quality, mods</h2>
+<table>
+<tr><th>Call</th><th>Description</th></tr>
+<tr><td><code>ModAPI.setQuality(q)</code></td><td>Sets <code>_quality</code> (<code>"LOW" "MEDIUM" "HIGH" "BEST"</code>) and remembers that it was forced.</td></tr>
+<tr><td><code>ModAPI.sharpen(on)</code></td><td>Apply (or remove) a sharpening convolution filter on the whole game (<code>_level0.filters</code>).</td></tr>
+<tr><td><code>ModAPI.setScale(mode)</code></td><td><code>Stage.scaleMode</code>.</td></tr>
+<tr><td><code>ModAPI.register(info)</code></td><td>Announces a mod: <code>{ name, version, onRegister }</code>. Listed in <code>ModAPI.modList</code> / <code>ModAPI.mods[name]</code>. <code>onRegister()</code> is called immediately if given.</td></tr>
+<tr><td><code>ModAPI.loadMod(path)</code> / <code>loadMods()</code></td><td>Load a mod SWF into a new clip under <code>ModAPI.top</code> / read <code>mods/mods.txt</code> (lines starting with <code>#</code> are comments).</td></tr>
+<tr><td><code>ModAPI.mods</code>, <code>ModAPI.modList</code></td><td>Registered mods (use to check whether another mod is present: <code>if (ModAPI.mods.cheatmenu) ...</code>).</td></tr>
+</table>
+
+<h2 id="ui-palette">UI: palette &amp; shapes</h2>
+<p><code>UI.C</code> is the colour palette: <code>bg card side field hover line text muted accent accent2 ok bad</code> (dark theme, <code>accent</code> = <code>0x6C5CFF</code>). <code>UI.FONT</code> is <code>"Segoe UI"</code>.</p>
+<table>
+<tr><th>Call</th><th>Description</th></tr>
+<tr><td><code>UI.fill(mc, x, y, w, h, r, color, alpha)</code></td><td>Rounded rectangle, corner radius <code>r</code>.</td></tr>
+<tr><td><code>UI.grad(mc, x, y, w, h, r, c1, c2, alpha)</code></td><td>Rounded rectangle with a vertical gradient.</td></tr>
+<tr><td><code>UI.stroke(mc, x, y, w, h, r, thick, color, alpha)</code></td><td>Rounded outline.</td></tr>
+<tr><td><code>UI.dot(mc, x, y, r, color, alpha)</code></td><td>Filled circle.</td></tr>
+<tr><td><code>UI.hline(mc, x, y, w, color, alpha)</code></td><td>Horizontal line.</td></tr>
+<tr><td><code>UI.rrect(mc, x, y, w, h, r)</code>, <code>UI.circle(mc, x, y, r)</code></td><td>Path only (call <code>beginFill</code> yourself).</td></tr>
+<tr><td><code>UI.mix(c1, c2, t)</code></td><td>Blend two colours, <code>t</code> 0..1.</td></tr>
+<tr><td><code>UI.fmt(n)</code></td><td>Number with thousands separated by spaces (<code>100 000</code>).</td></tr>
+<tr><td><code>UI.label(parent, name, x, y, w, str, size, color, bold, align)</code></td><td>Text field; <code>align</code> is <code>"left" "center" "right"</code>. Returns the <code>TextField</code>.</td></tr>
+<tr><td><code>UI.note(parent, name, x, y, w, h, str)</code></td><td>Small muted multi-line text.</td></tr>
+<tr><td><code>UI.num(str)</code></td><td>Parse an integer from a string (<code>parseInt</code>, returns 0 if invalid).</td></tr>
+</table>
+
+<h2 id="ui-widgets">UI: widgets</h2>
+<h3><code>UI.button</code></h3><span class="sig">UI.button(parent, name, x, y, w, h, label, fn, kind) : clip</span>
+<p><code>kind</code>: <code>"primary" "secondary" "ghost" "tab" "close"</code>. <code>fn()</code> is called on click with <code>this</code> = the button clip. Change the text with <code>btn.txt.text = "..."</code> and set <code>btn.dirty = true</code> so it redraws.</p>
+<h3><code>UI.toggle</code></h3><span class="sig">UI.toggle(parent, name, x, y, on:Boolean, fn(on))</span>
+<p>Switch. <code>fn</code> receives the new state.</p>
+<h3><code>UI.slider</code></h3><span class="sig">UI.slider(parent, name, x, y, w, min, max, step, val, fn(value))</span>
+<p>Integer steps. <code>slider.value</code> holds the value, <code>slider.set(v)</code> sets it without calling <code>fn</code>.</p>
+<h3><code>UI.dropdown</code></h3><span class="sig">UI.dropdown(parent, name, x, y, w, h, options:Array, selected:Number, fn(index))</span>
+<h3><code>UI.search</code></h3><span class="sig">UI.search(parent, name, x, y, w, h, placeholder, fn(text))</span>
+<p>Search field; <code>fn</code> receives the current text as the user types.</p>
+<pre><code>var win = UI.window(ModAPI.top, "demo", 40, 40, 420, 260, 0);
+var g = UI.group(win.content, "g", 20, 60, 380, "OPTIONS");
+var r = g.row("Sound", "Play a sound on pickup", "sound audio");
+UI.toggle(r, "t", 330, 11, true, function (on) { MyMod.sound = on; });
+g.finish();</code></pre>
+
+<h2 id="ui-layout">UI: group &amp; window</h2>
+<h3><code>UI.group</code></h3><span class="sig">UI.group(parent, name, x, y, w, caption) : group</span>
+<p>A card of settings rows. <code>group.row(label, description, keywords)</code> returns a 42&nbsp;px high row clip (<code>row.title</code>, <code>row.sub</code> are text fields; <code>row.keys</code> is the lowercase search text). Put controls inside the row at <code>x</code> up to the group width. Call <code>group.finish()</code> <strong>after adding all rows</strong> to draw the card and separators. Rows are 42 px high; stack groups at y = previous y + height + gap.</p>
+<h3><code>UI.window</code></h3><span class="sig">UI.window(parent, name, x, y, w, h, sideW) : window</span>
+<p>A shadowed, draggable, fading window with an optional sidebar of width <code>sideW</code> (0 for none). Your clips: <code>win.side</code> and <code>win.content</code> (content starts at <code>x = sideW</code>). Methods: <code>win.show()</code>, <code>win.hide()</code>, <code>win.flip()</code> (dock left / right). <code>win.opened</code> tells the state. The bundled <code>cheatmenu</code> mod is a complete example (tabs, search, pages, toasts).</p>
+
+<h2 id="ui-icons">UI: icons</h2>
+<span class="sig">UI.icon(mc, kind, cx, cy, size, color)</span>
+<p>Line icons drawn with vectors, centred at (<code>cx</code>, <code>cy</code>): <code>coin nut box monitor gear cross search chevron arrow swap check sun bolt</code>.</p>
+
+<h2 id="profile">Profile XML</h2>
+<p>The player's data is an XML tree in <code>_level0.User.data_xml</code> (the root node is <code>&lt;profile&gt;</code>). It is what the host saves to <code>data/&lt;name&gt;/profile.rdf</code>. Direct children include <code>menu</code> (inventory: <code>&lt;items&gt;</code> with <code>id / total / used</code>) and <code>bitty-crib</code> (the house: <code>&lt;screens&gt;</code> &rarr; <code>&lt;screen&gt;</code> &rarr; <code>&lt;items&gt;</code> &rarr; <code>&lt;item&gt;</code>).</p>
+<pre><code>var menu  = ModAPI.child(ModAPI.user().data_xml, "menu");
+var items = ModAPI.child(menu, "items");
+var n = items.childNodes.length;          // number of item kinds owned</code></pre>
+<h3>Adding your own data to the profile</h3>
+<p>Unknown nodes survive: the game saves the tree as it is. This is how the <code>cribs</code> mod stores houses.</p>
+<pre><code>var doc  = new XML();                                // createElement lives on an XML object
+var node = doc.createElement("mymod-data");
+node.attributes.score = "42";
+ModAPI.user().data_xml.appendChild(node);
+ModAPI.saveProfile();</code></pre>
+<div class="warn">Always create nodes with a <code>new XML()</code> document, not <code>data_xml.createElement</code> (<code>data_xml</code> is a node, not a document). Clone with <code>node.cloneNode(true)</code> before moving a node between parents. Keep a backup: the host writes a <code>.bak</code> before the first save of each session.</div>
+
+<h2 id="zones">Zones &amp; screens</h2>
+<p>The game's screens are managed by <code>_level0.screenMng_mc</code>. <code>screen_array</code> holds the open screens; for a world zone, <code>screen_array[i].container.container</code> is the zone clip, and it has a <code>grid_mc</code> child. The <code>daynight</code> mod tints it and the <code>weather</code> mod adds a layer inside it:</p>
+<pre><code>var sa = _level0.screenMng_mc.screen_array;
+var i = 0;
+while (i &lt; sa.length) {
+    var c = sa[i].container.container;
+    if (c.grid_mc) { /* c is an open zone */ }
+    i++;
+}</code></pre>
+<p><code>screenMng_mc.getScreenByType("zone")</code> returns the open zone screen (or nothing); <code>.oParams.id</code> is the zone id. The crib is a screen of type <code>"crib"</code>. <code>openNewScreen(type, params)</code> / <code>closeScreen(screen)</code> open and close screens; the game ignores <code>openNewScreen("zone", ...)</code> while a zone screen is open, so close it first (see <code>CheatMenu.reloadZone</code>). <code>cheatmenu</code> contains <code>CheatMenu.goZone(id)</code> to teleport.</p>
+
+<h2 id="build">build.py</h2>
+<pre><code>py ModSDK\tools\build.py "&lt;folder with Main.swf&gt;"</code></pre>
+<p>Steps: back up <code>Main.swf</code> to <code>Main.swf.orig</code> if needed, compile <code>src/core.as</code>, <code>ui_base.as</code>, <code>ui_widgets.as</code> and inject them as the bootstrap, name a few HUD shapes the widescreen mod needs, compile each <code>mods/*.as</code> to a SWF, and add new mods to <code>mods.txt</code>.</p>
+<p>A compile error names the file and line (<code>SyntaxError: line N: ...</code>).</p>
+
+<h2 id="bench">Test bench</h2>
+<p><code>ModSDK/harness/</code> drives the game headless in Ruffle (Playwright) so mods can be tested without a window: click, press keys, read / write ActionScript variables, take screenshots.</p>
+<ul>
+<li><code>harness.as</code>: a hook mod, <strong>only for tests</strong>. Add <code>mods/harness.swf</code> to the test copy's <code>mods.txt</code>. It exposes <code>_global.H</code>.</li>
+<li><code>server.py</code>: serves the game and Ruffle and emulates the host (<code>load</code>, <code>loaded</code>, ...). Missing images and SWFs are replaced by placeholders.</li>
+<li><code>bench.py</code>: <code>Bench().start()</code>, <code>wait</code>, <code>shot(path)</code>, <code>get(path)</code>, <code>set(path, v)</code>, <code>list(path)</code>, <code>key(code)</code>, <code>click(x, y)</code>, <code>drag</code>, <code>login</code>.</li>
+</ul>
+<pre><code>import bench
+b = bench.Bench(1280, 720); b.start(); b.wait(8); b.login(30)
+b.key(119)                                  # F8
+print(b.get("_global.Weather.type"))        # globals need the _global. prefix
+b.shot("menu.png")</code></pre>
+<p>Mouse coordinates are <strong>stage</strong> coordinates (800&times;600 scaled to the window), not screenshot pixels.</p>
+
+<h2 id="ruffle">Ruffle launcher</h2>
+<p><code>Ruffle/launcher.py</code> plays the role of the game executable for Ruffle: it serves the game, the Ruffle web player and a small <code>/__host</code> endpoint that implements the commands the game sends (<code>load</code>, <code>save</code>, <code>createuser</code>, <code>loaded</code>, <code>checkupdate</code>, <code>fullscreen</code>...).</p>
+<pre><code>py Ruffle\launcher.py "&lt;Game folder&gt;" [--size 1600x900 | --maximized] [--browser exe] [--renderer webgl|canvas|wgpu-webgl] [--quality high] [--port 8780] [--no-window]</code></pre>
+<ul>
+<li>Profiles: <code>Game/data/&lt;name&gt;/&lt;section&gt;.rdf</code>, the same files OpenFK uses. A <code>.bak</code> is written before the first save of each session.</li>
+<li>The first run downloads Ruffle (npm package, ~10 MB) into <code>Ruffle/ruffle</code>.</li>
+<li>Opens Edge or Chrome in app mode with its own profile. On Windows it asks for the high-performance GPU.</li>
+<li><span class="k">F9</span> shows an FPS overlay; warnings and errors go to <code>Ruffle/launcher.log</code>.</li>
+<li>Not supported: the AS3 movie (<code>MainAS3.swf</code>). The game goes back instead.</li>
+<li>Linux and macOS: should work (Python + a Chromium browser), <strong>untested</strong>; the GPU preference and browser detection are Windows-specific.</li>
+</ul>
+
+<h2 id="rdf">RDF files</h2>
+<p><code>tools/rdf.py</code> encodes and decodes the game's RDF data files (standalone, standard library only):</p>
+<pre><code>import rdf
+xml = rdf.decode(open("profile.rdf", "rb").read())
+open("profile.rdf", "wb").write(rdf.encode(xml))</code></pre>
+<p>Based on the format work of <strong>Daleth</strong> (UBFunkeysRDF).</p>
+
+<h2 id="bundled">Bundled mods</h2>
+<table>
+<tr><th>Mod</th><th>What it does</th><th>Global</th></tr>
+<tr><td><code>cheatmenu</code></td><td>F8 menu: money, items, Funkeys, worlds, shops, actions, graphics, ambiance, weather, comfort, houses, mod list, log.</td><td><code>CheatMenu</code></td></tr>
+<tr><td><code>widescreen</code></td><td>HUD on the edges of a wide window. Sets <code>ModAPI.ex</code>, emits <code>wide</code>.</td><td><code>Wide</code></td></tr>
+<tr><td><code>hd</code></td><td>Loads HD textures (see the HD tools).</td><td>-</td></tr>
+<tr><td><code>daynight</code></td><td>Tints zones: real clock, accelerated or fixed hour.</td><td><code>DayNight</code></td></tr>
+<tr><td><code>weather</code></td><td>Rain, snow, storm, fog, auto. API: <code>Weather.setType(0..5)</code>, <code>setIntensity</code>, <code>setWind</code>, <code>strike()</code>.</td><td><code>Weather</code></td></tr>
+<tr><td><code>comfort</code></td><td>Session clock, PageUp / PageDown world shortcuts.</td><td><code>Comfort</code></td></tr>
+<tr><td><code>cribs</code></td><td>Up to 6 houses per profile, stored in the profile; deleted houses are kept in a <code>&lt;trash&gt;</code> node. API: <code>Cribs.go(n)</code>, <code>create(n)</code>, <code>dup()</code>, <code>remove(n)</code>, <code>restore()</code>.</td><td><code>Cribs</code></td></tr>
+</table>
+<p>Their sources in <code>ModSDK/mods/</code> are the best examples: <code>weather.as</code> (layers, particles, SharedObject settings), <code>cribs.as</code> (profile XML), <code>comfort.as</code> (HUD text, keys), <code>cheatmenu.as</code> (full UI).</p>
+
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>Test in the game.</strong> The compiler is tested with a bytecode interpreter and in Ruffle, not on every Flash Player version.</li>
+<li>Globals: your mod's state must be on <code>_global</code> (e.g. <code>_global.MyMod = {}</code>) if other code or the test bench should reach it.</li>
+<li>Many particles = many clips. Move pooled clips instead of redrawing vectors every frame (the weather mod uses about 140 clips).</li>
+<li>Time: use <code>new Date().getTime()</code>; <code>getTimer()</code> is not available in modc.</li>
+<li>Do not call <code>ModAPI.saveProfile()</code> every frame. Save on user actions.</li>
+<li>Item ids and Funkey ids are in <code>src/*.txt</code>.</li>
+<li>Check that <code>ModAPI.user()</code> exists before touching the profile: on the login screen there is no user yet.</li>
+<li>Rebuilding re-patches <code>Main.swf</code> from <code>Main.swf.orig</code>. Never edit <code>Main.swf</code> by hand.</li>
+</ul>
+
+<h2 id="limits">Known limits</h2>
+<ul>
+<li>The AS3 part of the game (user-made levels, Paradox Green) is not supported on Ruffle, and mods are hidden while an AS3 minigame is on top.</li>
+<li>The language is a subset of ActionScript 2 (see <a href="#language">above</a>).</li>
+<li>Ruffle performance across GPUs and Linux / macOS support are not tested yet.</li>
+<li>The multi-house mod was tested at the data level; check the crib screen yourself.</li>
+</ul>
+
+<h2 id="credits">Credits &amp; license</h2>
+<ul>
+<li><strong>OpenFK</strong>, created by <strong>Lako</strong> and maintained by <strong>GittyMac</strong>: <a href="https://github.com/GittyMac/OpenFK">github.com/GittyMac/OpenFK</a> (MIT). This project started from it.</li>
+<li><strong>UBFunkeysRDF</strong> by <strong>Daleth</strong>, with help from Vincentetcarine: <a href="https://github.com/WeNeedCoffee/UBFunkeysRDF">github.com/WeNeedCoffee/UBFunkeysRDF</a>.</li>
+<li><strong>Ruffle</strong>: <a href="https://ruffle.rs">ruffle.rs</a>. <strong>Real-ESRGAN</strong> (ncnn-vulkan) and OpenCV for the HD pipeline.</li>
+<li>U.B. Funkeys is a property of Mattel / Radica. Fan project, not affiliated.</li>
+<li>Built almost entirely by an AI (Claude, by Anthropic), directed and tested by a human developer.</li>
+</ul>
+<p>License: MIT. Parts derived from OpenFK keep its copyright notice.</p>
+
+<footer>FunkeyReborn ModSDK &middot; documentation generated from the source in this repository.</footer>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='copy';b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/^copy\n?/,'')).then(function(){b.textContent='copied';setTimeout(function(){b.textContent='copy'},1200)})};p.appendChild(b)});
+var links=[].slice.call(document.querySelectorAll('#menu a'));
+document.getElementById('q').addEventListener('input',function(e){var v=e.target.value.toLowerCase();links.forEach(function(a){a.style.display=(!v||a.textContent.toLowerCase().indexOf(v)>=0)?'':'none'})});
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function spy(){var y=window.scrollY+80,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+window.addEventListener('scroll',spy);spy();
+var root=document.documentElement,t=localStorage.getItem('theme');if(t)root.dataset.theme=t;
+document.getElementById('tg').onclick=function(){var n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+</script>
+</body>
+</html>
