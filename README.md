@@ -100,7 +100,7 @@ docs/         HTML documentation (GitHub Pages: Settings > Pages > /docs)
 - Mods are AS2 and live in the main movie, so the overlay is hidden while an AS3 minigame is on top.
 - The compiler supports a **subset** of ActionScript 2 (no `break`, `continue`, `try`, `switch`, classes). See the docs.
 - Ruffle: performance across GPUs is not measured yet.
-- The multi-house mod was tested on the data side; the crib screen itself was not checked visually.
+- The multi-house mod was tested on the data side and also visually i need more check to be sure
 
 ## Credits
 
