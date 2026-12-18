@@ -77,7 +77,7 @@ ModAPI.register({ name: "hello", version: "1.0" });
 
 Run `build.py` again. It compiles every `mods/*.as` to `<game>/mods/*.swf` and lists them in `mods/mods.txt`.
 
-**Full documentation: [`docs/index.html`](docs/index.html)** (open it in a browser). It covers the language subset, events, the whole `ModAPI` and `UI` reference, profile data, persistence, widescreen, testing and the launcher.
+**Full documentation: [`docs/index.html`](docs/index.html)** (open it in a browser, or publish `/docs` with GitHub Pages). Rebuild it with `py ModSDK\tools\build_docs.py` (needs `markdown` and `pygments`). It covers the language subset, events, the whole `ModAPI` and `UI` reference, profile data, persistence, widescreen, testing and the launcher.
 
 ## Repository layout
 
@@ -89,8 +89,8 @@ ModSDK/
   examples/   small example mods
   harness/    headless test bench (Ruffle + Playwright)
   LevelEditor/
-Ruffle/       launcher.py, web page, host protocol
-docs/         HTML documentation
+Ruffle/       launcher.py, web page, host protocol, mpserver.py (local multiplayer server, experimental)
+docs/         HTML documentation (GitHub Pages: Settings > Pages > /docs)
 ```
 
 ## Known limits
