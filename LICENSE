@@ -1,6 +1,9 @@
 MIT License
 
-Copyright (c) 2026 FunkeyReborn
+Copyright (c) 2026 FunkeyReborn contributors
+
+Portions derived from OpenFK, Copyright (c) Lako and GittyMac (MIT), https://github.com/GittyMac/OpenFK
+Icons in ModSDK/tools/icons: Lucide, ISC License (see ModSDK/tools/icons/LICENSE.txt)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
