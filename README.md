@@ -8,7 +8,7 @@ Mods run *inside* the game's own Flash movie, and the game can run on [Ruffle](h
 > Fan project. Not affiliated with, endorsed by, or sponsored by Mattel / Radica.
 > This repository contains **no game files**. You need your own copy of U.B. Funkeys.
 
-**Status:** early, work in progress, looking for feedback. See [Known limits](#known-limits).
+**Status:** working and tested on a real PC (mods, Ruffle launcher, AS3 mini-games). AS3 and multiplayer support is still a bit rough, and feedback is welcome. See [Known limits](#known-limits).
 
 ---
 
@@ -18,7 +18,7 @@ Mods run *inside* the game's own Flash movie, and the game can run on [Ruffle](h
 |---|---|
 | **ModSDK** | A tiny ActionScript compiler (`modc.py`), a build tool that patches your `Main.swf` once so it loads `ModAPI`, and the API + UI toolkit mods are written against. |
 | **Mods** | Mod menu (F8), widescreen, HD graphics, day/night cycle, weather, comfort tools, multiple houses (cribs). |
-| **Ruffle launcher** | A small Python script that serves the game to Ruffle in a browser window and plays the role of the executable: it loads and saves your profiles, creates users, etc. |
+| **Ruffle launcher** | A small Python script that serves the game to Ruffle in a browser window and plays the role of the executable: it loads and saves your profiles, creates users, runs the AS3 mini-games through a bridge, and hosts an experimental local multiplayer server. |
 | **Tools** | RDF encoder/decoder, SWF upscaler (Real-ESRGAN or Lanczos), zone/level generator, test bench. |
 | **Level editor** | A standalone HTML/JS editor for zones (blocked tiles, objects, Funkeys, start point). |
 
@@ -95,10 +95,11 @@ docs/         HTML documentation (GitHub Pages: Settings > Pages > /docs)
 
 ## Known limits
 
-- The **AS3 part** of the game (`MainAS3.swf`: user-made levels, Paradox Green minigames) is not supported on Ruffle: the game goes back when it asks for it. OpenFK handles part of it.
+- **AS3 support is rough.** The AS3 part of the game (`MainAS3.swf`: Paradox Green minigames, user-made levels) runs on Ruffle through a hidden second player and a LocalConnection bridge (see `docs`). It works (Lillytadd Tiles and Rasteroids were played), but expect glitches; some games need the right Funkey (e.g. Tadd for Lillytadd, Rastro for Rasteroids). Use `--no-as3` to turn it off.
+- **Local multiplayer server** (`Ruffle/mpserver.py`) is experimental: unique Funkey names, accounts, online profile copy and an always-online `FunkeyBot` friend work; real player-to-player games and online Rasteroids are not finished. Use `--no-mp` to turn it off.
 - Mods are AS2 and live in the main movie, so the overlay is hidden while an AS3 minigame is on top.
 - The compiler supports a **subset** of ActionScript 2 (no `break`, `continue`, `try`, `switch`, classes). See the docs.
-- Ruffle: performance across GPUs is not measured yet. Shops, minigames and music are not fully tested.
+- Ruffle: performance across GPUs is not measured yet.
 - The multi-house mod was tested on the data side; the crib screen itself was not checked visually.
 
 ## Credits
