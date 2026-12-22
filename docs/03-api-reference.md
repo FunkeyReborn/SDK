@@ -22,6 +22,7 @@ Contents: [Events](#events) · [ModAPI](#modapi) · [Hooks](#hooks) · [Profile 
 | `balance` | `amount, currency` | `User.setBalance` ran (`currency` is `"coins"` or `"coconuts"`; `amount` is the new value) |
 | `wide` | – | the widescreen mod measured a new window width (`ModAPI.ex` changed) |
 | `lang` | – | the menu language changed (`I18n.lang`) |
+| `login` | `name` | the player was logged in automatically on the current server (`ModAPI.net.logged()` is now true) |
 | `net` | – | once, when the game's server connection object exists and `ModAPI.net` is hooked in (see [Server plugins](08-server-plugins.md)) |
 
 Order of loading: `mods/mods.txt` is read top to bottom, each line `loadMovie`d. They load asynchronously so two mods
