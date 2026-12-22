@@ -38,5 +38,12 @@ U.B. Funkeys  ──►  FunkeyReborn (core, launcher)  ──►  Mods
 - [FunkeyReborn](https://github.com/FunkeyReborn/FunkeyReborn): core, compiler, launcher, essential mods.
 - [Mods](https://github.com/FunkeyReborn/Mods): extra mods and worlds, good examples to copy.
 
+## Tests
+No game needed, only a clone of [FunkeyReborn](https://github.com/FunkeyReborn/FunkeyReborn) next to this repository (or `FK_CORE=<path>\core`):
+```
+py tests/test_sdk.py
+```
+The command line (`new`, `where`, `build` errors), the examples, every complete code snippet of the cookbook (compiled), links and API names in the docs, `docs/index.html` up to date, tools and the editor's JavaScript. Run `py -m pip install markdown pygments` first. They also run on every push (GitHub Actions).
+
 ## License
 [MIT](LICENSE). Icons: [Lucide](https://lucide.dev) (ISC, see `docs/tools/icons/LICENSE.txt`).
