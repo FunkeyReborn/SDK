@@ -16,6 +16,10 @@ PAGES = [('01-getting-started', 'Getting started', 'Install, first mod, dev loop
          ('06-cookbook', 'Cookbook', 'Short recipes')]
 if os.path.exists(os.path.join(DOCS, '07-as3-bridge.md')):
     PAGES.append(('07-as3-bridge', 'AS3 bridge', 'Running AS3 mini-games'))
+if os.path.exists(os.path.join(DOCS, '08-server-plugins.md')):
+    PAGES.append(('08-server-plugins', 'Server plugins', 'Python on the server, ModAPI.net'))
+if os.path.exists(os.path.join(DOCS, '09-content-without-code.md')):
+    PAGES.append(('09-content-without-code', 'Content without code', 'content.json, promo codes'))
 
 def slug(s, sep='-'):
     s = re.sub(r'<[^>]+>', '', s).lower()
@@ -38,7 +42,7 @@ def icon(name):
     t = re.sub(r'\s+', ' ', t).replace('class="lucide lucide-%s"' % name, 'class="lu"').replace('width="24" height="24"', '')
     return t.strip()
 PAGE_ICON = {'01-getting-started': 'rocket', '02-language': 'code-xml', '03-api-reference': 'braces', '04-game-map': 'map',
-             '05-data-formats': 'database', '06-cookbook': 'chef-hat', '07-as3-bridge': 'plug'}
+             '05-data-formats': 'database', '06-cookbook': 'chef-hat', '07-as3-bridge': 'plug', '08-server-plugins': 'blocks', '09-content-without-code': 'database'}
 sections, nav = [], []
 for key, title, sub in PAGES:
     src = open(os.path.join(DOCS, key + '.md'), encoding='utf-8').read()

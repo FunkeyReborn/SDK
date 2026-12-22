@@ -22,6 +22,7 @@ Contents: [Events](#events) · [ModAPI](#modapi) · [Hooks](#hooks) · [Profile 
 | `balance` | `amount, currency` | `User.setBalance` ran (`currency` is `"coins"` or `"coconuts"`; `amount` is the new value) |
 | `wide` | – | the widescreen mod measured a new window width (`ModAPI.ex` changed) |
 | `lang` | – | the menu language changed (`I18n.lang`) |
+| `net` | – | once, when the game's server connection object exists and `ModAPI.net` is hooked in (see [Server plugins](08-server-plugins.md)) |
 
 Order of loading: `mods/mods.txt` is read top to bottom, each line `loadMovie`d. They load asynchronously so two mods
 can finish in either order. **Never assume another mod's global exists when your script starts**: test it
@@ -42,6 +43,8 @@ can finish in either order. **Never assume another mod's global exists when your
 | `ModAPI.depth` | number | counter used to hand out depths; `ModAPI.newClip` / `UI.label` increment it. Never reuse a depth |
 | `ModAPI.anims` | array | push any object with a `tick()` method: it is called every frame (widgets use it for animations) |
 | `ModAPI.trim(s)`, `ModAPI.child(xmlNode, name)` | | small helpers (the second finds a child node by name) |
+| `ModAPI.net.send(id, xml, bid)` / `ModAPI.net.on(id, tag, fn)` / `ModAPI.net.online()` | | talk to server plugins: see [Server plugins](08-server-plugins.md) |
+| `ModAPI.addCode(code, coins, items)` / `ModAPI.redeem(code)` / `ModAPI.hasCode` / `ModAPI.codeUsed` | | promo codes: see [Content without code](09-content-without-code.md) |
 | `ModAPI.loadMod(path)` | – | `loadMovie` one more mod at run time (`"mods/x.swf"`) |
 
 ## Hooks

@@ -20,9 +20,9 @@ The SDK finds your game through `FK_GAME`, `--game <folder>`, or because it sits
 
 | Folder | |
 |---|---|
-| `cli/` | `fk.py`: `where`, `new`, `build` |
-| `docs/` | The documentation: language subset, API reference, game map, data formats, cookbook, AS3 bridge. `docs/index.html` is a single-page site built from the `.md` files (`py docs\tools\build_docs.py`, needs `markdown` and `pygments`) |
-| `examples/` | Small commented mods |
+| `cli/` | `fk.py`: `where`, `new`, `build`, `check`, `pack`, `install`, `serve`, `test` |
+| `docs/` | The documentation: language subset, API reference, game map, data formats, cookbook, AS3 bridge, server plugins, content without code. `docs/index.html` is a single-page site built from the `.md` files (`py docs\tools\build_docs.py`, needs `markdown` and `pygments`) |
+| `examples/` | Small commented mods, and `examples/shout_mod/`: a complete mod with a server plugin (`py cli/fk.py test examples/shout_mod`) |
 | `studio/` | Level editor (`editor.html`, no install), previews, Funkey card generator, zone tools |
 | `hd/` | HD pipeline: Real-ESRGAN / FSRCNN upscaling of backgrounds, Funkeys and SWF images, baking |
 
@@ -36,6 +36,7 @@ U.B. Funkeys  ──►  FunkeyReborn (core, launcher)  ──►  Mods
                       SDK (you are here)
 ```
 - [FunkeyReborn](https://github.com/FunkeyReborn/FunkeyReborn): core, compiler, launcher, essential mods.
+- [FunkeyServer](https://github.com/FunkeyReborn/FunkeyServer): the standalone server, which loads the server plugins of your mods.
 - [Mods](https://github.com/FunkeyReborn/Mods): extra mods and worlds, good examples to copy.
 
 ## Tests

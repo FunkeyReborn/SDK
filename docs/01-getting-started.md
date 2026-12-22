@@ -38,6 +38,20 @@ py cli\fk.py build --mods C:\mymods     # compiles it into the game
 
 (The game folder is `%FK_GAME%`, or the folder this repository sits in, or `--game <folder>`.)
 
+More commands, none of which needs the game running:
+
+```
+py cli\fk.py check C:\mymods\hello         # mod.json, compile, swf, ModAPI names, content.json, server plugins
+py cli\fk.py pack C:\mymods\hello          # check, then hello-0.1.0.zip (share it!)
+py cli\fk.py install hello-0.1.0.zip        # or: install <id> from the Mods repository, or a folder; builds afterwards
+py cli\fk.py serve --mods C:\mymods         # FunkeyServer with the server plugins of your mods
+py cli\fk.py test C:\mymods\hello          # check + start the server with your plugins and log in
+```
+
+`check` needs the FunkeyReborn core (`FK_CORE=<...>\core`, or a clone next to this repository); `serve` and `test` need
+[FunkeyServer](https://github.com/FunkeyReborn/FunkeyServer) (`--server DIR` or `FK_SERVER`). See [Server plugins](08-server-plugins.md) and
+[Content without code](09-content-without-code.md).
+
 Open `hello.as` and replace it with:
 
 ```js

@@ -1,0 +1,10 @@
+{
+  "id": "shout_mod",
+  "name": "Shout",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Press F7 to shout a message to everybody on the server (example of a mod with a server plugin).",
+  "requires": [
+    "FunkeyReborn>=0.1"
+  ]
+}
