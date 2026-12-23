@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FunkeyReborn Studio</title>
+<!-- built by build_studio.py from studio/src: change the files there, not this one -->
+<style>*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--navy:#1b2a4a;--ink:#3b2a14;--soft:#6b4a22;--cream:#f7e9c4;--paper:#fffaf0;--line:#d3b67c;--wood:#7a4e22;--orange:#ff9a2e;--bad:#a3261c}
+html,body{margin:0;height:100%}body{display:flex;flex-direction:column;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#a9dcf8}
+header{display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;padding:0 14px;height:48px;flex:none}header b{margin-right:16px;font-size:16px}
+#tabs{display:flex;gap:2px;align-self:end}#tabs button{background:none;border:0;border-radius:10px 10px 0 0;color:#cfdaf0;padding:9px 16px 11px;font-weight:600}#tabs button:hover{color:#fff;background:#2a3d66}#tabs button[aria-selected=true]{background:var(--cream);color:var(--ink)}
+#lang{margin-left:auto;background:none;color:#cfdaf0;border-color:#46587f}#lang:hover{background:#2a3d66;color:#fff}
+main,#hello{flex:1;min-height:0;background:var(--cream);overflow:auto}#hello{background:#a9dcf8}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#ecd7a0;border:2px solid var(--wood);border-radius:9px;padding:5px 12px;font-weight:600;cursor:pointer}button:hover:not(:disabled){background:#f6e6ba}button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}button.pri:hover:not(:disabled){background:#2c4270}button.bad{color:var(--bad);border-color:var(--bad);background:var(--paper)}button.mini{padding:2px 9px;font-size:13px}button.link{border:0;background:none;padding:2px 0;text-decoration:underline;text-align:left}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;background:var(--paper);border:2px solid #b58a4c;border-radius:8px;padding:5px 8px}textarea{resize:vertical}input[type=range],input[type=checkbox]{accent-color:var(--navy)}
+:focus-visible{outline:3px solid #1b6fd0;outline-offset:1px}canvas:focus-visible{outline-offset:-3px}
+h1{margin:0 0 10px;font-size:28px;color:var(--navy)}h2{margin:0 0 8px;font-size:19px}h2 small,h3 small{font-weight:400;color:var(--soft)}h3{margin:16px 0 6px;font-size:15px}.panel>h3:first-child{margin-top:0}
+label{display:block;font-size:13px;font-weight:600;margin:7px 0}label>input,label>select,label>textarea{margin-top:2px;font-weight:400;font-size:14px}.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin:4px 0}.chk input{margin:0;width:17px;height:17px;flex:none}
+.rng{display:grid;grid-template-columns:96px 1fr 34px;gap:8px;align-items:center;margin:3px 0}.rng output{text-align:right;font-variant-numeric:tabular-nums;font-weight:400}
+.hint{color:var(--soft);font-size:13px;margin:6px 0}.err{color:var(--bad);font-weight:600;min-height:1.4em;margin:6px 0 0}.grow{flex:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.row select{width:auto;max-width:260px}.row.end{justify-content:flex-end;margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.two label{display:flex;flex-direction:column;justify-content:flex-end}
+.page{max-width:1000px;margin:0 auto;padding:26px 20px 60px}.page section{margin-top:26px}.fields{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:end}.fields label{flex:1 1 200px}.fields.col{display:block}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;margin:18px 0;align-items:stretch}.big{display:block;vertical-align:top;text-align:left;background:var(--cream);border-width:3px;border-radius:16px;padding:16px 18px;font-weight:400}.big b{display:block;font-size:18px;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.card{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:400;min-width:0}.card .im{height:110px;display:flex;align-items:center;justify-content:center}.card img{max-width:100%;max-height:110px;object-fit:contain}.card .row{justify-content:center;margin:8px 0 0}.card b,.card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cards.small{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}.cards.small .card{padding:5px;border-radius:9px}.cards.small .im{height:64px}.cards.small img{max-height:64px}.card[aria-pressed=true]{border-color:var(--orange);background:#ffe7c4}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100%}.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:#c9e8f8;min-height:0}.stage canvas{max-width:100%;max-height:calc(100% - 70px);border:4px solid var(--wood);border-radius:14px;touch-action:none}.stage .hint{margin:0;min-height:1.3em;text-align:center;color:#24405f}
+.panel{overflow:auto;padding:16px;border-left:3px solid var(--wood);background:var(--cream)}
+.seg{display:flex;border:2px solid var(--wood);border-radius:10px;overflow:hidden;width:fit-content}.panel .seg{width:100%}.seg button{flex:1;border:0;border-radius:0;background:var(--paper);padding:6px 10px;font-size:14px}.seg button[aria-selected=true]{background:var(--navy);color:#fff}
+.sws{display:flex;flex-wrap:wrap;gap:8px}.sws label{margin:0;text-align:center;font-weight:400}.sws input{width:42px;height:36px;padding:0;border:2px solid var(--wood);border-radius:8px;background:none;cursor:pointer;display:block;margin:0}
+.drops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.drops>div{text-align:center}.drop{width:100%;height:92px;border-style:dashed;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;margin-bottom:4px}.drop.over{background:#ffe7c4}.drop span{font-size:24px;line-height:1}.drop img{max-width:100%;max-height:60px}.drop small{font-weight:400}
+.vars{display:flex;flex-wrap:wrap;gap:6px}.var{width:52px;height:52px;padding:3px;background:var(--paper);border-color:var(--line)}.var img{max-width:100%;max-height:100%;object-fit:contain}.var.on{border-color:var(--orange);background:#ffe7c4}.var.add{font-size:22px;border-style:dashed}
+details{margin:12px 0;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:700}fieldset{border:2px solid var(--line);border-radius:10px;margin:8px 0;padding:4px 10px 10px}legend{font-weight:700;font-size:13px}.checks{max-height:190px;overflow:auto;margin-top:6px}
+.level{display:grid;grid-template:46px minmax(0,1fr) auto 26px/70px minmax(0,1fr) 300px;height:100%}.bar{grid-column:1/4;display:flex;gap:7px;align-items:center;padding:0 10px;border-bottom:3px solid var(--wood);overflow-x:auto}.bar>*{flex:none}.bar .grow{flex:1}.bar select{width:210px}#lvDirty{color:var(--bad);font-weight:700}
+#lvTools{grid-row:2/5;display:flex;flex-direction:column;gap:4px;padding:8px 6px;border-right:3px solid var(--wood);overflow:auto}#lvTools button{padding:5px 2px;font-size:11.5px;border-color:transparent;background:none;display:flex;flex-direction:column;align-items:center;gap:1px}#lvTools button:hover{background:#ecd7a0}#lvTools button[aria-pressed=true]{background:var(--navy);color:#fff}#lvTools svg{width:23px;height:23px;fill:currentColor}
+#lvCv{grid-column:2;grid-row:2;width:100%;height:100%;background:#16223c;touch-action:none;min-height:0}#lvPanel{grid-column:3;grid-row:2/5}#lvCat{grid-column:2;grid-row:3;height:226px;padding:0 10px 8px;border-top:3px solid var(--wood);display:flex;flex-direction:column}#lvCat .row{flex-wrap:nowrap}#lvCat .row select{width:170px}#lvCat input{width:230px}#lvGrid{overflow:auto;flex:1;align-content:start}
+.status{grid-column:2;grid-row:4;display:flex;gap:18px;justify-content:space-between;padding:3px 10px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.cells{width:100%;border:2px solid var(--line);border-radius:9px;cursor:pointer;touch-action:none}
+#lvWalk{grid-column:2;grid-row:2;justify-self:center;align-self:start;margin-top:12px;background:var(--navy);color:#fff;padding:7px 8px 7px 16px;border-radius:12px;z-index:2}#lvWalk button{color:var(--ink)}.walking #lvTools,.walking .bar,.walking #lvPanel,.walking #lvCat{visibility:hidden}
+dialog{border:4px solid var(--wood);border-radius:16px;background:var(--cream);color:inherit;padding:20px 22px;width:min(640px,94vw);max-height:86vh}dialog::backdrop{background:rgba(20,30,55,.6)}#dlgBody{max-height:62vh;overflow:auto}#dlgBody>p:first-child{margin-top:0}#dlgBtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.plain{list-style:none;padding:0;margin:0}
+#msg{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;font-weight:600;opacity:0;pointer-events:none;transition:.18s;z-index:50;max-width:90vw}#msg.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.split{grid-template-columns:1fr;height:auto}.panel{border-left:0;border-top:3px solid var(--wood)}.level{grid-template-columns:58px minmax(0,1fr) 230px}}
+@media(prefers-reduced-motion:reduce){#msg{transition:none}}
+</style></head><body>
+<header><b>FunkeyReborn Studio</b><div id="tabs" role="tablist" hidden></div><button id="lang" type="button"></button></header>
+<div id="hello"></div><main id="main" hidden></main>
+<dialog id="dlg"><div id="dlgBody"></div><div id="dlgBtns"></div></dialog><div id="msg" role="status"></div>
+<script>
+"use strict";
+// ================= language: English, or French when the browser is in French =================
+let LANG=(navigator.language||'en').slice(0,2)==='fr'?'fr':'en';
+try{LANG=localStorage.getItem('fk_studio_lang')||LANG}catch(e){}
+const T=(en,fr)=>LANG==='fr'?fr:en;
+document.documentElement.lang=LANG;
+
+// ================= small helpers =================
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// el('button',{class:'pri',onclick:f},'text',child…): text is always text, never HTML
+function el(tag,at,...kids){const e=document.createElement(tag);for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k in e&&k!=='list'&&k!=='style')e[k]=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e}
+function canvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+const c2=c=>c.getContext('2d',{willReadFrequently:true});
+function msg(t,ms){const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.remove('on'),ms||3200)}
+// dialog: resolves with the value of the clicked button, null when closed
+function dlg(body,buttons){return new Promise(res=>{const d=$('#dlg'),b=$('#dlgBody');b.replaceChildren(...[].concat(typeof body==='string'?el('p',{},body):body));
+  const end=v=>{d.close();d.oncancel=null;res(v)};d.oncancel=e=>{e.preventDefault();end(null)};
+  $('#dlgBtns').replaceChildren(...(buttons||[[T('Close','Fermer'),null,'pri']]).map(([t,v,c])=>el('button',{class:c||'',type:'button',onclick:async()=>{if(typeof v!=='function')return end(v);const bs=$$('#dlgBtns button');bs.forEach(b=>b.disabled=true);const r=await v();if(r!==undefined)end(r);else bs.forEach(b=>b.disabled=false)}},t)));
+  if(!d.open)d.showModal()})}
+const ask=(text,yes)=>dlg(text,[[T('Cancel','Annuler'),false],[yes||'OK',true,'pri']]);
+function download(name,blob){const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const pickFiles=(accept,multiple)=>new Promise(r=>{const i=el('input',{type:'file',accept,multiple:!!multiple});i.onchange=()=>r([...i.files]);i.oncancel=()=>r([]);i.click()});
+const slug=s=>s.normalize('NFD').replace(/[^\w]+/g,'_').replace(/^_+|_+$/g,'').toLowerCase().slice(0,24);
+
+// ================= RDF: the game's data files (XML in Latin-1, lightly scrambled) =================
+const RDF_T={"col":["44454647404142434c4d4e4f48494a4b54555657505152535c5d5e5f58595a5b64656667606162636c6d6e6f68696a6b74757677707172737c7d7e7f78797a7b04050607000102030c0d0e0f08090a0b14151617101112131c1d1e1f18191a1b24252627202122232c2d2e2f28292a2b34353637303132333c3d3e3f38393a3b84858687808182838c8d8e8f88898a8b94959697909192939c9d9e9f98999a9ba4a5a6a7a0a1a2a3acadaeafa8a9aaabb4b5b6b7b0b1b2b3bcbdbebfb8b9babbc4c5c6c7c0c1c2c3cccdcecfc8c9cacbd4d5d6d7d0d1d2d3dcdddedfd8d9dadbe4e5e6e7e0e1e2e3ecedeeefe8e9eaebf4f5f6f7f0f1f2f3fcfdfefff8f9fafb","32333031363734353a3b38393e3f3c3d22232021262724252a2b28292e2f2c2d12131011161714151a1b18191e1f1c1d02030001060704050a0b08090e0f0c0d72737071767774757a7b78797e7f7c7d62636061666764656a6b68696e6f6c6d52535051565754555a5b58595e5f5c5d42434041464744454a4b48494e4f4c4df2f3f0f1f6f7f4f5fafbf8f9fefffcfde2e3e0e1e6e7e4e5eaebe8e9eeefecedd2d3d0d1d6d7d4d5dadbd8d9dedfdcddc2c3c0c1c6c7c4c5cacbc8c9cecfcccdb2b3b0b1b6b7b4b5babbb8b9bebfbcbda2a3a0a1a6a7a4a5aaaba8a9aeafacad92939091969794959a9b98999e9f9c9d82838081868784858a8b88898e8f8c8d","6c6d6e6f68696a6b64656667606162637c7d7e7f78797a7b74757677707172734c4d4e4f48494a4b44454647404142435c5d5e5f58595a5b54555657505152532c2d2e2f28292a2b24252627202122233c3d3e3f38393a3b34353637303132330c0d0e0f08090a0b04050607000102031c1d1e1f18191a1b1415161710111213acadaeafa8a9aaaba4a5a6a7a0a1a2a3bcbdbebfb8b9babbb4b5b6b7b0b1b2b38c8d8e8f88898a8b84858687808182839c9d9e9f98999a9b9495969790919293ecedeeefe8e9eaebe4e5e6e7e0e1e2e3fcfdfefff8f9fafbf4f5f6f7f0f1f2f3cccdcecfc8c9cacbc4c5c6c7c0c1c2c3dcdedfdfd8d9dadbd4d5d6d7d0d1d2d3","e5e4e7e6e1e0e3e2edecefeee9e8ebeaf5f4f7f6f1f0f3f2fdfcfffef9f8fbfac5c4c7c6c1c0c3c2cdcccfcec9c8cbcad5d4d7d6d1d0d3d2dddcdfded9d8dbdaa5a4a7a6a1a0a3a2adacafaea9a8abaab5b4b7b6b1b0b3b2bdbcbfbeb9b8bbba85848786818083828d8c8f8e89888b8a95949796919093929d9c9f9e99989b9a25242726212023222d2c2f2e29282b2a35343736313033323d3c3f3e39383b3a05040706010003020d0c0f0e09080b0a15141716111013121d1c1f1e19181b1a65646766616063626d6c6f6e69686b6a75747776717073727d7c7f7e79787b7a45444746414043424d4c4f4e49484b4a55545756515053525d5c5f5e59585b5a","88898a8b8c8d8e8f808182838485868798999a9b9c9d9e9f9091929394959697a8a9aaabacadaeafa0a1a2a3a4a5a6a7b8b9babbbcbdbebfb0b1b2b3b4b5b6b7c8c9cacbcccdcecfc0c1c2c3c4c5c6c7d8d9dadbdcdddedfd0d1d2d3d4d5d6d7e8e9eaebecedeeefe0e1e2e3e4e5e6e7f8f9fafbfcfdfefff0f1f2f3f4f5f6f748494a4b4c4d4e4f404142434445464758595a5b5c5d5e5f505152535455565768696a6b6c6d6e6f606162636465666778797a7b7c7d7e7f707172737475767708090a0b0c0d0e0f000102030405060718191a1b1c1d1e1f101112131415161728292a2b2c2d2e2f202122232425262738393a3b3c3d3e3f3031323334353637","79787b7a7d7c7f7e717073727574777669686b6a6d6c6f6e616063626564676659585b5a5d5c5f5e515053525554575649484b4a4d4c4f4e414043424544474639383b3a3d3c3f3e313033323534373629282b2a2d2c2f2e212023222524272619181b1a1d1c1f1e111013121514171609080b0a0d0c0f0e0100030205040706b9b8bbbabdbcbfbeb1b0b3b2b5b4b7b6a9a8abaaadacafaea1a0a3a2a5a4a7a699989b9a9d9c9f9e919093929594979689888b8a8d8c8f8e8180838285848786f9f8fbfafdfcfffef1f0f3f2f5f4f7f6e9e8ebeaedecefeee1e0e3e2e5e4e7e6d9d8dbdadddcdfded1d0d3d2d5d4d7d6c9c8cbcacdcccfcec1c0c3c2c5c4c7c6","7f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a89888786858483828180fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0","95949796919093929d9c9f9e99989b9a85848786818083828d8c8f8e89888b8ab5b4b7b6b1b0b3b2bdbcbfbeb9b8bbbaa5a4a7a6a1a0a3a2adacafaea9a8abaad5d4d7d6d1d0d3d2dddcdfded9d8dbdac5c4c7c6c1c0c3c2cdcccfcec9c8cbcaf5f4f7f6f1f0f3f2fdfcfffef9f8fbfae5e4e7e6e1e0e3e2edecefeee9e8ebea55545756515053525d5c5f5e59585b5a45444746414043424d4c4f4e49484b4a75747776717073727d7c7f7e79787b7a65646766616063626d6c6f6e69686b6a15141716111013121d1c1f1e19181b1a05040706010003020d0c0f0e09080b0a35343736313033323d3c3f3e39383b3a25242726212023222d2c2f2e29282b2a"],"end":["44326ce58b","326ce58c","6ce58d","e58e","8f","797f9544326ce588","7f9544326ce588","9544326ce588"]};
+const ACT={"STOP":"96050007000000009606000074686973001c9606000073746f70005217","TAP":"9606000074686973001c960900005f706172656e74004e960900006e526570656174004e960500070000000067129d020086009606000074686973001c960900005f706172656e74004e960900006e526570656174009606000074686973001c960900005f706172656e74004e960900006e526570656174004e96050007010000000b4f9609000074617070696e670096050007010000009606000074686973001c960d0000676f746f416e64506c61790052179902001d0096050007000000009606000074686973001c9606000073746f70005217","SCRATCH":"9606000074686973001c960900005f706172656e74004e960900006e526570656174004e960500070000000067129d020086009606000074686973001c960900005f706172656e74004e960900006e526570656174009606000074686973001c960900005f706172656e74004e960900006e526570656174004e96050007010000000b4f96090000736372617463680096050007010000009606000074686973001c960d0000676f746f416e64506c61790052179902001d0096050007000000009606000074686973001c9606000073746f70005217","PATTERN":"96050007000000009606000074686973001c9606000073746f700052179606000074686973001c960e00006f6e456e7465724672616d65009b0500000000290396050007000000009606000074686973001c9610000067657442797465734c6f61646564005296050007000000009606000074686973001c960f00006765744279746573546f74616c005248129d02000500960100033e9606000074686973001c960e00006f6e456e7465724672616d6500960100024f960300006f009606000074686973001c960900005f706172656e74004e960a0000696e69745f6f626a004e3c960300006f001c12129d02000500960100033e960300006200960300006f001c960a000066696c6c5f737472004e960500070100000096070000666c617368001c96090000646973706c6179004e960c00004269746d617044617461004e960c00006c6f61644269746d617000523c960300006d0096050007000000009606000074686973001c961500006765744e6578744869676865737444657074680052960e0000636f6e7461696e65725f6d630096050007020000009606000074686973001c96160000637265617465456d7074794d6f766965436c697000523c96020005019602000501960300006f001c960c00006d61747269785f6f626a004e9603000062001c9605000704000000960300006d001c96110000626567696e4269746d617046696c6c005217960500070000000096050007000000009605000702000000960300006d001c960800006d6f7665546f005217960300006f001c960c00006865696768745f6e756d004e96050007000000009605000702000000960300006d001c960800006c696e65546f005217960300006f001c960c00006865696768745f6e756d004e960300006f001c960b000077696474685f6e756d004e9605000702000000960300006d001c960800006c696e65546f0052179605000700000000960300006f001c960b000077696474685f6e756d004e9605000702000000960300006d001c960800006c696e65546f005217960500070000000096050007000000009605000702000000960300006d001c960800006c696e65546f0052179605000700000000960300006d001c96090000656e6446696c6c005217960300006f001c960a00006f766e65725f6d63004e960a00005f76697369626c650096020005014f4f","ROOT":"96050007000000009606000074686973001c9606000073746f7000521796050007000000009606000074686973001c9609000069646c655f6d63004e9606000073746f70005217"};
+function hex2arr(h){const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
+const COL=RDF_T.col.map(hex2arr),END=RDF_T.end.map(hex2arr),START=[0xFF,0x00,0xFF,0xAC,0xEB,0x96,0xC4,0x2A];
+const INV=COL.map(c=>{const m=new Int16Array(256).fill(-1);for(let i=255;i>=0;i--)m[c[i]]=i;return m});
+function latin1(u8){let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return s}
+function rdfDecode(u8){const out=new Uint8Array(u8.length);let end=0;for(let k=0;k<u8.length;k++){const i=INV[k%8][u8[k]];out[k]=i<0?0:i;if(i===0x3E)end=k+1}return latin1(out.subarray(START.length,end))}
+function rdfEncode(str){str=str.replace(/[^\x00-\xff]/g,c=>({'’':"'",'‘':"'",'“':'"','”':'"','–':'-','—':'-','…':'...','œ':'oe','Œ':'OE'}[c]||'?'));const n=str.length,e=END[n%8],o=new Uint8Array(START.length+n+e.length);o.set(START,0);for(let k=0;k<n;k++)o[START.length+k]=COL[k%8][str.charCodeAt(k)];o.set(e,START.length+n);return o}
+const xesc=s=>esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+const attrsOf=s=>{const o={};for(const m of s.matchAll(/([\w-]+)="([^"]*)"/g))o[m[1]]=m[2].replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');return o};
+const attrStr=o=>Object.keys(o).filter(k=>o[k]!=null).map(k=>k+'="'+xesc(o[k])+'"').join(' ');
+
+// ================= the game folder (File System Access API) =================
+let dir=null;
+async function fsDir(path,create){let h=dir;for(const p of path.split('/').filter(Boolean))h=await h.getDirectoryHandle(p,{create:!!create});return h}
+async function fsFile(path,create){const a=path.split('/').filter(Boolean),n=a.pop();return (a.length?await fsDir(a.join('/'),create):dir).getFileHandle(n,{create:!!create})}
+async function readBytes(path){return new Uint8Array(await (await (await fsFile(path)).getFile()).arrayBuffer())}
+async function writeBytes(path,data){const w=await (await fsFile(path,true)).createWritable();await w.write(data);await w.close()}
+async function exists(path){try{await fsFile(path);return true}catch(e){return false}}
+async function isDir(path){try{await fsDir(path);return true}catch(e){return false}}
+async function removePath(path,recursive){const a=path.split('/').filter(Boolean),n=a.pop();try{await (await fsDir(a.join('/'))).removeEntry(n,{recursive:!!recursive});return true}catch(e){return false}}
+async function listDir(path){const out=[];try{for await(const [n,h] of (await fsDir(path)).entries())out.push([n,h.kind])}catch(e){}return out}
+const sysPath=n=>'data/system/'+n+'.rdf';
+async function readSys(n){return rdfDecode(await readBytes(sysPath(n)))}
+async function readSysOr(n){try{return await readSys(n)}catch(e){return ''}}
+// the first version of every data file is kept as <name>.rdf.bak
+async function writeSys(n,xml){const p=sysPath(n);if(await exists(p)&&!await exists(p+'.bak'))await writeBytes(p+'.bak',await readBytes(p));await writeBytes(p,rdfEncode(xml))}
+
+// ================= what the game knows (names for the lists) =================
+const DB={funkeys:[],items:[],marts:[],rooms:[],zones:[],games:[],cats:[],msgs:{}};
+async function loadDB(){
+  const rows=(t,tag)=>[...t.matchAll(new RegExp('<'+tag+'\\b([^>]*)>','g'))].map(m=>attrsOf(m[1]));
+  const [f,i,m,g,z,ga,gu,me]=await Promise.all(['funkeys','items','marts','gamerooms','zones','games','guide','messages'].map(readSysOr));
+  DB.msgs={};for(const r of rows(me,'message'))DB.msgs[r.id]=r.txt;
+  DB.funkeys=rows(f,'funkey').filter(r=>r.url);DB.items=rows(i,'item');DB.zones=rows(z,'zone');
+  DB.marts=rows(m,'mart').map(r=>({...r,name:DB.msgs['mart_'+r.id]||(r.url||'').replace(/\.swf$/i,'').replace(/_/g,' ')}));
+  DB.rooms=rows(g,'gameroom').map(r=>({...r,name:DB.msgs['gr_'+r.id]||r.name||r.id}));
+  DB.games=rows(ga,'game').filter(r=>r.url).map(r=>({...r,name:r.name||r.id}));
+  DB.cats=rows(gu,'category').filter(r=>+r.id!==25);
+}
+const FK_KIND=['','rare','very rare'],fkLabel=f=>f.name+(+f.rarity?' ('+[T('normal','normal'),T('rare','rare'),T('very rare','très rare')][+f.rarity]+')':'');
+
+// ================= Flash files: read pictures, draw the first image, write flip-books =================
+async function pipe(u8,s){const w=s.writable.getWriter();w.write(u8).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(s.readable).arrayBuffer())}
+const inflate=u8=>pipe(u8,new DecompressionStream('deflate')),deflate=u8=>pipe(u8,new CompressionStream('deflate'));
+const isSwf=u8=>(u8[0]===0x46||u8[0]===0x43)&&u8[1]===0x57&&u8[2]===0x53;
+class BitIn{constructor(b,p){this.b=b;this.p=p*8}
+  u(n){let v=0;while(n-->0){v=v*2+((this.b[this.p>>3]>>(7-(this.p&7)))&1);this.p++}return v}
+  s(n){const v=this.u(n);return n&&v>=2**(n-1)?v-2**n:v}
+  al(){this.p=(this.p+7)&~7;return this.p>>3}}
+const cstr=(b,p)=>{let e=p;while(b[e])e++;return [new TextDecoder('latin1').decode(b.subarray(p,e)),e+1]};
+const u16=(b,p)=>b[p]|b[p+1]<<8,u32=(b,p)=>(b[p]|b[p+1]<<8|b[p+2]<<16)+b[p+3]*16777216;
+function readRect(b,p){const r=new BitIn(b,p),n=r.u(5),v=[r.s(n)/20,r.s(n)/20,r.s(n)/20,r.s(n)/20];return [{x0:v[0],x1:v[1],y0:v[2],y1:v[3]},r.al()]}
+function readMatrix(b,p){const r=new BitIn(b,p);let a=1,d=1,bb=0,c=0,n;if(r.u(1)){n=r.u(5);a=r.s(n)/65536;d=r.s(n)/65536}if(r.u(1)){n=r.u(5);bb=r.s(n)/65536;c=r.s(n)/65536}n=r.u(5);const x=r.s(n)/20,y=r.s(n)/20;return [[a,bb,c,d,x,y],r.al()]}
+function readCx(b,p,alpha){const r=new BitIn(b,p),ha=r.u(1),hm=r.u(1),n=r.u(4),k=alpha?4:3,o={m:[256,256,256,256],a:[0,0,0,0]};if(hm)for(let i=0;i<k;i++)o.m[i]=r.s(n);if(ha)for(let i=0;i<k;i++)o.a[i]=r.s(n);return [o,r.al()]}
+function swfTags(b,p){const out=[];while(p+2<=b.length){const h=u16(b,p);p+=2;const t=h>>6;let l=h&63;if(l===63){l=u32(b,p);p+=4}out.push([t,b.subarray(p,p+l)]);p+=l;if(!t)break}return out}
+async function swfOpen(u8){
+  const b=u8[0]===0x43?await inflate(u8.subarray(8)):u8.subarray(8);const [rect,p]=readRect(b,0);
+  const S={rect,fps:b[p+1],frames:u16(b,p+2),tags:swfTags(b,p+4),dict:new Map(),jt:null,exports:{}};
+  const walk=ts=>{for(const [t,d] of ts){if(t===8)S.jt=d;else if([2,22,32,83,46,84].includes(t))S.dict.set(u16(d,0),{k:'shape',t,d});else if([6,20,21,35,36,90].includes(t))S.dict.set(u16(d,0),{k:'bits',t,d});else if(t===39)S.dict.set(u16(d,0),{k:'sprite',tags:swfTags(d,4),n:u16(d,2)});else if(t===56){let q=2;for(let i=u16(d,0);i>0;i--){const id=u16(d,q),[s,e]=cstr(d,q+2);S.exports[s]=id;q=e}}}};
+  walk(S.tags);return S}
+// a picture of the library -> canvas with straight alpha (cached)
+async function swfBits(S,id){const o=S.dict.get(id);if(!o||o.k!=='bits')return null;if(o.c!==undefined)return o.c;o.c=null;
+  const {t,d}=o;
+  if(t===20||t===36){const fmt=d[2],w=u16(d,3),h=u16(d,5),al=t===36;let q=7,pal=0;if(fmt===3){pal=d[7]+1;q=8}const raw=await inflate(d.subarray(q)),c=canvas(w,h),g=c2(c),im=g.createImageData(w,h),o8=im.data;
+    const put=(i,r,gg,b,a)=>{if(a&&a<255){r=Math.min(255,r*255/a);gg=Math.min(255,gg*255/a);b=Math.min(255,b*255/a)}o8[i]=r;o8[i+1]=gg;o8[i+2]=b;o8[i+3]=a};
+    if(fmt===5)for(let i=0;i<w*h*4;i+=4)put(i,raw[i+1],raw[i+2],raw[i+3],al?raw[i]:255);
+    else if(fmt===3){const ps=al?4:3,st=(w+3)&~3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=raw[pal*ps+y*st+x]*ps;put((y*w+x)*4,raw[k],raw[k+1],raw[k+2],al?raw[k+3]:255)}}
+    else if(fmt===4){const st=(w*2+3)&~3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=raw[y*st+x*2]<<8|raw[y*st+x*2+1];put((y*w+x)*4,(v>>10&31)*8.2,(v>>5&31)*8.2,(v&31)*8.2,255)}}
+    g.putImageData(im,0,0);return o.c=c}
+  let j,alpha=null;if(t===35||t===90){const n=u32(d,2),q=t===90?8:6;j=d.subarray(q,q+n);if(d.length>q+n+2)alpha=await inflate(d.subarray(q+n)).catch(()=>null)}else j=d.subarray(2);
+  // broken but legal in Flash: FFD9FFD8 at the start or in the middle of the JPEG
+  if(t===6&&S.jt){const n=new Uint8Array(S.jt.length+j.length);n.set(S.jt);n.set(j,S.jt.length);j=n}
+  let f8=j;{const cut=[];for(let i=0;i<j.length-3;i++)if(j[i]===0xFF&&j[i+1]===0xD9&&j[i+2]===0xFF&&j[i+3]===0xD8){cut.push(i);i+=3}if(cut.length){let q=0;const L=[];for(const c of cut){L.push(j.subarray(q,c));q=c+4}L.push(j.subarray(q));f8=cat(...L)}}
+  const type=f8[0]===0x89?'image/png':f8[0]===0x47?'image/gif':'image/jpeg';let bm;try{bm=await createImageBitmap(new Blob([f8],{type}))}catch(e){return null}
+  const c=canvas(bm.width,bm.height),g=c2(c);g.drawImage(bm,0,0);
+  if(alpha&&alpha.length>=bm.width*bm.height){const im=g.getImageData(0,0,c.width,c.height),o8=im.data;for(let i=0;i<c.width*c.height;i++){const a=alpha[i];o8[i*4+3]=a;if(a&&a<255)for(let k=0;k<3;k++)o8[i*4+k]=Math.min(255,o8[i*4+k]*255/a)}g.putImageData(im,0,0)}
+  return o.c=c}
+// shape -> list of {path,fill} (enough of the format for props, furniture and characters)
+function readShape(o){if(o.s)return o.s;const {t,d}=o,al=t===32||t===83,out=[];let [box,p]=readRect(d,2);if(t===83)p=readRect(d,p)[1]+1;if(t===46||t===84)return o.s={box,parts:[]};
+  let fills,lines;
+  const col=()=>{const c=[d[p],d[p+1],d[p+2],al?d[p+3]:255];p+=al?4:3;return c};
+  const fillStyle=()=>{const k=d[p++];if(k===0)return {c:col()};if(k===0x10||k===0x12||k===0x13){const [m,q]=readMatrix(d,p);p=q;const n=d[p++]&15,st=[];for(let i=0;i<n;i++){const r=d[p++]/255;st.push([r,col()])}if(k===0x13)p+=2;return {g:k===0x10?'l':'r',m,st}}const id=u16(d,p),[m,q]=readMatrix(d,p+2);p=q;return {b:id,m,rep:!(k&1)}};
+  const styles=()=>{let n=d[p++];if(n===255&&t!==2){n=u16(d,p);p+=2}fills=[];for(let i=0;i<n;i++)fills.push(fillStyle());n=d[p++];if(n===255){n=u16(d,p);p+=2}lines=[];for(let i=0;i<n;i++){const w=u16(d,p)/20;p+=2;if(t===83){const f=d[p];p+=2;if((f>>4&3)===2)p+=2;if(f&8)lines.push({w,...fillStyle()});else lines.push({w,c:col()})}else lines.push({w,c:col()})}};
+  styles();
+  let edges=[],ls=[];const flush=()=>{fills.forEach((f,i)=>{const es=edges.filter(e=>e.f===i+1);if(es.length)out.push({fill:f,path:chain(es)})});lines.forEach((l,i)=>{const es=ls.filter(e=>e.f===i+1);if(es.length)out.push({line:l,path:chain(es,1)})});edges=[];ls=[]};
+  let r=new BitIn(d,p),nf=r.u(4),nl=r.u(4),x=0,y=0,f0=0,f1=0,l=0;
+  for(let guard=0;guard<200000&&(r.p>>3)<d.length;guard++){
+    if(!r.u(1)){const f=r.u(5);if(!f)break;if(f&1){const n=r.u(5);x=r.s(n)/20;y=r.s(n)/20}if(f&2)f0=r.u(nf);if(f&4)f1=r.u(nf);if(f&8)l=r.u(nl);if(f&16){flush();p=r.al();styles();r=new BitIn(d,p);nf=r.u(4);nl=r.u(4);f0=f1=l=0}}
+    else{const x0=x,y0=y;let c=null;if(r.u(1)){const n=r.u(4)+2;if(r.u(1)){x+=r.s(n)/20;y+=r.s(n)/20}else if(r.u(1))y+=r.s(n)/20;else x+=r.s(n)/20}else{const n=r.u(4)+2;const cx=x+r.s(n)/20,cy=y+r.s(n)/20;x=cx+r.s(n)/20;y=cy+r.s(n)/20;c=[cx,cy]}
+      if(f1)edges.push({f:f1,a:[x0,y0],b:[x,y],c});if(f0)edges.push({f:f0,a:[x,y],b:[x0,y0],c});if(l)ls.push({f:l,a:[x0,y0],b:[x,y],c})}}
+  flush();return o.s={box,parts:out}}
+function chain(es,open){const key=p=>Math.round(p[0]*20)+','+Math.round(p[1]*20),P=new Path2D(),by=new Map();es.forEach(e=>{const k=key(e.a);(by.get(k)||by.set(k,[]).get(k)).push(e)});
+  const used=new Set();for(const s of es){if(used.has(s))continue;let e=s;P.moveTo(e.a[0],e.a[1]);while(e&&!used.has(e)){used.add(e);if(e.c)P.quadraticCurveTo(e.c[0],e.c[1],e.b[0],e.b[1]);else P.lineTo(e.b[0],e.b[1]);e=(by.get(key(e.b))||[]).find(q=>!used.has(q))}if(!open)P.closePath()}return P}
+function displayList(tags,frame){const L=new Map();let f=1,label=typeof frame==='string';for(const [t,d] of tags){
+    if(t===1){if(!label&&f>=frame)break;f++}
+    else if(t===43&&label&&cstr(d,0)[0]===frame){label=false;frame=f}
+    else if(t===26||t===70){const fl=d[0];let p=1,f2=0;if(t===70){f2=d[1];p=2}const dp=u16(d,p);p+=2;if(f2&8||(f2&16&&fl&2))p=cstr(d,p)[1];const o=(fl&1&&L.get(dp))||{m:[1,0,0,1,0,0]},n={...o};if(fl&2){n.id=u16(d,p);p+=2}if(fl&4){[n.m,p]=readMatrix(d,p)}if(fl&8){[n.cx,p]=readCx(d,p,1)}if(fl&16){n.ratio=u16(d,p);p+=2}if(fl&32){[n.name,p]=cstr(d,p)}if(fl&64){n.clip=u16(d,p)}L.set(dp,n)}
+    else if(t===4){const [m]=readMatrix(d,4);L.set(u16(d,2),{id:u16(d,0),m})}
+    else if(t===28)L.delete(u16(d,0));else if(t===5)L.delete(u16(d,2))}
+  return [...L.entries()].sort((a,b)=>a[0]-b[0])}
+async function preload(S,tags,frame,seen){for(const [,o] of displayList(tags,frame)){const c=S.dict.get(o.id);if(!c||seen.has(o.id))continue;seen.add(o.id);if(c.k==='shape')for(const q of readShape(c).parts){const b=(q.fill||q.line).b;if(b!=null&&b!==65535)await swfBits(S,b)}else if(c.k==='sprite')await preload(S,c.tags,S.sub||1,seen)}}
+function drawList(g,S,tags,frame,alpha){const L=displayList(tags,frame);let clipTo=0;for(const [dp,o] of L){
+    if(clipTo&&dp>clipTo){g.restore();clipTo=0}
+    const c=S.dict.get(o.id);if(!c)continue;
+    if(o.clip){if(clipTo)g.restore();g.save();clipTo=o.clip;if(c.k==='shape'){const P=new Path2D();for(const q of readShape(c).parts)if(q.fill)P.addPath(q.path,new DOMMatrix(o.m));g.clip(P)}continue}
+    const a=alpha*(o.cx?clamp((o.cx.m[3]+o.cx.a[3])/256,0,1):1);if(a<=0)continue;
+    g.save();g.transform(...o.m);
+    if(c.k==='shape')for(const q of readShape(c).parts){const f=q.fill||q.line;g.globalAlpha=a;let st=null;
+        const tint=k=>{const cx=o.cx;return cx?k.slice(0,3).map((v,i)=>clamp(v*cx.m[i]/256+cx.a[i],0,255)).concat(k[3]):k},css=k=>{k=tint(k);return `rgba(${k[0]|0},${k[1]|0},${k[2]|0},${k[3]/255})`};
+        if(f.c)st=css(f.c);else if(f.g){const G=f.g==='l'?g.createLinearGradient(-819.2,0,819.2,0):g.createRadialGradient(0,0,0,0,0,819.2);for(const [r,k] of f.st)G.addColorStop(clamp(r,0,1),css(k));st=G}
+        else if(f.b!=null){const im=S.dict.get(f.b);if(!im||!im.c)continue;st=g.createPattern(im.c,'repeat');st.setTransform(new DOMMatrix([f.m[0]/20,f.m[1]/20,f.m[2]/20,f.m[3]/20,f.m[4],f.m[5]]))}
+        if(!st)continue;
+        if(q.fill){if(f.g){g.save();g.clip(q.path,'evenodd');g.transform(...f.m);g.fillStyle=st;g.fillRect(-2e3,-2e3,4e3,4e3);g.restore()}else{g.fillStyle=st;g.fill(q.path,'evenodd')}}
+        else{g.strokeStyle=st;g.lineWidth=Math.max(f.w,.5);g.lineJoin=g.lineCap='round';g.stroke(q.path)}}
+    else if(c.k==='sprite')drawList(g,S,c.tags,S.sub||1,a);
+    g.restore()}
+  if(clipTo)g.restore()}
+// draw one frame -> {c: trimmed canvas, x, y: its place on the stage} or null when nothing is drawn
+async function swfRender(S,frame,pad){pad=pad||200;await preload(S,S.tags,frame,new Set());const w=S.rect.x1-S.rect.x0,h=S.rect.y1-S.rect.y0;const c=canvas(clamp(w,60,1800)+pad*2,clamp(h,60,1800)+pad*2),g=c2(c);g.translate(pad,pad);drawList(g,S,S.tags,frame,1);const t=trim(c);return t&&{c:t.c,x:t.x-pad,y:t.y-pad}}
+function bbox(c,min){const {width:w,height:h}=c,d=c2(c).getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>(min||8)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+function trim(c){const b=bbox(c);if(!b)return null;const o=canvas(b.w,b.h);c2(o).drawImage(c,-b.x,-b.y);return {c:o,x:b.x,y:b.y}}
+// any picture file of the game or of the user (the game has .png and .jpg files that are really Flash movies)
+async function bytesToCanvas(u8){if(isSwf(u8)){const S=await swfOpen(u8);// some movies start empty: look further, on the main timeline and inside the clips
+    for(const [f,sub] of [[1,1],[S.frames,1],[2,2],[5,12],[S.frames,40],[1,90]]){S.sub=sub;const r=await swfRender(S,Math.min(f,S.frames));if(r&&r.c.width*r.c.height>9)return Object.assign(r.c,{ox:r.x,oy:r.y,swf:true})}return null}const bm=await createImageBitmap(new Blob([u8])),c=canvas(bm.width,bm.height);c2(c).drawImage(bm,0,0);return c}
+// the picture of a map tile fills its whole tile
+async function tileCanvas(u8){if(!isSwf(u8))return createImageBitmap(new Blob([u8]));const S=await swfOpen(u8);for(const [id,o] of S.dict)if(o.k==='bits')return swfBits(S,id);throw new Error('no picture')}
+
+// ---------------- writer
+class Out{constructor(){this.a=[]}u8(...v){for(const x of v)this.a.push(x&255);return this}u16(...v){for(const x of v)this.a.push(x&255,x>>8&255);return this}u32(v){this.a.push(v&255,v>>>8&255,v>>>16&255,v>>>24&255);return this}str(s){for(const c of new TextEncoder().encode(s))this.a.push(c);this.a.push(0);return this}raw(b){for(let i=0;i<b.length;i++)this.a.push(b[i]);return this}get b(){return new Uint8Array(this.a)}}
+class BitOut{constructor(){this.v=[]}u(n,x){for(let i=n-1;i>=0;i--)this.v.push(Math.floor(x/2**i)%2);return this}s(n,x){return this.u(n,x<0?x+2**n:x)}get b(){const o=new Uint8Array(Math.ceil(this.v.length/8));this.v.forEach((b,i)=>{if(b)o[i>>3]|=128>>(i&7)});return o}}
+const sbits=(...v)=>{let n=1;for(const x of v)while(x<-(2**(n-1))||x>=2**(n-1))n++;return n};
+const wRect=(x0,x1,y0,y1)=>{const v=[x0,x1,y0,y1].map(q=>Math.round(q*20)),n=sbits(...v),b=new BitOut().u(5,n);v.forEach(q=>b.s(n,q));return b.b};
+const wMatrix=m=>{const [a,b,c,d,x,y]=m,o=new BitOut();const A=Math.round(a*65536),D=Math.round(d*65536),B=Math.round(b*65536),C=Math.round(c*65536);if(A!==65536||D!==65536){const n=sbits(A,D);o.u(1,1).u(5,n).s(n,A).s(n,D)}else o.u(1,0);if(B||C){const n=sbits(B,C);o.u(1,1).u(5,n).s(n,B).s(n,C)}else o.u(1,0);const X=Math.round(x*20),Y=Math.round(y*20),n=X||Y?sbits(X,Y):0;o.u(5,n);if(n)o.s(n,X).s(n,Y);return o.b};
+const wAlpha=a=>{const A=Math.round(clamp(a,0,1)*256),n=sbits(256,A),o=new BitOut().u(1,0).u(1,1).u(4,n);[256,256,256,A].forEach(v=>o.s(n,v));return o.b};
+const cat=(...p)=>{let n=0;for(const x of p)n+=x.length;const o=new Uint8Array(n);n=0;for(const x of p){o.set(x,n);n+=x.length}return o};
+const wTag=(t,b)=>{b=b||new Uint8Array(0);const long=b.length>=63||t===36||t===32||t===39;const h=new Out().u16(t<<6|(long?63:b.length));if(long)h.u32(b.length);return cat(h.b,b)};
+const wLabel=s=>wTag(43,new Out().str(s).b),FRAME=wTag(1);
+// o: {depth,id,m,alpha,move,name,clipActions}
+function wPlace(o){const w=new Out();let f=(o.move?1:0)|(o.id!=null?2:0)|(o.m?4:0)|(o.alpha!=null?8:0)|(o.name?32:0);w.u8(f).u16(o.depth);if(o.id!=null)w.u16(o.id);if(o.m)w.raw(wMatrix(o.m));if(o.alpha!=null)w.raw(wAlpha(o.alpha));if(o.name)w.str(o.name);return wTag(26,w.b)}
+const wRemove=d=>wTag(28,new Out().u16(d).b);
+// actions: compiled from src/*.as by build_studio.py
+const wAction=hex=>wTag(12,cat(hex2arr(hex),new Uint8Array(1)));
+class SwfOut{
+  constructor(w,h,fps){Object.assign(this,{w,h,fps,id:1,defs:[],body:[],frames:0,pics:new Map()})}
+  // picture -> library id of its bitmap (premultiplied ARGB, lossless). Same picture twice = stored once.
+  async bits(c){const w=c.width,h=c.height,d=c2(c).getImageData(0,0,w,h).data,o=new Uint8Array(w*h*4);let hash=2166136261;for(let i=0;i<d.length;i+=4){const a=d[i+3];o[i]=a;o[i+1]=d[i]*a/255;o[i+2]=d[i+1]*a/255;o[i+3]=d[i+2]*a/255;hash=Math.imul(hash^(o[i]|o[i+1]<<8|o[i+2]<<16|o[i+3]<<24),16777619)}
+    const k=w+'x'+h+':'+hash;if(this.pics.has(k))return this.pics.get(k);const id=this.id++;this.defs.push(wTag(36,cat(new Out().u16(id).u8(5).u16(w,h).b,await deflate(o))));this.pics.set(k,id);return id}
+  // picture drawn as a rectangle, top left corner at 0,0; scale = size on screen of one of its pixels
+  async pic(c,scale){scale=scale||1;const b=await this.bits(c),k='s'+b+':'+scale;if(this.pics.has(k))return this.pics.get(k);const id=this.shape([[0,0,c.width*scale,c.height*scale]],{bits:b,scale});this.pics.set(k,id);return id}
+  shape(rects,fill){const id=this.id++;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rects){x0=Math.min(x0,r[0]);y0=Math.min(y0,r[1]);x1=Math.max(x1,r[2]);y1=Math.max(y1,r[3])}
+    const w=new Out().u16(id).raw(wRect(x0,x1,y0,y1)).u8(1);if(fill.bits!=null)w.u8(0x41).u16(fill.bits).raw(wMatrix([20*fill.scale,0,0,20*fill.scale,0,0]));else w.u8(0,...fill.color);w.u8(0);
+    const b=new BitOut().u(4,1).u(4,0);rects.forEach((r,i)=>{const [X0,Y0,X1,Y1]=r.map(v=>Math.round(v*20)),n=sbits(X0,Y0);b.u(1,0).u(1,0).u(1,0).u(1,i?0:1).u(1,0).u(1,1).u(5,n).s(n,X0).s(n,Y0);if(!i)b.u(1,1);for(const [dx,dy] of [[X1-X0,0],[0,Y1-Y0],[X0-X1,0],[0,Y0-Y1]]){const v=dx||dy,m=Math.max(2,sbits(v));b.u(1,1).u(1,1).u(4,m-2).u(1,0).u(1,dy?1:0).s(m,v)}});b.u(1,0).u(5,0);
+    this.defs.push(wTag(32,cat(w.b,b.b)));return id}
+  // invisible button with the outline of the picture
+  hitButton(c,scale,x,y){const band=Math.max(4,Math.round(8/scale)),d=c2(c).getImageData(0,0,c.width,c.height).data,R=[];for(let t=0;t<c.height;t+=band){let a=1e9,z=-1;for(let v=t;v<Math.min(c.height,t+band);v++)for(let u=0;u<c.width;u++)if(d[(v*c.width+u)*4+3]>24){if(u<a)a=u;if(u>z)z=u}if(z>=0)R.push([a*scale+x,t*scale+y,(z+1)*scale+x,Math.min(c.height,t+band)*scale+y])}
+    const s=this.shape(R.length?R:[[0,0,10,10]],{color:[0,0,0,255]}),id=this.id++;this.defs.push(wTag(34,cat(new Out().u16(id).u8(0).u16(0).u8(8).u16(s,1).b,wMatrix([1,0,0,1,0,0]),wAlpha(1),new Uint8Array(1))));return id}
+  sprite(tags,frames){const id=this.id++;this.defs.push(wTag(39,cat(new Out().u16(id,frames).b,...tags,wTag(0))));return id}
+  add(...t){this.body.push(...t)}
+  frame(){this.body.push(FRAME);this.frames++}
+  exportAs(list){this.defs.push(wTag(56,cat(new Out().u16(list.length).b,...list.map(([id,n])=>new Out().u16(id).str(n).b))))}
+  async bytes(){const body=cat(wRect(0,this.w,0,this.h),new Out().u16(this.fps<<8,this.frames).b,wTag(9,new Uint8Array([255,255,255])),...this.defs,...this.body,wTag(0)),z=await deflate(body);return cat(new Out().u8(0x43,0x57,0x53,8).u32(body.length+8).b,z)}
+}
+
+// ================= packs: everything made here lives in FunkeyReborn/content/<pack>/ =================
+//   content.json      what the pack adds (the same file is read by FunkeyReborn/core/content.py)
+//   files/…           files copied into the game folder
+//   src/<id>.json     what the creators need to open the thing again
+// Every row added to the game's data files carries mod="<pack>", so a pack can be taken out without touching the rest.
+const PACKS='FunkeyReborn/content';
+let packs=[],pack=null;
+const J=o=>JSON.stringify(o,null,1),readJson=async p=>JSON.parse(new TextDecoder().decode(await readBytes(p)));
+const emptyPack=(id,name)=>({format:1,id,name,author:'',version:'1.0.0',funkeys:[],items:[],decor:[]});
+async function loadPacks(){packs=[];for(const [n,k] of await listDir(PACKS)){if(k!=='directory')continue;try{const p=await readJson(PACKS+'/'+n+'/content.json');if(p.id===n)packs.push({...emptyPack(n,n),...p})}catch(e){}}
+  packs.sort((a,b)=>a.name.localeCompare(b.name));let last='';try{last=localStorage.getItem('fk_studio_pack')}catch(e){}
+  pack=packs.find(p=>pack&&p.id===pack.id)||packs.find(p=>p.id===last)||packs[0]||null}
+function usePack(p){pack=p;try{localStorage.setItem('fk_studio_pack',p.id)}catch(e){}}
+const packDir=p=>PACKS+'/'+p.id;
+const savePackFile=p=>writeBytes(packDir(p)+'/content.json',J(p));
+async function newPack(name){let id=slug(name)||'pack';if(!/^[a-z]/.test(id))id='p_'+id;const base=id;for(let i=2;packs.some(p=>p.id===id);i++)id=base+'_'+i;const p=emptyPack(id,name);packs.push(p);await savePackFile(p);usePack(p);return p}
+async function needPack(){if(pack)return pack;const i=el('input',{type:'text',value:T('My pack','Mon pack'),maxLength:40});const r=await dlg([el('h2',{},T('Name your pack','Donne un nom à ton pack')),el('p',{},T('A pack holds the Funkeys, items and pictures you make. You can share it as one file.','Un pack regroupe les Funkeys, objets et images que tu crées. Tu peux le partager en un seul fichier.')),i],[[T('Cancel','Annuler'),null],[T('Create','Créer'),()=>i.value.trim()||undefined,'pri']]);return r?newPack(r):null}
+
+// ---------------- rows of the data files (keep in step with core/content.py)
+const rowRe=id=>new RegExp('\\s*<(funkey|item|mart|message)\\b[^>]*?\\bmod="'+id+'"[^>]*?(?:/>|>[\\s\\S]*?</\\1>)','g');
+// rows go right after the last one, so that taking them out gives back exactly the same file
+const inEnd=(xml,tag,rows)=>{const i=xml.lastIndexOf('</'+tag+'>');if(i<0||!rows.length)return xml;const j=xml.slice(0,i).trimEnd().length;return xml.slice(0,j)+rows.map(r=>'\n  '+r).join('')+xml.slice(j)};
+const ACCESS_FILES=['zones','games','gamerooms','marts'];
+function fixShops(xml){return xml.replace(/<mart\b([^>]*)>([\s\S]*?)<\/mart>/g,(all,at,body)=>{if(/\bmod="/.test(at))return all;const o=attrsOf(at);const n=(body.match(/<item\b[^>]*\bmod="/g)||[]).length,base=o.mod_show||o['show-items'];if(!n&&!o.mod_show)return all;if(n){o.mod_show=base;o['show-items']=String(+base+n)}else{o['show-items']=base;delete o.mod_show}return '<mart '+attrStr(o)+'>'+body+'</mart>'})}
+function packRows(p){
+  const m=p.id,fk=p.funkeys.map(f=>`<funkey series="${xesc(f.series)}" id="${f.id}" url="${xesc(f.url)}" rarity="${+f.rarity||0}" name="${xesc(f.name)}" mod="${m}"><txt>${xesc(f.text||'')}</txt></funkey>`);
+  const it=[];for(const i of p.items)i.variants.forEach((v,k)=>{const o={id:i.id+String.fromCharCode(97+k),name:v,type:i.type,cat:'0',loc:i.loc,cost:i.cost,r:i.rarity,f:i.file,i:i.icon,ox:i.ox,oy:i.oy,busy:i.busy};if(!i.busy)o.no_busy='1';if(!i.on_items)o.p1='1';if(i.area){o.p2='1';o.pa=i.area}o.mod=m;it.push('<item '+attrStr(o)+'/>')});
+  return {fk,it}}
+const itemIds=i=>i.variants.map((v,k)=>i.id+String.fromCharCode(97+k));
+function applyPack(files,p){const m=p.id;for(const n in files)files[n]=files[n].replace(rowRe(m),'');return files}
+function addPack(files,p){const m=p.id,{fk,it}=packRows(p);files.funkeys=inEnd(files.funkeys,'funkeys',fk);files.items=inEnd(files.items,'items',it);
+  for(const f of p.funkeys)if(f.like)for(const n of ACCESS_FILES)files[n]=files[n].replace(new RegExp('<funkey\\s+id="'+f.like+'"\\s*/>','g'),s=>s+`<funkey id="${f.id}" mod="${m}"/>`);
+  for(const i of p.items)for(const s of i.shops||[])files.marts=files.marts.replace(new RegExp('(<mart\\b[^>]*\\bid="'+s+'"[^>]*>[\\s\\S]*?<items>)'),(a)=>a+itemIds(i).map(x=>`<item id="${x}" mod="${m}"/>`).join(''));
+  if(p.shop&&p.items.length){const ids=p.items.flatMap(itemIds),s=p.shop,acc=[...new Set([...files.funkeys.matchAll(/<funkey\b[^>]*\bid="([^"]+)"/g)].map(q=>q[1]))];
+    files.marts=inEnd(files.marts,'marts',[`<mart id="${s.id}" url="${xesc(s.look)}" show-items="${ids.length}" currency="coins" mod="${m}"><access>${acc.map(a=>`<funkey id="${a}"/>`).join('')}</access><items>${ids.map(x=>`<item id="${x}"/>`).join('')}</items></mart>`]);
+    files.messages=inEnd(files.messages,'messages',[`<message id="mart_${s.id}" txt="${xesc(s.name)}" mod="${m}"/>`])}
+  return files}
+async function syncData(removed,added){const names=['funkeys','items','messages',...ACCESS_FILES],files={},before={};for(const n of names)before[n]=files[n]=await readSys(n);
+  if(removed)applyPack(files,removed);if(added)addPack(files,added);files.marts=fixShops(files.marts);for(const n of names)if(files[n]!==before[n])await writeSys(n,files[n]);await loadDB()}
+async function filesOf(base,rel){const out=[];for(const [n,k] of await listDir(base+(rel?'/'+rel:''))){const r=rel?rel+'/'+n:n;if(k==='directory')out.push(...await filesOf(base,r));else out.push(r)}return out}
+// only these folders of the game may receive files from a pack
+const FILE_OK=/^(funkeys|items|zones|misc\/codex)\/[\w.-]+\.(swf|png|jpg)$/;
+// …and only under names that belong to the pack: a pack never replaces a picture of the game
+const ownFile=(p,f)=>FILE_OK.test(f)&&(f.split('/').pop().toLowerCase().startsWith(p.id+'_')||p.items.some(i=>f==='items/'+i.file&&i.file===i.id+'.swf'||f==='items/'+i.icon&&i.icon===i.id+'_i.swf')||p.funkeys.some(k=>f==='misc/codex/auto_'+k.id+'.png'));
+async function installPack(p){await syncData(p,p);for(const f of await filesOf(packDir(p)+'/files',''))if(ownFile(p,f))await writeBytes(f,await readBytes(packDir(p)+'/files/'+f))}
+async function uninstallPack(p){await syncData(p,null);for(const f of await filesOf(packDir(p)+'/files',''))if(ownFile(p,f))await removePath(f)}
+async function installed(p){return (await readSysOr('funkeys')).includes('mod="'+p.id+'"')||(await readSysOr('items')).includes('mod="'+p.id+'"')}
+// add or replace one thing: {kind:'funkeys'|'items'|'decor', row, files:{path:bytes}, src}
+async function putInPack(p,kind,row,files,src){const key=kind==='decor'?'url':'id',i=p[kind].findIndex(x=>x[key]===row[key]);if(i<0)p[kind].push(row);else p[kind][i]=row;
+  for(const f in files)await writeBytes(packDir(p)+'/files/'+f,files[f]);if(src)await writeBytes(packDir(p)+'/src/'+kind+'_'+slug(row[key])+'.json',JSON.stringify(src));
+  await savePackFile(p);await syncData(p,p);for(const f in files)await writeBytes(f,files[f])}
+async function dropFromPack(p,kind,row){const key=kind==='decor'?'url':'id';p[kind]=p[kind].filter(x=>x[key]!==row[key]);const fs=kind==='funkeys'?['funkeys/'+row.url,'misc/codex/auto_'+row.id+'.png']:kind==='items'?['items/'+row.file,'items/'+row.icon]:['zones/'+row.url];
+  for(const f of fs){await removePath(f);await removePath(packDir(p)+'/files/'+f)}await removePath(packDir(p)+'/src/'+kind+'_'+slug(row[key])+'.json');await savePackFile(p);await syncData(p,p)}
+const taken=(kind,id)=>DB[kind].some(x=>x.id===id||kind==='items'&&parseInt(x.id)===+id)||packs.some(p=>p[kind].some(x=>x.id===id));
+function newId(kind){for(;;){const id=kind==='funkeys'?'0F'+Math.floor(Math.random()*0x1000000).toString(16).toUpperCase().padStart(6,'0'):String(10000+Math.floor(Math.random()*59999));if(!taken(kind,id))return id}}
+
+// ---------------- zip (stored or deflated entries, enough for our own files and for zips made by the system)
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0>>>0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^c>>>8;return ~c>>>0};
+function zipMake(files){const parts=[],dirs=[];let off=0;for(const n in files){const d=files[n],nb=new TextEncoder().encode(n),c=crc32(d),h=new Out().u32(0x04034b50).u16(20,0x800,0,0,0x5A21).u32(c).u32(d.length).u32(d.length).u16(nb.length,0).raw(nb).b;parts.push(h,d);dirs.push(new Out().u32(0x02014b50).u16(20,20,0x800,0,0,0x5A21).u32(c).u32(d.length).u32(d.length).u16(nb.length,0,0,0,0).u32(0).u32(off).raw(nb).b);off+=h.length+d.length}
+  const cd=cat(...dirs);return new Blob([...parts,cd,new Out().u32(0x06054b50).u16(0,0,dirs.length,dirs.length).u32(cd.length).u32(off).u16(0).b],{type:'application/zip'})}
+async function zipRead(b){let e=b.length-22;while(e>=0&&u32(b,e)!==0x06054b50)e--;if(e<0)throw new Error(T('This is not a zip file.','Ce fichier n\'est pas un zip.'));const out={};let p=u32(b,e+16),tot=0;for(let i=u16(b,e+10);i>0;i--){if(u32(b,p)!==0x02014b50)break;const m=u16(b,p+10),cs=u32(b,p+20),us=u32(b,p+24),nl=u16(b,p+28),o=u32(b,p+42),n=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+u16(b,p+30)+u16(b,p+32);if(n.endsWith('/'))continue;
+    tot+=us;if(tot>4e8)throw new Error(T('This pack is too large.','Ce pack est trop gros.'));const s=o+30+u16(b,o+26)+u16(b,o+28),d=b.subarray(s,s+cs);if(m===8)out[n]=await pipe(d,new DecompressionStream('deflate-raw'));else if(m===0)out[n]=d}return out}
+async function exportPack(p){const base=packDir(p),files={};for(const f of await filesOf(base,''))files[p.id+'/'+f]=await readBytes(base+'/'+f);download(p.id+'-'+p.version+'.zip',zipMake(files))}
+// -> error text or null
+function checkPack(p){const bad=T('This pack is damaged: ','Ce pack est abîmé : '),L=x=>Array.isArray(x);if(!p||!/^[a-z][a-z0-9_]{0,30}$/.test(p.id||''))return bad+'id';if(!L(p.funkeys)||!L(p.items)||!L(p.decor))return bad+'content.json';
+  for(const f of p.funkeys)if(!/^[0-9A-F]{8}$/.test(f.id)||!/^[\w.-]+\.swf$/.test(f.url)||typeof f.name!=='string'||f.like&&!/^[0-9A-F]{8}$/.test(f.like))return bad+'funkeys';
+  for(const i of p.items)if(!/^\d{1,5}$/.test(i.id)||+i.id>=70000||!/^[\w.-]+\.swf$/.test(i.file)||!/^[\w.-]+\.swf$/.test(i.icon)||!L(i.variants)||!i.variants.length||i.variants.length>26||!['floor','wall','all','air'].includes(i.loc)||(i.shops||[]).some(s=>!/^\d+$/.test(s)))return bad+'items';
+  if(p.shop&&(!/^\d+$/.test(p.shop.id)||typeof p.shop.look!=='string'))return bad+'shop';return null}
+async function importPack(file){const z=await zipRead(new Uint8Array(await file.arrayBuffer()));const cj=Object.keys(z).find(n=>/^([^/]+\/)?content\.json$/.test(n));if(!cj)throw new Error(T('No content.json in this zip: it is not a pack.','Pas de content.json dans ce zip : ce n\'est pas un pack.'));
+  const pre=cj.slice(0,-12),p={...emptyPack('',''),...JSON.parse(new TextDecoder().decode(z[cj]))},err=checkPack(p);if(err)throw new Error(err);
+  const old=packs.find(q=>q.id===p.id);if(old&&!await ask(T(`Replace “${old.name}” (version ${old.version}) with version ${p.version}?`,`Remplacer « ${old.name} » (version ${old.version}) par la version ${p.version} ?`),T('Replace','Remplacer')))return null;
+  if(old){await uninstallPack(old);await loadDB()}
+  const others=packs.filter(q=>q!==old),clash=(k,id)=>DB[k].some(x=>k==='items'?parseInt(x.id)===+id:x.id===id)||others.some(q=>q[k].some(x=>x.id===id));
+  const c=p.funkeys.find(f=>clash('funkeys',f.id))||p.items.find(i=>clash('items',i.id));if(c)throw new Error(T('An id of this pack is already used in your game: ','Un identifiant de ce pack est déjà pris dans ton jeu : ')+c.name+' ('+c.id+')');
+  if(old)await removePath(packDir(old),true);
+  for(const n in z)if(n.startsWith(pre)){const r=n.slice(pre.length);if(r==='content.json'||r.startsWith('files/')&&ownFile(p,r.slice(6))||/^src\/[\w.-]+\.json$/.test(r))await writeBytes(packDir(p)+'/'+r,z[n])}
+  await loadPacks();const q=packs.find(x=>x.id===p.id);usePack(q);await installPack(q);return q}
+
+// ---------------- tab "My content"
+const viewPack={
+  async show(root){
+    const list=async(kind,title,p)=>{const g=el('div',{class:'cards'});for(const r of p[kind]){const key=kind==='decor'?'url':'id',card=el('div',{class:'card'}),im=el('img',{alt:'',class:'pix'});
+        readBytes(packDir(p)+'/src/'+kind+'_'+slug(r[key])+'.json').then(b=>{im.src=JSON.parse(new TextDecoder().decode(b)).thumb||''}).catch(()=>{if(kind==='decor')readBytes(packDir(p)+'/files/zones/'+r.url).then(b=>im.src=URL.createObjectURL(new Blob([b]))).catch(()=>{})});
+        card.append(el('div',{class:'im'},im),el('b',{},r.name),el('div',{class:'row'},kind!=='decor'&&el('button',{onclick:()=>openTab(kind,{p,row:r})},T('Edit','Modifier')),el('button',{class:'bad',onclick:async()=>{if(await ask(T(`Delete “${r.name}” from the pack and from the game?`,`Supprimer « ${r.name} » du pack et du jeu ?`),T('Delete','Supprimer'))){await dropFromPack(p,kind,r);openTab('pack')}}},T('Delete','Supprimer'))));g.append(card)}
+      return el('section',{},el('h2',{},title,' ',el('small',{},String(p[kind].length))),p[kind].length?g:el('p',{class:'hint'},T('Nothing yet.','Rien pour l\'instant.')))};
+    const box=el('div',{class:'page'});root.replaceChildren(box);
+    const bar=el('div',{class:'row'});
+    if(packs.length){const s=el('select',{'aria-label':'Pack',onchange:e=>{usePack(packs.find(p=>p.id===e.target.value));openTab('pack')}},packs.map(p=>el('option',{value:p.id,selected:p===pack},p.name)));bar.append(s)}
+    bar.append(el('button',{onclick:async()=>{const o=pack;pack=null;if(!await needPack())pack=o;openTab('pack')}},T('New pack…','Nouveau pack…')),el('button',{onclick:async()=>{const [f]=await pickFiles('.zip');if(!f)return;try{const p=await importPack(f);if(p){msg(T('Pack installed. Restart the game.','Pack installé. Relance le jeu.'));openTab('pack')}}catch(e){dlg(String(e.message||e))}}},T('Import a pack (.zip)…','Importer un pack (.zip)…')));
+    box.append(el('h1',{},T('My content','Mon contenu')),bar);
+    if(!pack){box.append(el('p',{class:'hint'},T('Create a Funkey or an item, or import the pack of a friend.','Crée un Funkey ou un objet, ou importe le pack d\'un ami.')));return}
+    const p=pack,on=await installed(p),any=p.funkeys.length||p.items.length;
+    const f=(k,l,max)=>el('label',{},l,el('input',{type:'text',value:p[k],maxLength:max,onchange:async e=>{p[k]=e.target.value.trim()||p[k];e.target.value=p[k];await savePackFile(p)}}));
+    box.append(el('div',{class:'fields'},f('name',T('Pack name','Nom du pack'),40),f('author',T('Author','Auteur'),40),f('version','Version',12)),
+      el('p',{class:'hint'},any?(on?T('In the game now. Restart the game after a change: your Funkeys and items are in the F8 menu.','Dans le jeu. Relance le jeu après un changement : tes Funkeys et objets sont dans le menu F8.'):T('Not in the game.','Pas dans le jeu.')):''),
+      el('div',{class:'row'},el('button',{class:'pri',onclick:()=>exportPack(p)},T('Share (.zip)','Partager (.zip)')),any?el('button',{onclick:async()=>{on?await uninstallPack(p):await installPack(p);openTab('pack')}},on?T('Take out of the game','Retirer du jeu'):T('Put in the game','Mettre dans le jeu')):null,
+        el('button',{class:'bad',onclick:async()=>{if(await ask(T(`Delete the pack “${p.name}” and everything in it?`,`Supprimer le pack « ${p.name} » et tout ce qu'il contient ?`),T('Delete','Supprimer'))){await uninstallPack(p);await removePath(packDir(p),true);pack=null;await loadPacks();openTab('pack')}}},T('Delete the pack','Supprimer le pack'))));
+    if(p.items.length){const looks=DB.marts.filter(m=>/mart\.swf$/.test(m.url)&&!m.mod);const save=async()=>{await savePackFile(p);await syncData(p,p);openTab('pack')};
+      box.append(el('section',{},el('h2',{},T('Your own shop','Ta propre boutique')),el('p',{class:'hint'},T('A shop that sells the items of this pack. Open it from the F8 menu, or place it in a world with the level editor.','Une boutique qui vend les objets de ce pack. Ouvre-la depuis le menu F8, ou place-la dans un monde avec l\'éditeur de niveau.')),
+        p.shop?el('div',{class:'fields'},el('label',{},T('Name','Nom'),el('input',{type:'text',value:p.shop.name,maxLength:40,onchange:e=>{p.shop.name=e.target.value||p.name;save()}})),el('label',{},T('Look','Apparence'),el('select',{onchange:e=>{p.shop.look=e.target.value;save()}},looks.map(m=>el('option',{value:m.url,selected:m.url===p.shop.look},m.name)))),el('button',{onclick:()=>{delete p.shop;save()}},T('Close the shop','Fermer la boutique')))
+          :el('button',{onclick:()=>{let id=300;while(DB.marts.some(m=>+m.id===id)||packs.some(q=>q.shop&&+q.shop.id===id))id++;p.shop={id:String(id),name:p.name,look:(looks[0]||{url:'bluemart.swf'}).url};save()}},T('Open a shop','Ouvrir une boutique'))))}
+    box.append(await list('funkeys','Funkeys',p),await list('items',T('Items','Objets'),p),await list('decor',T('Pictures for levels','Images pour les niveaux'),p));
+  }};
+
+// ================= Funkey creator =================
+// A Funkey is a flip-book of 55 x 62 pictures.  The game jumps to fixed frame numbers, so the layout below is not a choice:
+//   1 idle clip · 2-4 faces · 5-84 eight walks of 10 · 85-92 turns · 93 appear · 100 disappear · 105 shake (112 frames)
+const FW=55,FH=62,DIRS=['left_down','left','left_up','up','right_up','right','right_down','down'];
+const IDLE=[['foot_tapping',10],['tapping',7],['head_move',24],['scratch_head',7],['scratch',17],['look_around',26]];
+const SHEET=[...IDLE,['faces',3],...DIRS.map(d=>[d,10]),['turns',8],['shake',7]],SHEET_COLS=26;
+const slots=(()=>{const o=[];SHEET.forEach(([k,n],r)=>{for(let i=0;i<n;i++)o.push({k,i,r})});return o})(),slotAt=(k,i)=>slots.findIndex(s=>s.k===k&&s.i===i);
+// which way the body looks in a slot
+const dirOf=s=>DIRS.includes(s.k)?s.k:s.k==='turns'?['left_down','left_up','up','right_up','right','right_down','right_down','left_down'][s.i]:s.k==='shake'?['right','right_down','down','left_down','down','right_down','right'][s.i]:'down';
+
+// pictures of an existing Funkey, in the order of `slots`
+async function readFunkey(u8){const S=await swfOpen(u8);
+  const seq=async tags=>{const out=[];let cur=null;for(const [t,d] of tags){if(t===26&&d[0]&2)cur=u16(d,3);if(t===28)cur=null;if(t===1)out.push(cur)}return out};
+  const root=await seq(S.tags),spr=async id=>{const o=S.dict.get(id);return o&&o.k==='sprite'?seq(o.tags):[]};
+  const pic=async id=>{const o=S.dict.get(id);if(!o)return null;if(o.k==='sprite'){return pic((await seq(o.tags))[0])}if(o.k!=='shape')return null;const f=readShape(o).parts.find(q=>q.fill&&q.fill.b!=null&&q.fill.b!==65535);return f?{c:await swfBits(S,f.fill.b),m:f.fill.m}:null};
+  const fit=async id=>{const p=await pic(id);if(!p||!p.c)return null;const c=canvas(FW,FH),g=c2(c);g.imageSmoothingQuality='high';g.drawImage(p.c,p.m[4],p.m[5],p.c.width*p.m[0]/20,p.c.height*p.m[3]/20);return c};
+  const lab={};{let f=1;for(const [t,d] of S.tags){if(t===1)f++;else if(t===43)lab[cstr(d,0)[0]]=f}}
+  if(!lab.left_down||!lab.turns)throw new Error(T('This file is not a walking Funkey.','Ce fichier n\'est pas un Funkey qui marche.'));
+  const idle=await spr(root[0]),shake=lab.shake?await spr(root[lab.shake-1]):[],out=[];let n=0;const at=k=>IDLE.slice(0,IDLE.findIndex(x=>x[0]===k)).reduce((a,x)=>a+x[1],0);
+  for(const s of slots){let id;if(IDLE.some(x=>x[0]===s.k))id=idle[at(s.k)+s.i]??idle[0]??root[74];else if(s.k==='faces')id=root[[lab.head,lab.headlib,lab.headlib_][s.i]-1]??(lab.head?root[lab.head-1]:null);else if(s.k==='shake')id=shake[s.i]??root[74+s.i];else id=root[lab[s.k]-1+s.i];
+    const c=id!=null?await fit(id):null;if(c)n++;out.push(c)}
+  if(n<80)throw new Error(T('Not enough pictures in this file.','Pas assez d\'images dans ce fichier.'));
+  return out.map((c,i)=>c||(slots[i].k==='faces'?null:out[slotAt('down',0)]))}
+
+// ---------------- colours
+const rgb2hsl=(r,g,b)=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return [0,0,l];const s=d/(1-Math.abs(2*l-1)||1);let h=M===r?(g-b)/d%6:M===g?(b-r)/d+2:(r-g)/d+4;return [(h*60+360)%360,Math.min(1,s),l]};
+const hsl2rgb=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs(h/60%2-1)),m=l-c/2,[r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return [(r+m)*255,(g+m)*255,(b+m)*255]};
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),rgb2hex=c=>'#'+c.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
+// position of a colour for grouping: its hue counts more than its light (3D shading must stay in one group)
+const cpos=(r,g,b)=>{const l=(r+g+b)/3,k=1/(40+l);return [(r-g)*k*2.2,(g-b)*k*2.2,(r-b)*k*1.6,l/255*.55]};
+const cdist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2+(a[3]-b[3])**2;
+function palette(cans,k){const px=[];for(const c of cans){const d=c2(c).getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4*3)if(d[i+3]>200)px.push([d[i],d[i+1],d[i+2],...cpos(d[i],d[i+1],d[i+2])])}
+  if(!px.length)return [];let cs=[px[0].slice(3)];while(cs.length<k){let best=null,bd=-1;for(let i=0;i<px.length;i+=5){const p=px[i].slice(3),m=Math.min(...cs.map(c=>cdist(c,p)));if(m>bd){bd=m;best=p}}if(bd<.012)break;cs.push(best)}
+  let G;for(let it=0;it<9;it++){G=cs.map(()=>[0,0,0,0,0,0,0,0]);for(const p of px){let b=0,bd=1e9;cs.forEach((c,i)=>{const d=cdist(c,p.slice(3));if(d<bd){bd=d;b=i}});const g=G[b];for(let i=0;i<7;i++)g[i]+=p[i];g[7]++}cs=G.map((g,i)=>g[7]?g.slice(3,7).map(v=>v/g[7]):cs[i])}
+  const L=G.map((g,i)=>({g,pos:cs[i]})).filter(o=>o.g[7]/px.length>.008).sort((a,b)=>b.g[7]-a.g[7]),out=[];
+  // light and shade of one colour are one swatch
+  for(const o of L){const c=[0,1,2].map(i=>o.g[i]/o.g[7]),[h,s,l]=rgb2hsl(...c),m=out.find(q=>{const d=Math.abs((q.h-h+540)%360-180);return q.s>.2&&s>.2?d<16:q.s<=.2&&s<=.2?Math.abs(q.l-l)<.3:d<22&&Math.min(l,q.l)<.3&&Math.abs(q.s-s)<.3});
+    if(m){m.poss.push(o.pos);m.n+=o.g[7]}else out.push({poss:[o.pos],n:o.g[7],hex:rgb2hex(c),h,s,l})}
+  return out.map(({poss,n,hex})=>({poss,n:n/px.length,hex}))}
+// swaps: [{poss, hex, to}] ; adj: {h,s,l}
+function recolour(c,swaps,adj){const on=swaps&&swaps.some(s=>s.to&&s.to!==s.hex),ad=adj&&(adj.h||adj.s||adj.l);if(!on&&!ad)return c;const o=canvas(c.width,c.height),g=c2(o);g.drawImage(c,0,0);const im=g.getImageData(0,0,o.width,o.height),d=im.data;
+  const S=(swaps||[]).map(s=>({poss:s.poss,f:rgb2hsl(...hex2rgb(s.hex)),t:s.to&&s.to!==s.hex?rgb2hsl(...hex2rgb(s.to)):null}));
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let [h,s,l]=[0,0,0],hit=null;if(on){const p=cpos(d[i],d[i+1],d[i+2]);let bd=1e9;for(const q of S)for(const o of q.poss){const e=cdist(o,p);if(e<bd){bd=e;hit=q}}}
+    if(!ad&&!(hit&&hit.t))continue;[h,s,l]=rgb2hsl(d[i],d[i+1],d[i+2]);
+    if(hit&&hit.t){const {f,t}=hit;h=t[0];s=clamp(t[1]*(f[1]>.12?clamp(s/f[1],.6,1.25):1),0,1);const k=t[2]/Math.max(.04,f[2]);l=l<=f[2]?l*k:1-(1-l)*(1-t[2])/Math.max(.04,1-f[2])}
+    if(ad){h=(h+(adj.h||0)+360)%360;s=clamp(s*(1+(adj.s||0)/100),0,1);l=clamp(l+(adj.l||0)/200,0,1)}
+    const r=hsl2rgb(h,s,l);d[i]=r[0];d[i+1]=r[1];d[i+2]=r[2]}
+  g.putImageData(im,0,0);return o}
+
+// ---------------- where the head is: top of the outline, middle of its upper part
+function headOf(c){const b=bbox(c,60);if(!b)return null;const {width:w}=c,d=c2(c).getImageData(0,b.y,w,Math.max(1,Math.round(b.h*.34))).data;let n=0,sx=0,x0=w,x1=0;for(let i=3,j=0;i<d.length;i+=4,j++)if(d[i]>60){const x=j%w;sx+=x;n++;if(x<x0)x0=x;if(x>x1)x1=x}return {x:sx/n,y:b.y,w:x1-x0+1,b}}
+
+// ---------------- a character from 1 to 3 drawings: the drawing is cut at the feet and the two feet step in turn
+function puppet(P,opt,s,S){const d=dirOf(s),W=FW*S,H=FH*S,c=canvas(W,H),g=c2(c);g.imageSmoothingQuality='high';
+  const left=d.startsWith('left'),right=d.startsWith('right'),up=d.endsWith('up'),diag=d.includes('_');
+  let im=P.front,flip=false,sq=1,side=false;
+  if(d==='left'||d==='right'){im=P.side||P.front;flip=P.side?right:left;side=!!P.side;if(!P.side)sq=.82}
+  else if(up){im=P.back||P.front;if(diag){sq=.93;flip=right}}
+  else if(diag){im=P.front;sq=.93;flip=left}
+  if(!im)return c;
+  const k=Math.min(opt.size*S/im.height,W*.98/im.width),w=im.width*k*sq,h=im.height*k,cx=W/2+(opt.x||0)*S,base=(57+(opt.y||0))*S;
+  const walk=DIRS.includes(s.k),ph=s.i/10*2*Math.PI,cut=Math.round(im.height*(1-opt.feet/100)),fh=(im.height-cut)*k;
+  let lift=0,ax=0,ay=0,bx=0,by=0,rot=0,dx=0,sy=1;
+  if(walk){lift=Math.abs(Math.sin(ph))*opt.bob*S;rot=Math.sin(ph)*opt.lean*Math.PI/180*(side?.4:1);const st=opt.step*S;if(side){ax=Math.cos(ph)*st*(flip?-1:1);bx=-ax;ay=Math.max(0,Math.sin(ph))*st*.6;by=Math.max(0,-Math.sin(ph))*st*.6}else{ay=Math.max(0,Math.sin(ph))*st;by=Math.max(0,-Math.sin(ph))*st}}
+  else if(s.k==='foot_tapping'||s.k==='tapping'){by=(s.i%4===2?1:s.i%2)*opt.step*S*.6;sy=1}
+  else if(s.k==='head_move'){rot=Math.sin(s.i/24*2*Math.PI)*.07;sy=1+Math.sin(s.i/12*2*Math.PI)*.012}
+  else if(s.k==='scratch_head'||s.k==='scratch'){rot=.05;dx=(s.i%2?.5:-.5)*S*(s.k==='scratch'?1:s.i/7)}
+  else if(s.k==='look_around'){rot=Math.sin(s.i/26*2*Math.PI)*.1;dx=Math.sin(s.i/26*2*Math.PI)*1.2*S}
+  else if(s.k==='shake'){rot=Math.sin(s.i/7*2*Math.PI)*.3;lift=Math.abs(Math.sin(s.i/7*2*Math.PI))*4*S}
+  g.translate(cx+dx,base);if(flip)g.scale(-1,1);
+  // feet behind, body over them
+  const half=im.width/2;if(opt.feet>0){g.save();g.beginPath();g.rect(-W*2,-fh-ay-2*S,W*2,fh+ay+4*S);g.drawImage(im,0,cut,half,im.height-cut,-w/2+ax,-fh-ay,w/2,fh);g.drawImage(im,half,cut,half,im.height-cut,bx,-fh-by,w/2,fh);g.restore()}
+  const over=opt.feet>0?Math.min(cut,Math.round(im.height*.02)+1):0,bh=(opt.feet>0?cut:im.height)*k;
+  g.translate(0,-fh*(opt.feet>0?1:0));g.rotate(flip?-rot:rot);g.scale(1,sy);g.drawImage(im,0,0,im.width,opt.feet>0?cut:im.height,-w/2,-bh-lift*.7+(opt.feet>0?over*k*.5:0),w,bh+(opt.feet>0?lift*.7:0));
+  return c}
+
+// ---------------- project -> 187 pictures
+const newFunkey=()=>({v:1,name:'',rarity:0,series:'1',text:'',like:'00000047',id:'',mode:'base',base:'',swaps:[],adj:{h:0,s:0,l:0},pics:{},opt:{size:50,feet:16,bob:2,lean:4,step:4,x:0,y:0,face:55},acc:[],sheet:null});
+const toUrl=c=>c.toDataURL('image/png');
+async function fromUrl(u){const bm=await createImageBitmap(await (await fetch(u)).blob()),c=canvas(bm.width,bm.height);c2(c).drawImage(bm,0,0);return c}
+async function fileCanvas(f,max){let c=await bytesToCanvas(new Uint8Array(await f.arrayBuffer()));if(!c)throw new Error(T('No picture in this file.','Pas d\'image dans ce fichier.'));const k=Math.min(1,(max||1024)/Math.max(c.width,c.height));if(k<1){const o=canvas(c.width*k,c.height*k),g=c2(o);g.imageSmoothingQuality='high';g.drawImage(c,0,0,o.width,o.height);c=o}return c}
+// F: loaded pictures of the project {base:[canvas], front, side, back, acc:[{front,side,back}], sheet:canvas}
+function face(cv,opt,size,ring){const o=canvas(size,size),g=c2(o),b=bbox(cv,40);if(!b)return o;g.imageSmoothingQuality='high';const h=b.h*opt.face/100,m=size*.07,k=Math.min((size-2*m)/b.w,(size-2*m)/h),w=b.w*k,t=canvas(size,size),tg=c2(t);tg.imageSmoothingQuality='high';tg.beginPath();tg.rect(0,0,size,(size+h*k)/2);tg.clip();tg.drawImage(cv,b.x,b.y,b.w,b.h,(size-w)/2,(size-h*k)/2,w,b.h*k);
+  if(ring){const r=canvas(size,size),rg=c2(r);for(let a=0;a<12;a++)rg.drawImage(t,Math.cos(a/6*Math.PI)*size*.035,Math.sin(a/6*Math.PI)*size*.035);rg.globalCompositeOperation='source-in';rg.fillStyle='#fff';rg.fillRect(0,0,size,size);g.drawImage(r,0,0)}g.drawImage(t,0,0);return o}
+function accDraw(c,s,F,pj,S,behind){const d=dirOf(s),kind=s.k==='faces'?'front':d==='left'||d==='right'?'side':d.endsWith('up')?'back':'front';let hd=null;
+  pj.acc.forEach((a,i)=>{const A=F.acc[i]||{},im=A[kind]||(kind==='back'&&a.hideBack?null:A.front);if(!im||(!!a.behind&&kind!=='back')!==behind)return;
+    hd=hd||headOf(F._raw||c);if(!hd)return;const g=c2(c),k=s.k==='faces'?hd.w/(F.headW||26):S,own=A[kind]&&kind==='side',flip=own?d==='right':!own&&d.startsWith('left')&&kind!=='back',diag=d.includes('_')&&s.k!=='faces',w=a.size*k*(diag?.95:1),h=w*im.height/im.width*(diag?1/.95:1);
+    const fx=(d.startsWith('left')?-1:d.startsWith('right')?1:0)*(a.follow||0)*k*(diag?.6:1),x=hd.x+(flip?-1:1)*a.x*k+fx,y=hd.y+a.y*k;
+    g.save();g.imageSmoothingQuality='high';g.translate(x,y);if(flip)g.scale(-1,1);if(behind)g.globalCompositeOperation='destination-over';g.drawImage(im,-w/2,-h/2,w,h);g.restore()})}
+function slotPicture(pj,F,n){const s=slots[n],S=F.S;let c;
+  if(pj.mode==='sheet'&&F.sheet){const w=F.sheet.width/SHEET_COLS,h=F.sheet.height/SHEET.length;c=canvas(FW*S,FH*S);const g=c2(c);g.imageSmoothingQuality='high';g.drawImage(F.sheet,s.i*w,s.r*h,w,h,0,0,c.width,c.height)}
+  else if(pj.mode==='draw'){if(s.k==='faces'){const p=puppet(F,pj.opt,slots[slotAt('down',0)],S*2),sz=s.i?55:42,q=face(p,pj.opt,sz*S,s.i===2);c=canvas(FW*S,FH*S);c2(c).drawImage(q,0,0)}else c=puppet(F,pj.opt,s,S)}
+  else{const b=F.base[n]||(s.k==='faces'?null:F.base[slotAt('down',0)]);if(!b){const q=face(F.base[slotAt('down',0)],pj.opt,(s.i?55:42)*S,s.i===2);c=canvas(FW*S,FH*S);c2(c).drawImage(q,0,0)}else if(S===1)c=b;else{c=canvas(FW*S,FH*S);const g=c2(c);g.imageSmoothingQuality='high';g.drawImage(b,0,0,c.width,c.height)}}
+  c=recolour(c,pj.mode==='draw'?null:pj.swaps,pj.adj);
+  if(pj.acc.length&&pj.mode!=='sheet'){const o=canvas(c.width,c.height);c2(o).drawImage(c,0,0);F._raw=c;accDraw(o,s,F,pj,S,true);accDraw(o,s,F,pj,S,false);F._raw=null;c=o}
+  return c}
+async function loadFunkey(pj){const F={acc:[],S:1};if(pj.mode==='base'&&pj.base)F.base=await readFunkey(await readBytes('funkeys/'+pj.base));
+  if(pj.mode==='sheet'&&pj.sheet){F.sheet=await fromUrl(pj.sheet);F.S=clamp(Math.round(F.sheet.width/(SHEET_COLS*FW)),1,3)}
+  for(const k of ['front','side','back'])if(pj.pics[k])F[k]=await fromUrl(pj.pics[k]);
+  for(const a of pj.acc)F.acc.push({front:a.front&&await fromUrl(a.front),side:a.side&&await fromUrl(a.side),back:a.back&&await fromUrl(a.back)});
+  if(pj.mode==='draw')F.S=2;else if(pj.mode==='base'&&pj.acc.length)F.S=2;
+  F.ready=pj.mode==='base'?!!F.base:pj.mode==='sheet'?!!F.sheet:!!F.front;
+  if(F.ready){const h=headOf(slotPicture({...pj,acc:[]},F,slotAt('down',0)));F.headW=h?h.w/F.S:26}
+  return F}
+const allPictures=(pj,F)=>slots.map((s,i)=>slotPicture(pj,F,i));
+function sheetCanvas(pics,S){const c=canvas(SHEET_COLS*FW*S,SHEET.length*FH*S),g=c2(c);pics.forEach((p,i)=>g.drawImage(p,slots[i].i*FW*S,slots[i].r*FH*S));return c}
+
+// ---------------- pictures -> .swf
+async function funkeySwf(pics,S){const o=new SwfOut(FW,FH,30),id=[];for(const p of pics)id.push(await o.pic(p,1/S));const at=(k,i)=>id[slotAt(k,i)],show=(i,first)=>wPlace({depth:1,id:i,move:!first,m:first?[1,0,0,1,0,0]:null});
+  const seq=(ids,labels,acts)=>{const t=[];ids.forEach((i,n)=>{if(labels&&labels[n])t.push(wLabel(labels[n]));t.push(show(i,!n));if(acts&&acts[n])t.push(wAction(ACT[acts[n]]));t.push(FRAME)});return o.sprite(t,ids.length)};
+  const ii=[],lb={},ac={};for(const [k,n] of IDLE){lb[ii.length]=k;for(let i=0;i<n;i++)ii.push(at(k,i))}
+  ac[16]='TAP';ac[40]='STOP';ac[64]='SCRATCH';ac[ii.length-1]='STOP';
+  const idle=seq(ii,lb,ac),shake=seq([...Array(7)].map((_,i)=>at('shake',i)));
+  const fx=(n,f)=>{const t=[];for(let i=0;i<n;i++){const [sx,sy,a]=f((i+1)/n);if(i===n-1)t.push(wAction(ACT.STOP));t.push(wPlace({depth:1,id:i?null:at('down',0),move:!!i,m:[sx,0,0,sy,FW/2*(1-sx),57*(1-sy)],alpha:a}),FRAME)}return o.sprite(t,n)};
+  const appear=fx(22,t=>[t<.7?.15+t*1.35:1+(1-t)*.33,t<.7?.1+t*1.5:1+(1-t)*.5,Math.min(1,t*2)]),disappear=fx(19,t=>[1-t*.85,1+t*.4,1-t]);
+  // frame 1: the idle clip waits until the game picks one of its labels
+  o.add(wAction(ACT.ROOT),wLabel('stop'),wPlace({depth:1,id:idle,m:[1,0,0,1,0,-1],name:'idle_mc'}));o.frame();
+  o.add(wRemove(1),wLabel('head'),show(at('faces',0),true));o.frame();o.add(wLabel('headlib'),show(at('faces',1)));o.frame();o.add(wLabel('headlib_'),show(at('faces',2)));o.frame();
+  for(const d of DIRS){o.add(wLabel(d));for(let i=0;i<10;i++){o.add(show(at(d,i)));o.frame()}}
+  o.add(wLabel('turns'));for(let i=0;i<8;i++){o.add(show(at('turns',i)));o.frame()}
+  const hold=(l,s,n,name)=>{o.add(wRemove(1),wLabel(l),wPlace({depth:1,id:s,m:[1,0,0,1,0,0],name}));for(let i=0;i<n;i++)o.frame()};
+  hold('appear',appear,7);hold('disappear',disappear,5);hold('shake',shake,8,'shake_mc');
+  return o.bytes()}
+// card of the F8 menu (290 x 406 like the pages of the codex)
+function funkeyCard(pic,name){const c=canvas(290,406),g=c2(c),r=g.createRadialGradient(145,190,30,145,203,260);r.addColorStop(0,'#f3e3b8');r.addColorStop(1,'#c8a56a');g.fillStyle=r;g.beginPath();g.roundRect(4,4,282,398,14);g.fill();g.strokeStyle='#7a4e22';g.lineWidth=5;g.stroke();const b=trim(pic);if(b){const k=Math.min(230/b.c.width,270/b.c.height);g.imageSmoothingQuality='high';g.drawImage(b.c,145-b.c.width*k/2,170-b.c.height*k/2+10,b.c.width*k,b.c.height*k)}
+  g.fillStyle='#4a2f10';g.textAlign='center';let s=30;do{g.font='700 '+s+'px "Segoe UI",sans-serif'}while(g.measureText(name).width>250&&--s>12);g.fillText(name,145,360);return c}
+
+// ---------------- screen
+const RARITY=()=>[T('Normal','Normal'),T('Rare','Rare'),T('Very rare','Très rare')];
+const viewFunkey={
+  pj:null,F:null,row:null,p:null,dirty:false,
+  async show(root,arg){
+    if(arg&&arg.row){const src=await readJson(packDir(arg.p)+'/src/funkeys_'+slug(arg.row.id)+'.json').catch(()=>null);if(!src){dlg(T('The source of this Funkey is not in the pack.','La source de ce Funkey n\'est pas dans le pack.'));return openTab('pack')}this.pj={...newFunkey(),...src.pj};this.F=null}
+    else if(arg&&arg.fresh||!this.pj){this.pj=newFunkey();const f=DB.funkeys.find(f=>f.id==='00000047')||DB.funkeys[0];this.pj.base=f?f.url:'';this.F=null}
+    this.root=root;this.token=(this.token||0)+1;await this.draw();if(!this.F)await this.reload(true)},
+  hide(){this.token++},
+  async draw(){const pj=this.pj,mode=(k,l,h)=>el('button',{role:'tab','aria-selected':String(pj.mode===k),title:h,onclick:()=>{pj.mode=k;this.F=null;this.draw();this.reload(true)}},l);
+    this.stage=el('canvas',{width:660,height:520,'aria-label':T('Preview of the eight walks','Aperçu des huit marches')});this.side=el('div',{class:'panel'});
+    this.root.replaceChildren(el('div',{class:'split'},el('div',{class:'stage'},this.stage,this.note=el('p',{class:'hint'})),this.side));
+    const g=[];
+    g.push(el('div',{class:'seg',role:'tablist'},mode('base',T('From a Funkey','Depuis un Funkey')),mode('draw',T('My drawings','Mes dessins')),mode('sheet',T('Full sheet','Planche complète'))));
+    if(pj.mode==='base'){const by={};for(const f of DB.funkeys.filter(f=>!/^(dirt|halo|switching|waypoint|quest_icon|super_duper)/.test(f.url)))(by[f.name.toUpperCase()]=by[f.name.toUpperCase()]||[]).push(f);
+      g.push(el('label',{},T('Start from','Partir de'),el('select',{onchange:e=>{pj.base=e.target.value;pj.swaps=[];this.reload(true)}},Object.keys(by).sort().flatMap(k=>by[k]).map(f=>el('option',{value:f.url,selected:f.url===pj.base},fkLabel(f))))),this.sw=el('div'))}
+    if(pj.mode==='draw')g.push(el('p',{class:'hint'},T('Transparent PNG. Only the front is needed; the studio makes it walk by moving the feet. The side must look to the left.','PNG transparent. Seule la face est obligatoire ; le studio le fait marcher en bougeant les pieds. Le profil doit regarder à gauche.')),
+      el('div',{class:'drops'},...[['front',T('Front','Face')],['side',T('Side','Profil')],['back',T('Back','Dos')]].map(([k,l])=>this.drop(l,pj.pics[k],u=>{if(u)pj.pics[k]=u;else delete pj.pics[k];this.reload();this.draw()}))),
+      ...[['size',T('Height','Hauteur'),20,60],['feet',T('Feet (cut)','Pieds (coupe)'),0,45],['step',T('Steps','Pas'),0,9],['bob',T('Bounce','Rebond'),0,8],['lean',T('Sway','Balancement'),0,14],['face',T('Face size','Taille du visage'),25,100]].map(([k,l,a,b])=>this.range(l,pj.opt,k,a,b)));
+    if(pj.mode==='sheet')g.push(el('p',{class:'hint'},T('Every picture in one PNG, to draw in your own software. Export a sheet, paint over it, bring it back. The sheet can be 1, 2 or 3 times larger.','Toutes les images dans un seul PNG, à dessiner dans ton logiciel. Exporte une planche, peins dessus, ramène-la. La planche peut être 1, 2 ou 3 fois plus grande.')),
+      el('button',{class:'pri',onclick:async()=>{const [f]=await pickFiles('image/png');if(!f)return;const c=await fileCanvas(f,1e4),ok=Math.abs(c.width/c.height-SHEET_COLS*FW/(SHEET.length*FH))<.004;if(!ok)return dlg(T(`The sheet must be ${SHEET_COLS*FW} × ${SHEET.length*FH} pixels, or 2 or 3 times that. Yours is ${c.width} × ${c.height}.`,`La planche doit faire ${SHEET_COLS*FW} × ${SHEET.length*FH} pixels, ou 2 ou 3 fois ça. La tienne fait ${c.width} × ${c.height}.`));pj.sheet=toUrl(c);this.reload()}},T('Import my sheet…','Importer ma planche…')));
+    g.push(el('button',{onclick:()=>this.exportSheet()},T('Export this Funkey as a sheet (.png)','Exporter ce Funkey en planche (.png)')));
+    if(pj.mode!=='sheet'){g.push(el('details',{open:pj.acc.length>0},el('summary',{},T('Accessories','Accessoires')),el('p',{class:'hint'},T('A hat, glasses, a bow: one PNG follows the head in every picture.','Un chapeau, des lunettes, un nœud : un PNG suit la tête sur toutes les images.')),...pj.acc.map((a,i)=>el('fieldset',{},el('legend',{},T('Accessory ','Accessoire ')+(i+1)),el('div',{class:'drops'},...[['front',T('Front','Face')],['side',T('Side','Profil')],['back',T('Back','Dos')]].map(([k,l])=>this.drop(l,a[k],u=>{if(u)a[k]=u;else delete a[k];this.reload();this.draw()}))),
+        this.range(T('Size','Taille'),a,'size',4,60),this.range('X',a,'x',-30,30),this.range('Y',a,'y',-30,40),this.range(T('Turns with the head','Suit le regard'),a,'follow',0,16),el('label',{class:'chk'},el('input',{type:'checkbox',checked:!!a.behind,onchange:e=>{a.behind=e.target.checked;this.F&&this.refresh()}}),T('Behind the head','Derrière la tête')),el('button',{class:'bad',onclick:()=>{pj.acc.splice(i,1);this.reload();this.draw()}},T('Remove','Retirer')))),
+        el('button',{onclick:async()=>{const [f]=await pickFiles('image/*');if(!f)return;pj.acc.push({front:toUrl(await fileCanvas(f,512)),size:26,x:0,y:0,follow:0});this.reload();this.draw()}},T('Add an accessory…','Ajouter un accessoire…'))));
+      g.push(el('details',{},el('summary',{},T('Overall colour','Couleur générale')),this.range(T('Hue','Teinte'),pj.adj,'h',-180,180),this.range('Saturation',pj.adj,'s',-100,100),this.range(T('Light','Lumière'),pj.adj,'l',-100,100)))}
+    g.push(el('h3',{},T('Card','Fiche')),el('label',{},T('Name','Nom'),this.nameI=el('input',{type:'text',value:pj.name,maxLength:30,oninput:e=>{pj.name=e.target.value}})),
+      el('label',{},T('Description','Description'),el('textarea',{rows:3,maxLength:600,oninput:e=>{pj.text=e.target.value}},pj.text)),
+      el('div',{class:'two'},el('label',{},T('Rarity','Rareté'),el('select',{onchange:e=>{pj.rarity=+e.target.value}},RARITY().map((r,i)=>el('option',{value:i,selected:i===+pj.rarity},r)))),
+        el('label',{},T('Goes where … goes','Va où va…'),el('select',{title:T('Same worlds, games, game rooms and shops as this Funkey','Mêmes mondes, jeux, salles et boutiques que ce Funkey'),onchange:e=>{pj.like=e.target.value}},DB.funkeys.filter(f=>!f.mod&&/^0/.test(f.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(f=>el('option',{value:f.id,selected:f.id===pj.like},fkLabel(f)))))),
+      el('div',{class:'row end'},pj.id?el('button',{onclick:()=>openTab('funkeys',{fresh:true})},T('New Funkey','Nouveau Funkey')):null,this.saveB=el('button',{class:'pri',onclick:()=>this.save()},pj.id?T('Save','Enregistrer'):T('Put it in the game','Mettre dans le jeu'))));
+    this.side.append(...g);if(pj.mode==='base')this.swatches();if(this.F){this.refresh();this.play(++this.token)}},
+  drop(label,url,set){const b=el('button',{class:'drop',onclick:async()=>{const [f]=await pickFiles('image/*');if(f)load(f)}},url?el('img',{src:url,alt:''}):el('span',{},'+'),el('small',{},label)),load=async f=>{try{const c=await fileCanvas(f,512),t=trim(c);set(toUrl(t?t.c:c))}catch(e){dlg(String(e.message||e))}};b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();b.classList.remove('over');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};
+    return el('div',{},b,url?el('button',{class:'mini',onclick:()=>set(null)},T('Remove','Retirer')):null)},
+  range(label,o,k,a,b){const out=el('output',{},String(o[k]||0));return el('label',{class:'rng'},el('span',{},label),el('input',{type:'range',min:a,max:b,value:o[k]||0,oninput:e=>{o[k]=+e.target.value;out.textContent=o[k];this.refresh()}}),out)},
+  swatches(){if(!this.sw)return;const pj=this.pj;this.sw.replaceChildren(el('h3',{},T('Colours','Couleurs')),pj.swaps.length?el('div',{class:'sws'},pj.swaps.map(s=>el('label',{title:T('Click to change this colour','Clique pour changer cette couleur')},el('input',{type:'color',value:s.to||s.hex,oninput:e=>{s.to=e.target.value;this.refresh()}}),el('small',{},Math.round(s.n*100)+' %')))):el('p',{class:'hint'},'…'),
+    el('div',{class:'row'},el('button',{class:'mini',onclick:()=>{pj.swaps.forEach(s=>delete s.to);this.swatches();this.refresh()}},T('Original colours','Couleurs d\'origine')),el('button',{class:'mini',onclick:()=>{pj.swaps.forEach(s=>{s.to=rgb2hex(hsl2rgb(Math.random()*360,.35+Math.random()*.6,clamp(rgb2hsl(...hex2rgb(s.hex))[2]+(Math.random()-.4)*.25,.12,.85)))});this.swatches();this.refresh()}},T('Surprise me','Au hasard'))))},
+  async reload(newBase){const k=++this.token,pj=this.pj;this.note.textContent=T('Loading…','Chargement…');try{const F=await loadFunkey(pj);if(k!==this.token)return;this.F=F;
+      if(pj.mode==='base'&&F.base&&!pj.swaps.length){pj.swaps=palette(['down','left','up','right_down'].map(d=>F.base[slotAt(d,0)]),10);this.swatches()}
+      this.note.textContent=F.ready?'':pj.mode==='draw'?T('Add a drawing of the front to begin.','Ajoute un dessin de face pour commencer.'):pj.mode==='sheet'?T('Export a sheet, change it, then import it.','Exporte une planche, modifie-la, puis importe-la.'):'';this.refresh();this.play(k)}
+    catch(e){this.note.textContent=T('Cannot read this Funkey: ','Impossible de lire ce Funkey : ')+(e.message||e)}},
+  // pictures are made again only when they are shown
+  refresh(){this.cache=[]},
+  pic(k,i){const n=slotAt(k,i);return this.cache[n]||(this.cache[n]=slotPicture(this.pj,this.F,n))},
+  play(tok){const g=this.stage.getContext('2d'),W=this.stage.width,H=this.stage.height,t0=performance.now();const step=()=>{if(tok!==this.token||!this.stage.isConnected)return;requestAnimationFrame(step);const n=Math.floor((performance.now()-t0)/1000*30);if(n===this._n)return;this._n=n;
+      g.clearRect(0,0,W,H);g.fillStyle='#8fc56a';g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,.16)';g.beginPath();for(let x=-H*2;x<W+H*2;x+=50){g.moveTo(x,0);g.lineTo(x+H*2,H);g.moveTo(x,0);g.lineTo(x-H*2,H)}g.stroke();
+      if(!this.F||!this.F.ready)return;g.imageSmoothingQuality='high';const put=(c,x,y,k)=>{g.fillStyle='rgba(20,40,10,.22)';g.beginPath();g.ellipse(x,y,15*k,6*k,0,0,7);g.fill();g.drawImage(c,x-29*k,y-54*k,FW*k,FH*k)};
+      DIRS.forEach(d=>{const a={right:0,right_down:1,down:2,left_down:3,left:4,left_up:5,up:6,right_up:7}[d]*Math.PI/4;put(this.pic(d,Math.floor(n/2)%10),W/2+Math.cos(a)*225,H/2+20+Math.sin(a)*165,1.5)});
+      const il=IDLE[[2,5,0,4][Math.floor(n/120)%4]];put(this.pic(il[0],Math.min(il[1]-1,Math.floor(n%120/3)%il[1])),W/2,H/2+75,3);
+      g.drawImage(this.pic('faces',1),10,10,FW*1.3,FH*1.3)};requestAnimationFrame(step)},
+  async exportSheet(){if(!this.F||!this.F.ready)return msg(this.note.textContent||'…');const S=await dlg([el('h2',{},T('Size of the sheet','Taille de la planche')),el('p',{},T('Larger pictures look sharper in the game with the HD options.','Des images plus grandes sont plus nettes dans le jeu avec les options HD.')),],[[T('Cancel','Annuler'),null],['3×',3],['2×',2],[T('1× (original)','1× (original)'),1,'pri']]);if(!S)return;const F={...this.F,S},pj=this.pj;const c=sheetCanvas(allPictures(pj,F),S);c.toBlob(b=>download((slug(pj.name||pj.base.replace('.swf',''))||'funkey')+'_sheet_'+S+'x.png',b))},
+  async save(){const pj=this.pj;if(!this.F||!this.F.ready)return msg(this.note.textContent||'…');if(!pj.name.trim()){this.nameI.focus();return msg(T('Give your Funkey a name.','Donne un nom à ton Funkey.'))}
+    const p=await needPack();if(!p)return;this.saveB.disabled=true;msg(T('Making the Funkey…','Fabrication du Funkey…'),20000);await sleep(30);
+    try{if(!pj.id||!p.funkeys.some(f=>f.id===pj.id))pj.id=newId('funkeys');const url=p.id+'_'+pj.id.toLowerCase()+'.swf',pics=allPictures(pj,this.F),swf=await funkeySwf(pics,this.F.S),front=slotPicture(pj,this.F.S<2&&pj.mode!=='sheet'?{...this.F,S:2}:this.F,slotAt('down',0)),card=funkeyCard(front,pj.name.trim());
+      const png=async c=>new Uint8Array(await (await new Promise(r=>c.toBlob(r))).arrayBuffer());
+      await putInPack(p,'funkeys',{id:pj.id,name:pj.name.trim(),url,series:pj.series,rarity:+pj.rarity,text:pj.text.trim(),like:pj.like},{['funkeys/'+url]:swf,['misc/codex/auto_'+pj.id+'.png']:await png(card)},{pj,thumb:toUrl(pics[slotAt('down',0)])});
+      msg(T(`${pj.name} is in the game. Restart it, then F8 › Funkeys.`,`${pj.name} est dans le jeu. Relance-le, puis F8 › Funkeys.`),6000);this.draw()}
+    catch(e){console.error(e);dlg(T('Could not save: ','Échec de l\'enregistrement : ')+(e.message||e))}finally{this.saveB.disabled=false}}
+};
+
+// ================= item creator =================
+// One .swf per item: frame 1..26 = its colours (the letter at the end of the id picks the frame), "_btn" = the clickable outline,
+// "_mc" = the animated part (the game plays it when the item is clicked).
+const GW=50,GH=25; // cells of the crib
+const LOCS=()=>[['floor',T('On the floor','Au sol')],['wall',T('On a wall','Au mur')],['all',T('Floor or wall','Sol ou mur')],['air',T('In the air','En l\'air')]];
+const newItem=()=>({v:1,id:'',name:'',type:'5',loc:'floor',cost:50,rarity:0,on_items:true,area:[],busy:['0:0'],size:80,x:0,y:0,anim:'none',fps:12,variants:[],shops:[],pattern:false,tile:40});
+const newVariant=(name,frames)=>({name,frames,adj:{h:0,s:0,l:0}});
+// a file -> list of pictures (animated GIF / WebP / PNG give one picture per frame)
+async function fileFrames(f){if(/\.(gif|webp|png)$/i.test(f.name)&&window.ImageDecoder){try{const d=new ImageDecoder({data:await f.arrayBuffer(),type:f.type||'image/gif'});await d.tracks.ready;await d.completed;const n=d.tracks.selectedTrack.frameCount;if(n>1){const out=[];let dur=0;for(let i=0;i<Math.min(n,60);i++){const {image}=await d.decode({frameIndex:i}),k=Math.min(1,400/Math.max(image.displayWidth,image.displayHeight)),c=canvas(image.displayWidth*k,image.displayHeight*k);c2(c).drawImage(image,0,0,c.width,c.height);dur+=image.duration||1e5;image.close();out.push(c)}out.fps=clamp(Math.round(out.length*1e6/dur),1,30);return out}}catch(e){}}return [await fileCanvas(f,800)]}
+// cut the empty border, the same for every picture
+function trimAll(cs){let b=null;for(const c of cs){const q=bbox(c);if(q)b=b?{x:Math.min(b.x,q.x),y:Math.min(b.y,q.y),X:Math.max(b.X,q.x+q.w),Y:Math.max(b.Y,q.y+q.h)}:{x:q.x,y:q.y,X:q.x+q.w,Y:q.y+q.h}}if(!b)return cs;return cs.map(c=>{const o=canvas(b.X-b.x,b.Y-b.y);c2(o).drawImage(c,-b.x,-b.y);return o})}
+async function itemSwf(it,V){const o=new SwfOut(50,50,it.anim==='none'?12:it.fps);
+  for(let k=0;k<V.length;k++){const {cs,k:s}=V[k],dx=(V[0].cs[0].width*V[0].k-cs[0].width*s)/2,at=[1,0,0,1,dx,0],btn=await o.hitButton(cs[0],s,0,0); // colours of another width stay centred
+    if(k){o.add(wRemove(1),wRemove(3))}else o.add(wAction(ACT.STOP));o.add(wPlace({depth:1,id:btn,m:at,name:'_btn'}));
+    if(cs.length>1&&it.anim!=='none'){const t=[];for(let i=0;i<cs.length;i++){t.push(wPlace({depth:1,id:await o.pic(cs[i],s),move:!!i,m:i?null:[1,0,0,1,0,0]}));if(!i&&it.anim==='click')t.push(wAction(ACT.STOP));t.push(FRAME)}o.add(wPlace({depth:3,id:o.sprite(t,cs.length),m:at,name:it.anim==='click'?'_mc':'ani_mc'}))}
+    else o.add(wPlace({depth:3,id:await o.pic(cs[0],s),m:at}));o.frame()}
+  return o.bytes()}
+function iconOf(c){const o=canvas(80,80),g=c2(o),k=Math.min(76/c.width,76/c.height,2);g.imageSmoothingQuality='high';g.drawImage(c,40-c.width*k/2,40-c.height*k/2,c.width*k,c.height*k);return o}
+// wallpapers and floors: the picture is exported under the id of the item (and for the four kinds of corners) and repeated by the game
+async function patternSwf(it,V){const o=new SwfOut(50,50,12),pics=[];for(let k=0;k<V.length;k++){const id=it.id+String.fromCharCode(97+k),b=await o.bits(V[k].tile);o.exportAs(['','_IL','_IR','_OL','_OR'].map(s=>[b,id+s]));pics.push(await o.pic(V[k].tile,32/Math.max(V[k].tile.width,V[k].tile.height)))}
+  o.add(wAction(ACT.PATTERN));pics.forEach((p,k)=>{o.add(wPlace({depth:1,id:p,move:!!k,m:k?null:[1,0,0,1,0,0]}));o.frame()});return o.bytes()}
+
+const viewItem={
+  it:null,V:null,tool:'move',cur:0,
+  async show(root,arg){
+    if(arg&&arg.row){const src=await readJson(packDir(arg.p)+'/src/items_'+slug(arg.row.id)+'.json').catch(()=>null);if(!src){dlg(T('The source of this item is not in the pack.','La source de cet objet n\'est pas dans le pack.'));return openTab('pack')}this.it={...newItem(),...src.it};this.V=null;this.cur=0}
+    else if(arg&&arg.fresh||!this.it){this.it=newItem();this.V=null;this.cur=0}
+    this.root=root;this.draw();if(!this.ref)this.loadRef();if(!this.V)await this.reload()},
+  hide(){this.on=false},
+  async loadRef(){try{const f=DB.funkeys.find(f=>f.id==='00000047')||DB.funkeys[0];const p=await readFunkey(await readBytes('funkeys/'+f.url));this.ref=p[slotAt('right_down',0)];this.paint()}catch(e){}},
+  async reload(){const it=this.it;this.V=null;const V=[];for(const v of it.variants){const fr=[];for(const u of v.frames)fr.push(await fromUrl(u));V.push(fr)}this.src=V;this.make()},
+  make(){const it=this.it;if(!this.src)return;this.V=this.src.map((fr,k)=>{const cs=fr.map(c=>recolour(c,null,it.variants[k].adj));if(it.pattern){const n=it.tile,t=canvas(n*Math.max(1,cs[0].width/cs[0].height),n*Math.max(1,cs[0].height/cs[0].width)),g=c2(t);g.imageSmoothingQuality='high';g.drawImage(cs[0],0,0,t.width,t.height);return {tile:t,cs:[t],k:1}}
+      // stored at up to twice the size on screen
+      const h=it.size,want=Math.min(1,2*h/cs[0].height);const o=want>=1?cs:cs.map(c=>{const q=canvas(c.width*want,c.height*want),g=c2(q);g.imageSmoothingQuality='high';g.drawImage(c,0,0,q.width,q.height);return q});return {cs:o,k:h/o[0].height}});this.cur=clamp(this.cur,0,Math.max(0,this.V.length-1));this.paint()},
+  async addFiles(files,k){try{let fr;if(files.length>1&&k==null&&await ask(T(`${files.length} pictures: is it one animated item, or one colour each?`,`${files.length} images : c'est un objet animé, ou une couleur par image ?`),T('One animated item','Un objet animé'))){fr=[];for(const f of files)fr.push(...await fileFrames(f))}
+      const it=this.it,add=(cs,n)=>{cs=it.pattern?[cs[0]]:trimAll(cs);const v=newVariant(n,cs.map(toUrl));if(k!=null)it.variants[k]={...v,name:it.variants[k].name};else it.variants.push(v);if(cs.length>1){if(it.anim==='none')it.anim='loop'}return cs};
+      const first=!it.variants.length;if(fr)add(fr,'');else for(const f of files.slice(0,26-it.variants.length+(k!=null?1:0))){const cs=await fileFrames(f);if(cs.fps)it.fps=cs.fps;add(cs,files.length>1?f.name.replace(/\.\w+$/,''):'')}
+      if(first&&!it.pattern){const c=await fromUrl(it.variants[0].frames[0]);it.size=clamp(Math.round(c.height>160?90:c.height),12,300);it.x=0;it.y=0}
+      await this.reload();if(first&&!it.pattern)this.autoCells();this.draw()}catch(e){dlg(String(e.message||e))}},
+  // cells covered by the lower part of the picture
+  autoCells(){const it=this.it,v=this.V&&this.V[0];if(!v)return;const w=v.cs[0].width*v.k,h=it.size,n=clamp(Math.round(w*.8/GW),1,8),d=clamp(Math.round(h*.35/GH),1,n),out=[];it.x=0;it.y=0;
+    for(let a=0;a<n;a++)for(let b=0;b<Math.max(1,Math.min(n,d));b++)out.push((a-(n-1>>1))+':'+(b-(Math.max(1,Math.min(n,d))-1>>1)));it.busy=out;
+    // the picture stands on the front corner of these cells
+    const low=Math.max(...out.map(s=>{const [x,y]=s.split(':').map(Number);return (x+y)*GH/2+GH/2}));it.y=Math.round(low);this.paint()},
+  // place of the picture relative to the anchor cell centre
+  off(k){const v=this.V[k],w=v.cs[0].width*v.k,h=v.cs[0].height*v.k;return [this.it.x-w/2,this.it.y-h]},
+  paint(){const c=this.stage;if(!c||!c.isConnected)return;const g=c.getContext('2d'),W=c.width,H=c.height,Z=this.Z=1.6,it=this.it;g.setTransform(1,0,0,1,0,0);g.fillStyle='#e9d9b0';g.fillRect(0,0,W,H);
+    const v=this.V&&this.V[this.cur],wall=!it.pattern&&(it.loc==='wall');this.O=[W/2,wall?H*.55:H*.66];
+    if(it.pattern){if(!v)return this.empty(g,W,H);const F=(P,m)=>{g.save();g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.clip();const p=g.createPattern(v.tile,'repeat');p.setTransform(new DOMMatrix(m));g.fillStyle=p;g.fillRect(0,0,W,H);g.restore()},m=W/2,t=30,b=H*.52;
+        const wallOn=it.loc!=='floor',floorOn=it.loc!=='wall',L=[[0,t+m/2],[m,t],[m,b],[0,b+m/2]],R=[[m,t],[W,t+m/2],[W,b+m/2],[m,b]],Fl=[[m,b],[W,b+m/2],[W,H],[0,H],[0,b+m/2]];const flat=(P,col)=>{g.fillStyle=col;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()};
+        wallOn?(F(L,[Z,-Z/2,0,Z,m,t]),F(R,[Z,Z/2,0,Z,m,t])):(flat(L,'#cdb98a'),flat(R,'#d8c598'));floorOn?F(Fl,[1.06*Z,.53*Z,-1.06*Z,.53*Z,m,b]):flat(Fl,'#b99a63');g.strokeStyle='rgba(60,35,10,.5)';g.lineWidth=2;g.beginPath();g.moveTo(m,t);g.lineTo(m,b);g.lineTo(W,b+m/2);g.moveTo(m,b);g.lineTo(0,b+m/2);g.stroke();return}
+    const [ox,oy]=this.O;g.setTransform(Z,0,0,Z,ox,oy);
+    const dia=(x,y)=>{const cx=(x-y)*GW/2,cy=(x+y)*GH/2;g.moveTo(cx,cy-GH/2);g.lineTo(cx+GW/2,cy);g.lineTo(cx,cy+GH/2);g.lineTo(cx-GW/2,cy);g.closePath()},fillCells=(l,col)=>{g.beginPath();l.forEach(s=>dia(...s.split(':').map(Number)));g.fillStyle=col;g.fill()};
+    if(!wall){g.beginPath();for(let x=-9;x<=9;x++)for(let y=-9;y<=9;y++)dia(x,y);g.strokeStyle='rgba(120,80,30,.28)';g.lineWidth=.7;g.stroke();fillCells(it.busy,'rgba(220,70,50,.42)')}
+    if(this.ref&&!wall)g.drawImage(this.ref,100-29,45-52);
+    if(v){const [x,y]=this.off(this.cur),fr=v.cs[it.anim==='none'?0:Math.floor(performance.now()/1000*it.fps)%v.cs.length];g.imageSmoothingQuality='high';if(this.tool!=='move')g.globalAlpha=.6;g.drawImage(fr,x,y,fr.width*v.k,fr.height*v.k);g.globalAlpha=1}else{g.setTransform(1,0,0,1,0,0);return this.empty(g,W,H)}
+    if(!wall&&it.area.length){fillCells(it.area,'rgba(40,120,220,.42)')}
+    g.beginPath();g.arc(0,0,3,0,7);g.fillStyle='#1b2a4a';g.fill();if(this.hov&&this.tool!=='move'){g.beginPath();dia(...this.hov);g.strokeStyle='#1b2a4a';g.lineWidth=1.6;g.stroke()}
+    if(it.anim!=='none'&&v.cs.length>1&&!this.on){this.on=true;const tick=()=>{if(!this.on||!this.stage.isConnected||this.it.anim==='none'){this.on=false;return}this.paint();requestAnimationFrame(tick)};requestAnimationFrame(tick)}},
+  empty(g,W,H){g.fillStyle='#6b4a22';g.font='600 17px "Segoe UI",sans-serif';g.textAlign='center';g.fillText(T('Drop a picture here (PNG or animated GIF)','Dépose une image ici (PNG ou GIF animé)'),W/2,H/2)},
+  draw(){const it=this.it;this.stage=el('canvas',{width:660,height:520,'aria-label':T('Preview of the item in a room','Aperçu de l\'objet dans une pièce')});this.side=el('div',{class:'panel'});const st=this.stage;
+    const tools=it.pattern||it.loc==='wall'?[]:[['move',T('Move','Déplacer')],['busy',T('Blocked cells','Cases bloquées')],['area',T('Put things on it','Poser dessus')]];if(!tools.some(t=>t[0]===this.tool))this.tool='move';
+    const TB=el('div',{class:'seg'},tools.map(([k,l])=>el('button',{'aria-selected':String(this.tool===k),onclick:()=>{this.tool=k;this.draw()}},l)));
+    this.root.replaceChildren(el('div',{class:'split'},el('div',{class:'stage'},tools.length?TB:null,st,el('p',{class:'hint'},it.pattern?T('The picture repeats: its left and right edges, and its top and bottom, should match.','L\'image se répète : ses bords gauche/droit et haut/bas doivent se raccorder.'):this.tool==='busy'?T('Red: nobody can walk or put something there. Click to change a cell.','Rouge : on ne peut ni marcher ni poser quelque chose là. Clique pour changer une case.'):this.tool==='area'?T('Blue: other items can stand on these cells (a table, a shelf).','Bleu : d\'autres objets peuvent être posés sur ces cases (une table, une étagère).'):T('Drag the picture. The Funkey shows the scale.','Fais glisser l\'image. Le Funkey donne l\'échelle.'))),this.side));
+    const pos=e=>{const r=st.getBoundingClientRect(),k=st.width/r.width;return [((e.clientX-r.left)*k-this.O[0])/this.Z,((e.clientY-r.top)*k-this.O[1])/this.Z]},cell=([x,y])=>[Math.round(x/GW+y/GH),Math.round(y/GH-x/GW)];let dr=null;
+    st.onpointerdown=e=>{if(!this.V||!this.V.length)return this.pick();if(it.pattern)return;st.setPointerCapture(e.pointerId);const p=pos(e);if(this.tool==='move')dr={p,x:it.x,y:it.y};else{const c=cell(p).join(':'),l=it[this.tool],add=!l.includes(c);dr={add};this.toggle(c,add)}};
+    st.onpointermove=e=>{if(it.pattern||!this.V)return;const p=pos(e);this.hov=cell(p);if(dr){if(this.tool==='move'){it.x=Math.round(dr.x+p[0]-dr.p[0]);it.y=Math.round(dr.y+p[1]-dr.p[1])}else this.toggle(this.hov.join(':'),dr.add)}this.paint()};st.onpointerup=()=>dr=null;
+    st.ondragover=e=>e.preventDefault();st.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)this.addFiles([...e.dataTransfer.files])};
+    const num=(l,k,a,b,st)=>el('label',{},l,el('input',{type:'number',min:a,max:b,step:st||1,value:it[k],onchange:e=>{it[k]=clamp(+e.target.value||0,a,b);e.target.value=it[k];this.make()}}));
+    const g=[el('div',{class:'seg'},el('button',{'aria-selected':String(!it.pattern),onclick:()=>{if(it.pattern){it.pattern=false;it.loc='floor';it.type='5';this.make();this.draw()}}},T('Object','Objet')),el('button',{'aria-selected':String(it.pattern),onclick:()=>{if(!it.pattern){it.pattern=true;it.loc='all';it.type='1';this.make();this.draw()}}},T('Wallpaper / floor','Papier peint / sol')))];
+    g.push(el('h3',{},T('Colours','Couleurs'),' ',el('small',{},it.variants.length+' / 26')),el('div',{class:'vars'},it.variants.map((v,k)=>el('button',{class:'var'+(k===this.cur?' on':''),title:v.name,onclick:()=>{this.cur=k;this.draw()}},el('img',{src:v.frames[0],alt:v.name,style:`filter:hue-rotate(${v.adj.h}deg) saturate(${1+v.adj.s/100}) brightness(${1+v.adj.l/120})`}))),el('button',{class:'var add',title:T('Add a picture','Ajouter une image'),onclick:()=>this.pick()},'+')));
+    const v=it.variants[this.cur];if(v){const R=(l,k,a,b)=>el('label',{class:'rng'},el('span',{},l),el('input',{type:'range',min:a,max:b,value:v.adj[k],oninput:e=>{v.adj[k]=+e.target.value;clearTimeout(this.tm);this.tm=setTimeout(()=>this.make(),60)},onchange:()=>this.draw()}));
+      g.push(el('label',{},T('Name of this colour','Nom de cette couleur'),el('input',{type:'text',value:v.name,placeholder:T('Same as the item','Comme l\'objet'),maxLength:40,oninput:e=>{v.name=e.target.value}})),R(T('Hue','Teinte'),'h',-180,180),R('Saturation','s',-100,100),R(T('Light','Lumière'),'l',-100,100),
+        el('div',{class:'row'},el('button',{class:'mini',disabled:it.variants.length>25,onclick:()=>{const n=structuredClone(v);n.adj.h=((n.adj.h+51+180)%360)-180;it.variants.splice(this.cur+1,0,n);this.cur++;this.reload().then(()=>this.draw())}},T('Copy in another colour','Copier dans une autre couleur')),el('button',{class:'mini',onclick:async()=>{const f=await pickFiles('image/*',true);if(f.length)this.addFiles(f.slice(0,1),this.cur)}},T('Replace picture','Remplacer l\'image')),el('button',{class:'mini bad',onclick:()=>{it.variants.splice(this.cur,1);this.cur=0;this.reload().then(()=>this.draw())}},T('Remove','Retirer'))))}
+    else g.push(el('button',{onclick:()=>this.fromGame()},T('Start from an item of the game…','Partir d\'un objet du jeu…')));
+    if(it.pattern)g.push(num(T('Size of the tile (px)','Taille du motif (px)'),'tile',8,256),el('label',{},T('Used on','S\'utilise sur'),el('select',{onchange:e=>{it.loc=e.target.value;this.paint()}},[['all',T('Walls and floor','Murs et sol')],['wall',T('Walls','Murs')],['floor',T('Floor','Sol')]].map(([k,l])=>el('option',{value:k,selected:k===it.loc},l)))));
+    else{g.push(el('div',{class:'two'},num(T('Height (px)','Hauteur (px)'),'size',8,500),el('label',{},T('Goes','Se place'),el('select',{onchange:e=>{it.loc=e.target.value;if(it.loc==='wall'){it.y=Math.round(it.size/2);it.busy=['0:0'];it.area=[]}this.draw();this.paint()}},LOCS().map(([k,l])=>el('option',{value:k,selected:k===it.loc},l))))));
+      if(it.loc!=='wall')g.push(el('div',{class:'row'},el('button',{class:'mini',onclick:()=>this.autoCells()},T('Guess the cells','Deviner les cases')),el('button',{class:'mini',onclick:()=>{it.busy=[];this.paint()}},T('A rug: nothing blocked','Un tapis : rien de bloqué'))),el('label',{class:'chk'},el('input',{type:'checkbox',checked:it.on_items,onchange:e=>{it.on_items=e.target.checked}}),T('Can be put on tables','Peut être posé sur une table')));
+      if(it.variants.some(q=>q.frames.length>1))g.push(el('div',{class:'two'},el('label',{},'Animation',el('select',{onchange:e=>{it.anim=e.target.value;this.draw();this.paint()}},[['none',T('Off','Aucune')],['loop',T('All the time','Tout le temps')],['click',T('When clicked','Au clic')]].map(([k,l])=>el('option',{value:k,selected:k===it.anim},l)))),num(T('Pictures per second','Images par seconde'),'fps',1,30)))}
+    g.push(el('h3',{},T('In the shop','En boutique')),el('label',{},T('Name','Nom'),this.nameI=el('input',{type:'text',value:it.name,maxLength:40,oninput:e=>{it.name=e.target.value}})),
+      el('div',{class:'two'},it.pattern?null:el('label',{},T('Category','Catégorie'),el('select',{onchange:e=>{it.type=e.target.value}},DB.cats.filter(c=>+c.id>1).map(c=>el('option',{value:c.id,selected:c.id===it.type},c.name)))),num(T('Price','Prix'),'cost',0,99999),el('label',{},T('Rarity','Rareté'),el('select',{title:T('Rare items are only shown to rare Funkeys','Les objets rares ne sont montrés qu\'aux Funkeys rares'),onchange:e=>{it.rarity=+e.target.value}},RARITY().map((r,i)=>el('option',{value:i,selected:i===+it.rarity},r))))),
+      el('details',{},el('summary',{},T('Sold in ','Vendu dans '),String(it.shops.length)),el('div',{class:'checks'},DB.marts.filter(m=>m.url&&!m.mod&&+m.id<300).map(m=>el('label',{class:'chk'},el('input',{type:'checkbox',checked:it.shops.includes(m.id),onchange:e=>{it.shops=e.target.checked?[...it.shops,m.id]:it.shops.filter(x=>x!==m.id)}}),m.name)))),
+      el('div',{class:'row end'},it.id?el('button',{onclick:()=>openTab('items',{fresh:true})},T('New item','Nouvel objet')):null,this.saveB=el('button',{class:'pri',onclick:()=>this.save()},it.id?T('Save','Enregistrer'):T('Put it in the game','Mettre dans le jeu'))));
+    this.side.append(...g.filter(Boolean));this.paint()},
+  toggle(c,add){const it=this.it,l=it[this.tool],i=l.indexOf(c);if(add&&i<0)l.push(c);else if(!add&&i>=0)l.splice(i,1);this.paint()},
+  async pick(){const f=await pickFiles('image/*',true);if(f.length)this.addFiles(f)},
+  // every colour of an item of the game
+  async fromGame(){const by=new Map();for(const i of DB.items)if(/\.swf$/i.test(i.f||'')&&i.type!=='0'&&!i.mod&&!i.paint&&(this.it.pattern?i.type==='1':i.type!=='1'))(by.get(i.f)||by.set(i.f,[]).get(i.f)).push(i);
+    const grid=el('div',{class:'cards small'}),q=el('input',{type:'search',placeholder:T('Search an item','Chercher un objet')});
+    const fill=()=>{const s=q.value.trim().toLowerCase();grid.replaceChildren(...[...by.values()].filter(v=>!s||v.some(i=>i.name.toLowerCase().includes(s))).slice(0,60).map(v=>{const im=el('img',{alt:'',class:'pix'});readBytes('items/'+v[0].i).then(bytesToCanvas).then(c=>{if(c)im.src=toUrl(c)}).catch(()=>{});return el('button',{class:'card',type:'button',onclick:()=>done(v)},el('div',{class:'im'},im),el('small',{},v[0].name))}))};let done;const chosen=new Promise(r=>done=r);q.oninput=fill;fill();
+    const closed=dlg([el('h2',{},T('Start from an item of the game','Partir d\'un objet du jeu')),q,grid],[[T('Cancel','Annuler'),null]]);const v=await Promise.race([chosen,closed.then(()=>null)]);if($('#dlg').open)$('#dlgBtns button').click();if(!v)return;
+    try{const S=await swfOpen(await readBytes('items/'+v[0].f)),it=this.it;it.variants=[];const L=[...v].sort((a,b)=>a.id<b.id?-1:1);
+      if(it.pattern){for(const i of L){const c=await swfBits(S,S.exports[i.id]);if(c)it.variants.push(newVariant(i.name,[toUrl(c)]))}}
+      else{let off=null;for(const i of L){const n=i.id.charCodeAt(i.id.length-1)-96,r=await swfRender(S,clamp(n,1,S.frames));if(r){off=off||r;it.variants.push(newVariant(i.name,[toUrl(r.c)]))}}
+        if(off){const a=L[0];it.size=off.c.height;it.x=Math.round(+a.ox+off.x+off.c.width/2);it.y=Math.round(+a.oy+off.y+off.c.height);it.loc=a.loc;it.type=a.type;it.busy=(a.busy||'').split(',').filter(Boolean);it.area=(a.pa||'').split(',').filter(Boolean);it.on_items=a.p1!=='1'}}
+      if(!it.variants.length)throw new Error(T('No picture could be read in this item.','Aucune image lisible dans cet objet.'));it.name='';this.cur=0;await this.reload();this.draw()}catch(e){dlg(String(e.message||e))}},
+  async save(){const it=this.it;if(!this.V||!this.V.length)return msg(T('Add a picture first.','Ajoute d\'abord une image.'));if(!it.name.trim()){this.nameI.focus();return msg(T('Give your item a name.','Donne un nom à ton objet.'))}
+    const p=await needPack();if(!p)return;this.saveB.disabled=true;
+    try{if(!it.id||!p.items.some(x=>x.id===it.id))it.id=newId('items');const n=v=>(v.name||it.name).trim(),icon=async()=>{const V=this.V.map(v=>({cs:[iconOf(v.cs[0])],k:.5}));return itemSwf({anim:'none',fps:12},V)};
+      const [ox,oy]=it.pattern?[-16,-16]:this.off(0),sort=l=>[...new Set(l)].join(',');
+      // the anchor cell is the one under the mouse when the item is put down
+      const row={id:it.id,name:it.name.trim(),type:it.pattern?'1':it.type,loc:it.loc,cost:it.cost,rarity:it.rarity,file:it.id+'.swf',icon:it.id+'_i.swf',ox:Math.round(ox),oy:Math.round(oy),busy:it.pattern||it.loc==='wall'||it.loc==='air'?'0:0':sort(it.busy),on_items:!!it.on_items&&it.loc!=='wall',area:it.pattern||it.loc==='wall'?'':sort(it.area),variants:it.variants.map(n),shops:it.shops};
+      await putInPack(p,'items',row,{['items/'+row.file]:it.pattern?await patternSwf(it,this.V):await itemSwf(it,this.V),['items/'+row.icon]:await icon()},{it,thumb:toUrl(iconOf(this.V[0].cs[0]))});
+      msg(T(`${it.name} is in the game. Restart it, then F8 › Actions › Receive.`,`${it.name} est dans le jeu. Relance-le, puis F8 › Actions › Recevoir.`),6000);this.draw()}
+    catch(e){console.error(e);dlg(T('Could not save: ','Échec de l\'enregistrement : ')+(e.message||e))}finally{this.saveB.disabled=false}}
+};
+
+// ================= level editor =================
+const viewLevel=(()=>{
+let S=null,zones=[],tool='select',brush=2,root=null,cv=null,ctx=null,shown=false;
+const opt={grid:true,snap:true,imgs:true,frames:false,cells:false,bots:true};
+let V={s:.3,ox:0,oy:0},dirty=false,undo=[],redo=[],hover=null,hoverW=null,drag=null,space=false,bad=null,walk=null,clip=null,tpl=null,botId='00000047';
+const tiles=new Map(),sprites=new Map();let zFiles=new Map(),pack_=null,catalog=null,faces=new Map();
+const COLS={'game-room':'#e08a1e','mart':'#2f9e63','portal':'#8a4fd8','decor':'#3f6fd1','station':'#d1417f','game':'#c23b2c','hall':'#7a6a1e','cleaning':'#1e93a8','distraction':'#777'};
+const TYPES=()=>({decor:T('Decoration','Décor'),portal:T('Portal','Portail'),'game-room':T('Game room','Salle de jeu'),mart:T('Shop','Boutique'),game:T('Mini-game','Mini-jeu'),hall:T('Building','Bâtiment'),station:T('Station','Gare'),cleaning:T('Washing place','Lavage'),distraction:T('Special (scripted)','Spécial (scripté)')});
+const setDirty=d=>{dirty=d;const e=$('#lvDirty');if(e)e.hidden=!d};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+
+// ---------------- pictures of the objects
+async function loadIndex(){zFiles=new Map();sprites.clear();pack_=null;for(const [n,k] of await listDir('zones'))if(k==='file')zFiles.set(n.toLowerCase(),n);
+  // optional previews made by Thumbnails.bat (more exact for animated objects)
+  try{const u=await readBytes('data/editor_thumbs.pack'),n=u32(u,0);pack_={idx:JSON.parse(new TextDecoder().decode(u.subarray(4,4+n))),u,base:4+n}}catch(e){}}
+const spriteLoad=async k=>{const m=pack_&&pack_.idx[k];if(m){const bmp=await createImageBitmap(new Blob([pack_.u.subarray(pack_.base+m.off,pack_.base+m.off+m.len)],{type:'image/png'}));return {bmp,ox:m.ox,oy:m.oy,w:m.pw/m.sc,h:m.ph/m.sc,swf:true}}
+  const f=zFiles.get(k);if(!f)return null;const c=await bytesToCanvas(await readBytes('zones/'+f));return c&&(c.swf?{bmp:c,ox:c.ox,oy:c.oy,w:c.width,h:c.height,swf:true}:{bmp:c})};
+let busyN=0; // last asked first: what is on the screen now
+const queue=[];const pump=()=>{while(busyN<4&&queue.length){const [k,r]=queue.pop();busyN++;spriteLoad(k).catch(()=>null).then(s=>{busyN--;r(s);pump()})}};
+function spriteP(url){const k=(url||'').toLowerCase();let s=sprites.get(k);if(!s){s={p:new Promise(r=>queue.push([k,r]))};sprites.set(k,s);s.p.then(v=>{s.v=v;draw()});pump()}return s.p}
+function sprite(url){if(!url)return null;const s=sprites.get(url.toLowerCase());if(!s){spriteP(url);return null}return s.v||null}
+const rectOf=(o,s)=>{const x=+o.x+ +o.offsetx,y=+o.y+ +o.offsety;return s&&s.swf?{x:x+s.ox,y:y+s.oy,w:s.w,h:s.h}:{x,y,w:+o.width||(s?s.bmp.width:40),h:+o.height||(s?s.bmp.height:40)}};
+const thumb=(img,url)=>spriteP(url).then(s=>{if(!s||!s.bmp)return;const k=Math.min(1,96/Math.max(s.bmp.width,s.bmp.height)),c=canvas(s.bmp.width*k,s.bmp.height*k);const g=c2(c);g.imageSmoothingQuality='high';g.drawImage(s.bmp,0,0,c.width,c.height);img.src=c.toDataURL()});
+function faceOf(id){if(faces.has(id))return faces.get(id);faces.set(id,null);const f=DB.funkeys.find(f=>f.id===id);if(f)readBytes('funkeys/'+f.url).then(readFunkey).then(p=>{faces.set(id,p);draw()}).catch(()=>{});return null}
+
+// ---------------- grid: the same maths as the game
+const key=(a,b)=>(a+1000)*10000+b+1000,unkey=k=>[Math.floor(k/10000)-1000,k%10000-1000];
+const centre=(a,b,g=S.g)=>({x:g.x+(a-b+g.X)*g.nw/2,y:g.y+(a+b-g.X+1)*g.nh/2});
+const cellAt=(x,y,g=S.g)=>{const a=(x-g.x)/(g.nw/2),b=(y-g.y)/(g.nh/2);return {a:Math.round((a+b-1)/2),b:Math.round((b-a+2*g.X-1)/2)}};
+const inMap=(a,b)=>{const c=centre(a,b);return c.x>=0&&c.x<=S.lay.w&&c.y>=0&&c.y<=S.lay.h};
+const rel=s=>(s||'').split(',').filter(Boolean).map(p=>p.split(':').map(Number)).filter(p=>!isNaN(p[0])&&!isNaN(p[1]));
+const cellsOf=o=>{const c=cellAt(+o.x,+o.y);return rel(o.busy).map(([x,y])=>[c.a+x,c.b+y])};
+const blockedSet=()=>{const b=new Set(S.busy);for(const o of S.objects)for(const [x,y] of cellsOf(o))b.add(key(x,y));return b};
+
+// ---------------- open / save
+async function loadZones(want){const z=await readSys('zones');zones=[];for(const m of z.matchAll(/<zone\b([^>]*)>/g)){const a=attrsOf(m[1]);if(await exists(sysPath(a.id)))zones.push(a)}
+  const f=zones.find(z=>z.id===want)||zones.find(z=>z.id==='testzone')||zones[0];if(f)await openZone(f.id)}
+async function buildCatalog(){catalog=new Map();for(const z of zones){try{const doc=new DOMParser().parseFromString(await readSys(z.id),'text/xml');for(const o of doc.querySelectorAll('objects > object')){const u=o.getAttribute('url');if(!u)continue;const k=u.toLowerCase();let c=catalog.get(k);if(!c){const r={};for(const a of o.attributes)r[a.name]=a.value;delete r.x;delete r.y;c={k,url:u,tpl:r,zones:new Set(),n:0};catalog.set(k,c)}c.zones.add(z.id);c.n++}}catch(e){}}addOwn()}
+const own=d=>({kind_1:'',height:String(d.h),width:String(d.w),type:'decor',url:d.url,name:d.name,kind:'',enabled:'1',offsetx:String(Math.round(-d.w/2)),offsety:String(-d.h+12),busy:d.busy||'0:0'});
+function addOwn(){for(const p of packs)for(const d of p.decor){const k=d.url.toLowerCase();catalog.set(k,{k,url:d.url,tpl:own(d),zones:new Set(),n:0,own:true})}}
+async function openZone(id){
+  let doc;try{doc=new DOMParser().parseFromString(await readSys(id),'text/xml')}catch(e){return dlg(T('Cannot read ','Lecture impossible : ')+id)}
+  const lay=doc.querySelector('layout'),grid=doc.querySelector('grid');if(doc.querySelector('parsererror')||!lay||!grid)return dlg(T('This world has no map.','Ce monde n\'a pas de carte.'));
+  const A=(e,k)=>parseFloat(e.getAttribute(k)),row=e=>{const r={};for(const a of e.attributes)r[a.name]=a.value;return r};
+  S={id,doc,name:doc.documentElement.getAttribute('name'),lay:{w:A(lay,'w'),h:A(lay,'h'),tw:A(lay,'tw'),th:A(lay,'th'),path:(lay.getAttribute('path')||'').replace(/\/+$/,'')},g:{x:A(grid,'x'),y:A(grid,'y'),nw:A(grid,'nw'),nh:A(grid,'nh'),w:A(grid,'w')},busy:new Set(),objects:[],bots:[],start:{x:0,y:0},sel:new Set(),wiz:doc.querySelector('wizard')};
+  S.g.X=Math.floor(S.g.w/S.g.nw);const b=doc.querySelector('grid > busy');for(const [x,y] of rel(b&&b.textContent.replace(/\s/g,'')))S.busy.add(key(x,y));
+  S.objects=[...doc.querySelectorAll('objects > object')].map(row);
+  // bots with children or without a cell are kept as they are, not shown
+  S.bots=[...doc.querySelectorAll('bots > bot')].filter(e=>e.hasAttribute('nx')&&!e.children.length).map(row);
+  const st=doc.querySelector('bitty-start');if(st)S.start={x:A(st,'x')||0,y:A(st,'y')||0};
+  tiles.clear();undo=[];redo=[];bad=null;walk=null;setDirty(false);resize();fit();bar();panel()}
+function buildXML(){const d=S.doc;d.querySelector('grid > busy').textContent=[...S.busy].sort((a,b)=>a-b).map(k=>unkey(k).join(':')).join(',');
+  const fill=(sel,tag,arr,keep)=>{const p=d.querySelector(sel);if(!p)return;for(const n of [...p.childNodes])if(!(keep&&n.nodeType===1&&(!n.hasAttribute('nx')||n.children.length)))n.remove();for(const r of arr){const e=d.createElement(tag);for(const k in r)e.setAttribute(k,r[k]);p.appendChild(e)}};
+  if(!d.querySelector('bots'))d.documentElement.insertBefore(d.createElement('bots'),d.querySelector('layout'));fill('objects','object',S.objects);fill('bots','bot',S.bots,true);
+  let st=d.querySelector('bitty-start');if(!st){st=d.createElement('bitty-start');d.documentElement.insertBefore(st,d.documentElement.firstChild)}st.setAttribute('x',S.start.x);st.setAttribute('y',S.start.y);d.documentElement.setAttribute('name',S.name);return new XMLSerializer().serializeToString(d.documentElement)}
+async function save(){if(!S)return;try{await writeSys(S.id,buildXML());const z=await readSys('zones'),o=zones.find(q=>q.id===S.id);if(o&&S.rename){const n=z.replace(new RegExp('(<zone\\b[^>]*\\bid="'+S.id+'"[^>]*\\bname=")[^"]*'),(a,b)=>b+xesc(S.name));if(n!==z)await writeSys('zones',n);o.name=S.name;S.rename=false;bar()}
+    setDirty(false);msg(T('Saved. Enter the world again in the game to see it (or restart).','Enregistré. Rentre à nouveau dans le monde pour le voir (ou relance le jeu).'))}catch(e){dlg(T('Could not save: ','Échec de l\'enregistrement : ')+(e.message||e))}}
+
+// ---------------- undo
+const snap0=()=>JSON.stringify({b:[...S.busy],o:S.objects,t:S.bots,s:S.start}),load0=j=>{const d=JSON.parse(j);S.busy=new Set(d.b);S.objects=d.o;S.bots=d.t;S.start=d.s;S.sel.clear();bad=null};
+const push=()=>{undo.push(snap0());if(undo.length>80)undo.shift();redo=[];setDirty(true);hist()},hist=()=>{const u=$('#lvUndo'),r=$('#lvRedo');if(u){u.disabled=!undo.length;r.disabled=!redo.length}};
+const back=(a,b)=>{if(!a.length)return;b.push(snap0());load0(a.pop());setDirty(true);hist();panel();draw()};
+
+// ---------------- drawing
+let want=false;const draw=()=>{if(want||!shown)return;want=true;requestAnimationFrame(()=>{want=false;if(shown)render()})};
+function resize(){if(!cv)return;const r=cv.getBoundingClientRect(),k=devicePixelRatio||1;cv.width=Math.max(10,r.width*k);cv.height=Math.max(10,r.height*k);cv.k=k;draw()}
+function fit(){if(!S)return;const w=cv.width/cv.k,h=cv.height/cv.k;V.s=Math.min(w/S.lay.w,h/S.lay.h)*.97;V.ox=(w-S.lay.w*V.s)/2;V.oy=(h-S.lay.h*V.s)/2;draw()}
+const dia=(a,b)=>{const c=centre(a,b),x=S.g.nw/2,y=S.g.nh/2;ctx.moveTo(c.x,c.y-y);ctx.lineTo(c.x+x,c.y);ctx.lineTo(c.x,c.y+y);ctx.lineTo(c.x-x,c.y);ctx.closePath()};
+async function loadTile(k){tiles.set(k,'wait');try{tiles.set(k,await tileCanvas(await readBytes('zones/'+S.lay.path+'/'+k+'.jpg')))}catch(e){tiles.set(k,'none')}draw()}
+function render(){const W=cv.width/cv.k,H=cv.height/cv.k;ctx.setTransform(cv.k,0,0,cv.k,0,0);ctx.clearRect(0,0,W,H);if(!S)return;const L=S.lay,s=V.s,P=!!walk;ctx.setTransform(cv.k*s,0,0,cv.k*s,cv.k*V.ox,cv.k*V.oy);
+  const R={x0:-V.ox/s,y0:-V.oy/s,x1:(W-V.ox)/s,y1:(H-V.oy)/s},seen=(x,y,w,h)=>x<R.x1&&y<R.y1&&x+w>R.x0&&y+h>R.y0;
+  for(let r=Math.max(0,Math.floor(R.y0/L.th));r<Math.min(Math.ceil(L.h/L.th),R.y1/L.th);r++)for(let c=Math.max(0,Math.floor(R.x0/L.tw));c<Math.min(Math.ceil(L.w/L.tw),R.x1/L.tw);c++){const k=r+'_'+c,t=tiles.get(k);if(t&&t.width)ctx.drawImage(t,c*L.tw,r*L.th,L.tw+.5,L.th+.5);else{ctx.fillStyle='#24324f';ctx.fillRect(c*L.tw,r*L.th,L.tw,L.th);if(!t)loadTile(k)}}
+  if(!P){ctx.beginPath();for(const k of S.busy){const [a,b]=unkey(k),c=centre(a,b);if(seen(c.x-25,c.y-13,50,26))dia(a,b)}ctx.fillStyle='rgba(235,60,60,.38)';ctx.fill();
+    ctx.beginPath();for(const o of S.objects)if(opt.cells||S.sel.has(o))for(const c of cellsOf(o))dia(...c);ctx.fillStyle='rgba(255,154,46,.5)';ctx.fill();
+    if(opt.grid&&s>.16){const cs=[[R.x0,R.y0],[R.x1,R.y0],[R.x0,R.y1],[R.x1,R.y1]].map(p=>cellAt(...p)),a0=Math.min(...cs.map(c=>c.a))-1,a1=Math.max(...cs.map(c=>c.a))+1,b0=Math.min(...cs.map(c=>c.b))-1,b1=Math.max(...cs.map(c=>c.b))+1;ctx.beginPath();for(let k=a0;k<=a1;k++){const p=centre(k+.5,b0-.5),q=centre(k+.5,b1+.5);ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y)}for(let k=b0;k<=b1;k++){const p=centre(a0-.5,k+.5),q=centre(a1+.5,k+.5);ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y)}ctx.lineWidth=1/s;ctx.strokeStyle='rgba(255,255,255,.13)';ctx.stroke()}
+    if(S.wiz){ctx.beginPath();for(const c of rel(S.wiz.getAttribute('start')))dia(...c);ctx.fillStyle='rgba(138,79,216,.5)';ctx.fill()}}
+  // objects, characters and the walker, from the back to the front
+  const list=S.objects.map(o=>({y:+o.y+(/top/i.test(o.kind+o.kind_1)?1e6:0),o}));if(opt.bots)for(const b of S.bots)list.push({y:centre(+b.nx,+b.ny).y,b});if(walk)list.push({y:walk.y,w:1});list.sort((a,b)=>a.y-b.y);
+  const drawF=(p,x,y,i)=>{if(p){const c=p[i];ctx.drawImage(c,x-29,y-52)}else{ctx.beginPath();ctx.arc(x,y-10,10,0,7);ctx.fillStyle='#2f9e63';ctx.fill()}};
+  for(const e of list){if(e.o){const o=e.o,sp=opt.imgs||P?sprite(o.url):null,r=rectOf(o,sp),sel=S.sel.has(o),b=bad&&bad.has(o);if(!seen(r.x,r.y,r.w,r.h))continue;if(sp&&sp.bmp)ctx.drawImage(sp.bmp,r.x,r.y,r.w,r.h);if(P)continue;const col=b?'#ff2d2d':COLS[o.type]||'#777';
+      if(opt.frames||sel||b||!sp){ctx.lineWidth=(sel||b?3:1.4)/s;ctx.strokeStyle=sel&&!b?'#ff9a2e':col+(sp?'':'88');if(sel&&!sp){ctx.fillStyle=col+'44';ctx.fillRect(r.x,r.y,r.w,r.h)}ctx.strokeRect(r.x,r.y,r.w,r.h)}ctx.beginPath();ctx.arc(+o.x,+o.y,(sel?6:4)/s,0,7);ctx.fillStyle=sel?'#ff9a2e':col;ctx.fill()}
+    else if(e.b){const c=centre(+e.b.nx,+e.b.ny);if(!seen(c.x-30,c.y-55,60,62))continue;const sel=S.sel.has(e.b),b=bad&&bad.has(e.b);if(!P&&(sel||b)){ctx.beginPath();ctx.ellipse(c.x,c.y,24,12,0,0,7);ctx.lineWidth=3/s;ctx.strokeStyle=b?'#ff2d2d':'#ff9a2e';ctx.stroke()}drawF(s>.12?faceOf(e.b.id):null,c.x,c.y,slotAt('down',0))}
+    else drawF(faceOf(walk.id),walk.x,walk.y,slotAt(walk.dir,walk.path.length?Math.floor(performance.now()/40)%10:0))}
+  if(P)return;
+  if(tool==='obj'&&tpl&&hoverW){const p=opt.snap?(c=>centre(c.a,c.b))(cellAt(hoverW.x,hoverW.y)):hoverW,sp=sprite(tpl.url),r=rectOf({...tpl,x:p.x,y:p.y},sp);ctx.globalAlpha=.65;if(sp&&sp.bmp)ctx.drawImage(sp.bmp,r.x,r.y,r.w,r.h);ctx.globalAlpha=1;ctx.beginPath();for(const c of cellsOf({...tpl,x:p.x,y:p.y}))dia(...c);ctx.fillStyle='rgba(255,154,46,.4)';ctx.fill()}
+  {const c=centre(S.start.x,S.start.y),sel=S.sel.has(S.start);ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.x,c.y-34/s);ctx.lineWidth=3/s;ctx.strokeStyle='#1b2a4a';ctx.stroke();ctx.beginPath();ctx.moveTo(c.x,c.y-34/s);ctx.lineTo(c.x+22/s,c.y-26/s);ctx.lineTo(c.x,c.y-18/s);ctx.closePath();ctx.fillStyle=sel?'#ff9a2e':'#ffd23f';ctx.fill();ctx.lineWidth=1.5/s;ctx.stroke()}
+  if(hover&&(tool==='block'||tool==='erase')){ctx.beginPath();for(const c of brushCells(hover.a,hover.b))dia(...c);ctx.lineWidth=2/s;ctx.strokeStyle=tool==='block'?'#ff5d5d':'#7fe08a';ctx.stroke()}
+  if(drag&&(drag.k==='box'||drag.k==='rect')){const {x0,y0,x1,y1}=drag;if(drag.k==='box'){ctx.lineWidth=1.5/s;ctx.setLineDash([6/s,4/s]);ctx.strokeStyle='#ff9a2e';ctx.strokeRect(x0,y0,x1-x0,y1-y0);ctx.setLineDash([])}else{ctx.beginPath();for(const c of rectCells())dia(...c);ctx.fillStyle=drag.add?'rgba(235,60,60,.5)':'rgba(127,224,138,.5)';ctx.fill()}}
+  if(s>.3||S.sel.size===1){ctx.setTransform(cv.k,0,0,cv.k,0,0);ctx.font='600 11px "Segoe UI",sans-serif';ctx.textAlign='center';for(const o of S.objects){if(!(S.sel.has(o)||s>.3&&o.type!=='decor'))continue;const x=+o.x*s+V.ox,y=rectOf(o,sprite(o.url)).y*s+V.oy-6,t=o.name||o.url,w=ctx.measureText(t).width+10;if(x<-80||x>W+80||y<0||y>H+20)continue;ctx.fillStyle='rgba(27,42,74,.85)';ctx.fillRect(x-w/2,y-13,w,17);ctx.fillStyle='#fff';ctx.fillText(t,x,y)}}
+  const z=$('#lvZoom');if(z)z.textContent=Math.round(s*100)+' %'}
+
+// ---------------- cells
+const brushCells=(a,b)=>{const o=[],r=brush-1;for(let x=-r;x<=r;x++)for(let y=-r;y<=r;y++)if(x*x+y*y<=r*r+(r?1:0))o.push([a+x,b+y]);return o};
+const rectCells=()=>{const p=cellAt(drag.x0,drag.y0),q=cellAt(drag.x1,drag.y1),o=[];for(let a=Math.min(p.a,q.a);a<=Math.max(p.a,q.a);a++)for(let b=Math.min(p.b,q.b);b<=Math.max(p.b,q.b);b++)o.push([a,b]);return o};
+const setCells=(l,add)=>{for(const [a,b] of l){if(!inMap(a,b))continue;add?S.busy.add(key(a,b)):S.busy.delete(key(a,b))}};
+function bucket(c,add){if(!inMap(c.a,c.b))return;const was=S.busy.has(key(c.a,c.b));if(was===add)return;push();const q=[[c.a,c.b]],seen=new Set([key(c.a,c.b)]);for(let i=0;i<q.length&&i<60000;i++)for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=[q[i][0]+x,q[i][1]+y],k=key(...n);if(!seen.has(k)&&inMap(...n)&&S.busy.has(k)===was){seen.add(k);q.push(n)}}setCells(q,add);draw()}
+
+// ---------------- tools
+const TOOLS=()=>[['select','V',T('Select and move','Sélectionner et déplacer'),T('Select','Choisir'),'M5 3l14 8-6 1.5L16 19l-3 1.4-3-6.3L5 18z'],['block','B',T('Block cells','Bloquer des cases'),T('Block','Bloquer'),'M12 4l9 8-9 8-9-8z'],['erase','E',T('Free cells','Libérer des cases'),T('Free','Libérer'),'M12 4l9 8-9 8-9-8zM12 8l-4.500 4 4.500 4 4.500-4z'],['rect','R',T('Block a rectangle (Shift: free)','Bloquer un rectangle (Maj : libérer)'),'Rectangle','M4 6h16v12H4zM6.500 8.500v7h11v-7z'],['fill','P',T('Fill an area (Shift: free)','Remplir une zone (Maj : libérer)'),T('Fill','Remplir'),'M10 3l8 8-7 7-8-8 7-7zM20 14c1.500 2.200 2 3 2 4a2 2 0 01-4 0c0-1 .5-1.800 2-4z'],['obj','O',T('Add an object','Ajouter un objet'),T('Object','Objet'),'M12 2l9 5v10l-9 5-9-5V7zM12 4.500L6 7.800l6 3.300 6-3.300z'],['bot','T',T('Add a character','Ajouter un personnage'),'Funkey','M12 2a5 5 0 015 5 5 5 0 01-2 4c2.500 1.200 4 4 4 9H5c0-5 1.500-7.800 4-9a5 5 0 01-2-4 5 5 0 015-5z'],['start','S',T('Where the player arrives','Où arrive le joueur'),T('Start','Départ'),'M5 2h2v20H5zM8 3l12 4.500L8 12z']];
+function setTool(t){if(t!==tool&&S&&(t==='bot'||t==='obj'))S.sel.clear();tool=t;$$('#lvTools button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));$('#lvCat').hidden=t!=='obj';if(t==='obj')catUI();requestAnimationFrame(resize);cv.style.cursor=t==='select'?'default':'crosshair';panel();draw()}
+const toWorld=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left-V.ox)/V.s,y:(e.clientY-r.top-V.oy)/V.s}};
+function hit(w){const c=centre(S.start.x,S.start.y),s=V.s;if(w.x>c.x-6/s&&w.x<c.x+24/s&&w.y>c.y-36/s&&w.y<c.y+4/s)return S.start;if(opt.bots)for(const b of [...S.bots].reverse()){const c=centre(+b.nx,+b.ny);if(Math.abs(w.x-c.x)<17&&w.y>c.y-46&&w.y<c.y+8)return b}
+  let best=null,area=1e18;for(const o of S.objects){const sp=opt.imgs?sprite(o.url):null,r=rectOf(o,sp);if(w.x<r.x||w.y<r.y||w.x>r.x+r.w||w.y>r.y+r.h)continue;
+    // transparent parts do not count
+    if(sp&&sp.bmp&&sp.bmp.getContext){const x=Math.floor((w.x-r.x)/r.w*sp.bmp.width),y=Math.floor((w.y-r.y)/r.h*sp.bmp.height);if(c2(sp.bmp).getImageData(x,y,1,1).data[3]<12)continue}
+    const a=r.w*r.h;if(a<area){area=a;best=o}}return best}
+const isBot=x=>S.bots.includes(x),posOf=x=>x===S.start?centre(x.x,x.y):isBot(x)?centre(+x.nx,+x.ny):{x:+x.x,y:+x.y},r1=v=>Math.round(v*10)/10;
+function moveTo(x,p,free){const c=cellAt(p.x,p.y);if(x===S.start){x.x=c.a;x.y=c.b}else if(isBot(x)){x.nx=c.a;x.ny=c.b}else{const q=opt.snap&&!free?centre(c.a,c.b):p;x.x=r1(q.x);x.y=r1(q.y)}}
+function down(e){if(!S)return;cv.focus();const w=toWorld(e);cv.setPointerCapture(e.pointerId);
+  if(e.button===1||e.button===2||space){drag={k:'pan',x:e.clientX,y:e.clientY,ox:V.ox,oy:V.oy};return}if(e.button)return;
+  const c=cellAt(w.x,w.y);if(walk)return go(c);
+  if(tool==='select'){const h=hit(w);if(e.shiftKey&&h){S.sel.has(h)?S.sel.delete(h):S.sel.add(h)}else if(!h){if(!e.shiftKey)S.sel.clear();drag={k:'box',x0:w.x,y0:w.y,x1:w.x,y1:w.y,keep:new Set(S.sel)}}else if(!S.sel.has(h)){S.sel.clear();S.sel.add(h)}
+    if(h&&S.sel.has(h))drag={k:'move',h,w,from:new Map([...S.sel].map(x=>[x,posOf(x)]))};panel();draw()}
+  else if(tool==='block'||tool==='erase'){push();drag={k:'paint',add:(tool==='block')!==e.shiftKey};setCells(brushCells(c.a,c.b),drag.add);draw()}
+  else if(tool==='rect'){drag={k:'rect',add:!e.shiftKey,x0:w.x,y0:w.y,x1:w.x,y1:w.y}}
+  else if(tool==='fill')bucket(c,!e.shiftKey);
+  else if(tool==='bot'){push();const b={id:botId,nx:c.a,ny:c.b,walk:'0'};S.bots.push(b);S.sel=new Set([b]);panel();draw()}
+  else if(tool==='obj'){if(!tpl)return msg(T('Choose an object in the catalogue below.','Choisis un objet dans le catalogue en bas.'));push();const o={...tpl};S.objects.push(o);moveTo(o,w,e.altKey);S.sel=new Set([o]);panel();draw()}
+  else if(tool==='start'){push();S.start.x=c.a;S.start.y=c.b;S.sel=new Set([S.start]);panel();draw()}}
+function move(e){if(!S)return;if(drag&&drag.k==='pan'){V.ox=drag.ox+e.clientX-drag.x;V.oy=drag.oy+e.clientY-drag.y;return draw()}
+  const w=toWorld(e),c=cellAt(w.x,w.y);hover=c;hoverW=w;const p=$('#lvPos');if(p)p.textContent=T('cell ','case ')+c.a+':'+c.b+(S.busy.has(key(c.a,c.b))?T(' (blocked)',' (bloquée)'):'')+'  ·  '+Math.round(w.x)+', '+Math.round(w.y);
+  if(drag){if(drag.k==='paint')setCells(brushCells(c.a,c.b),drag.add);else if(drag.k==='box'||drag.k==='rect'){drag.x1=w.x;drag.y1=w.y;if(drag.k==='box'){const x0=Math.min(drag.x0,w.x),x1=Math.max(drag.x0,w.x),y0=Math.min(drag.y0,w.y),y1=Math.max(drag.y0,w.y);S.sel=new Set(drag.keep);for(const x of [...S.objects,...S.bots]){const q=posOf(x);if(q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1)S.sel.add(x)}}}
+    else if(drag.k==='move'){if(!drag.on){if(Math.hypot(w.x-drag.w.x,w.y-drag.w.y)*V.s<4)return;push();drag.on=true}
+      // the grabbed thing sticks to the cells, the others keep their distance to it
+      const f=drag.from.get(drag.h);moveTo(drag.h,{x:f.x+w.x-drag.w.x,y:f.y+w.y-drag.w.y},e.altKey);const n=posOf(drag.h);for(const [x,p] of drag.from)if(x!==drag.h)moveTo(x,{x:p.x+n.x-f.x,y:p.y+n.y-f.y},true)}}
+  draw()}
+function up(){if(!drag)return;const d=drag;if(d.k==='rect'){push();setCells(rectCells(),d.add)}drag=null;if(d.k!=='pan'&&d.k!=='paint')panel();draw()}
+function wheel(e){if(!S)return;e.preventDefault();const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,n=clamp(V.s*Math.exp(-e.deltaY*.0016),.05,3);V.ox=x-(x-V.ox)*n/V.s;V.oy=y-(y-V.oy)*n/V.s;V.s=n;draw()}
+const things=()=>[...S.sel].filter(x=>x!==S.start);
+function del(){const l=things();if(!l.length)return;push();S.objects=S.objects.filter(o=>!l.includes(o));S.bots=S.bots.filter(o=>!l.includes(o));S.sel.clear();panel();draw()}
+const copy=()=>{const l=things();if(!l.length)return;const o=posOf(l[0]);clip=l.map(x=>({bot:isBot(x),r:{...x},dx:posOf(x).x-o.x,dy:posOf(x).y-o.y}));msg(clip.length+T(' copied. Ctrl+V to paste, in another world too.',' copié(s). Ctrl+V pour coller, même dans un autre monde.'))};
+function paste(at){if(!clip)return;push();const p=at||hoverW||{x:S.lay.w/2,y:S.lay.h/2};S.sel.clear();for(const c of clip){const r={...c.r};(c.bot?S.bots:S.objects).push(r);moveTo(r,{x:p.x+c.dx,y:p.y+c.dy},!!c.dx||!!c.dy);S.sel.add(r)}panel();draw()}
+const dup=()=>{const k=clip;copy();if(clip!==k||things().length){const o=posOf(things()[0]||S.start);paste({x:o.x+S.g.nw,y:o.y+S.g.nh})}clip=k};
+function keydown(e){if(!shown||!S||$('#dlg').open)return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='Escape')document.activeElement.blur();return}
+  const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey,run=f=>{e.preventDefault();f()};
+  if(e.code==='Space'){space=true;return run(()=>{})}
+  if(walk){if(k==='escape')stopWalk();return}
+  if(c){if(k==='z')return run(()=>e.shiftKey?back(redo,undo):back(undo,redo));if(k==='y')return run(()=>back(redo,undo));if(k==='s')return run(save);if(k==='d')return run(dup);if(k==='c')return copy();if(k==='x')return run(()=>{copy();del()});if(k==='v')return run(()=>paste());if(k==='a')return run(()=>{S.sel=new Set([...S.objects,...S.bots]);panel();draw()});return}
+  const t=TOOLS().find(t=>t[1].toLowerCase()===k);if(t)return setTool(t[0]);
+  if(k==='f')fit();else if(k==='g'){opt.grid=!opt.grid;panel();draw()}else if(k==='+'||k==='='){brush=Math.min(9,brush+1);panel();draw()}else if(k==='-'){brush=Math.max(1,brush-1);panel();draw()}else if(k==='delete'||k==='backspace')run(del);else if(k==='escape'){S.sel.clear();panel();draw()}
+  else if(k.startsWith('arrow')&&S.sel.size)run(()=>{push();const n=e.shiftKey?10:1,d={arrowleft:[-n,0],arrowright:[n,0],arrowup:[0,-n],arrowdown:[0,n]}[k];for(const x of S.sel){if(x===S.start||isBot(x)){const f=x===S.start?['x','y']:['nx','ny'],a=Math.sign(d[0]),b=Math.sign(d[1]);x[f[0]]=+x[f[0]]+(a||b);x[f[1]]=+x[f[1]]+(b||-a)}else{x.x=r1(+x.x+d[0]);x.y=r1(+x.y+d[1])}}panel();draw()})}
+
+// ---------------- try it: walk in the world with a Funkey
+function startWalk(){if(!S)return;const c=centre(S.start.x,S.start.y);walk={id:botId,x:c.x,y:c.y,a:S.start.x,b:S.start.y,dir:'down',path:[],blocked:blockedSet()};if(!faceOf(walk.id))walk.id=botId;V.s=Math.max(V.s,.75);V.ox=cv.width/cv.k/2-c.x*V.s;V.oy=cv.height/cv.k/2-c.y*V.s;$('#lvWalk').hidden=false;root.classList.add('walking');resize();
+  let last=performance.now();const tick=t=>{if(!walk||!shown)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(walk.path.length){const [a,b]=walk.path[0],p=centre(a,b),dx=p.x-walk.x,dy=p.y-walk.y,d=Math.hypot(dx,dy*2),v=230*dt;walk.dir=(Math.abs(dy)<2?'':dy<0?'up':'down')&&Math.abs(dx)>2?(dx<0?'left_':'right_')+(dy<0?'up':'down'):Math.abs(dx)>2?(dx<0?'left':'right'):dy<0?'up':'down';if(d<=v){walk.x=p.x;walk.y=p.y;walk.a=a;walk.b=b;walk.path.shift()}else{walk.x+=dx/d*v;walk.y+=dy/d*v}
+      const m=80,W=cv.width/cv.k,H=cv.height/cv.k,x=walk.x*V.s+V.ox,y=walk.y*V.s+V.oy;V.ox+=(Math.max(0,W*.3-x)-Math.max(0,x-W*.7))*.08;V.oy+=(Math.max(0,H*.3-y)-Math.max(0,y-H*.7))*.08;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick);draw()}
+function stopWalk(){walk=null;$('#lvWalk').hidden=true;root.classList.remove('walking');requestAnimationFrame(resize)}
+function go(c){const B=walk.blocked,free=(a,b)=>inMap(a,b)&&!B.has(key(a,b));let t=null;for(let r=0;r<12&&!t;r++)for(let x=-r;x<=r&&!t;x++)for(let y=-r;y<=r;y++)if(Math.max(Math.abs(x),Math.abs(y))===r&&free(c.a+x,c.b+y)){t=[c.a+x,c.b+y];break}if(!t)return;
+  const from=new Map([[key(walk.a,walk.b),null]]),q=[[walk.a,walk.b]];for(let i=0;i<q.length&&i<80000;i++){const [a,b]=q[i];if(a===t[0]&&b===t[1])break;for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const n=[a+x,b+y],k=key(...n);if(from.has(k)||!free(...n)||x&&y&&(!free(a+x,b)||!free(a,b+y)))continue;from.set(k,[a,b]);q.push(n)}}
+  if(!from.has(key(...t)))return msg(T('No way to get there on foot.','On ne peut pas y aller à pied.'));const p=[];for(let n=t;n;n=from.get(key(...n)))p.unshift(n);walk.path=p.slice(1);draw()}
+
+// ---------------- checks
+async function check(){const B=blockedSet(),free=(a,b)=>inMap(a,b)&&!B.has(key(a,b)),seen=new Set(),q=[[S.start.x,S.start.y]];bad=new Set();const out=[];const say=(x,t)=>{bad.add(x);out.push([x,t])};
+  if(!free(S.start.x,S.start.y))say(S.start,T('The start is on a blocked cell.','Le départ est sur une case bloquée.'));else{seen.add(key(S.start.x,S.start.y));for(let i=0;i<q.length;i++)for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=[q[i][0]+x,q[i][1]+y],k=key(...n);if(!seen.has(k)&&free(...n)){seen.add(k);q.push(n)}}}
+  const N=o=>o.name||o.url;
+  for(const o of S.objects){if(!zFiles.has((o.url||'').toLowerCase()))say(o,T('Picture not found: ','Image introuvable : ')+N(o)+' ('+o.url+')');
+    if(['portal','game-room','mart','game','station','hall','cleaning'].includes(o.type)&&o.enabled!=='0'){const c=cellAt(+o.x,+o.y),l=[[c.a,c.b],...cellsOf(o)];if(!l.some(([a,b])=>{for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)if(seen.has(key(a+x,b+y)))return true}))say(o,T('Cannot be reached on foot: ','Inaccessible à pied : ')+N(o));
+      if(o.type==='portal'&&o.kind&&!DB.zones.some(z=>z.id===o.kind))say(o,T('Portal to a world that does not exist: ','Portail vers un monde qui n\'existe pas : ')+o.kind);if(o.type==='mart'&&!DB.marts.some(m=>m.id===o.kind))say(o,T('Unknown shop: ','Boutique inconnue : ')+N(o));if(o.type==='game-room'&&!DB.rooms.some(m=>m.id===o.kind))say(o,T('Unknown game room: ','Salle inconnue : ')+N(o))}}
+  for(const b of S.bots){const f=DB.funkeys.find(f=>f.id===b.id);if(!f&&b.id&&/^[0-9A-F]{8}$/i.test(b.id))say(b,T('Unknown character: ','Personnage inconnu : ')+b.id);else if(!seen.has(key(+b.nx,+b.ny)))say(b,T('Out of reach: ','Hors d\'atteinte : ')+(f?f.name:b.id)+' ('+b.nx+':'+b.ny+')')}
+  if(!(await exists('zones/'+S.lay.path+'/0_0.jpg')))out.push([null,T('The pictures of the map are missing: ','Les images de la carte manquent : ')+'zones/'+S.lay.path]);
+  if(!S.objects.some(o=>o.type==='portal'&&o.enabled!=='0'))out.push([null,T('No portal: the player can only leave with the F8 menu.','Aucun portail : le joueur ne pourra sortir que par le menu F8.')]);
+  draw();const l=el('ul',{class:'plain'},out.slice(0,200).map(([x,t])=>el('li',{},x?el('button',{class:'link',onclick:()=>{$('#dlgBtns button').click();setTool('select');S.sel=new Set([x]);const p=posOf(x);V.s=Math.max(V.s,.6);V.ox=cv.width/cv.k/2-p.x*V.s;V.oy=cv.height/cv.k/2-p.y*V.s;panel();draw()}},t):t)));
+  dlg([el('h2',{},out.length?out.length+T(' things to look at',' choses à regarder'):T('Everything can be reached','Tout est accessible')),el('p',{class:'hint'},seen.size+T(' cells can be walked on from the start. Click a line to go there.',' cases accessibles depuis le départ. Clique une ligne pour y aller.')),l])}
+
+// ---------------- side panel
+const chk=(k,l)=>el('label',{class:'chk'},el('input',{type:'checkbox',checked:opt[k],onchange:e=>{opt[k]=e.target.checked;draw()}}),l);
+function inp(l,o,k,at){return el('label',{},l,el('input',{type:'text',value:o[k]??'',...at,onchange:e=>{push();o[k]=e.target.value;draw()}}))}
+function sel(l,o,k,list,after){const v=o[k]??'',all=list.some(x=>x[0]===v)?list:[[v,v||'—'],...list];return el('label',{},l,el('select',{onchange:e=>{push();o[k]=e.target.value;if(after)after();draw()}},all.map(([a,b])=>el('option',{value:a,selected:a===v},b))))}
+const people=()=>DB.funkeys.filter(f=>/^[0-9A-Fa-f]{8}$/.test(f.id)).sort((a,b)=>(b.mod?1:0)-(a.mod?1:0)||a.name.localeCompare(b.name)).map(f=>[f.id,(f.mod?'★ ':'')+fkLabel(f)]);
+function panel(){const P=$('#lvPanel');if(!P||!S)return;const h=[],one=S.sel.size===1?[...S.sel][0]:null,btns=()=>el('div',{class:'row'},el('button',{onclick:dup},T('Duplicate','Dupliquer')),el('button',{class:'bad',onclick:del},T('Delete','Supprimer')));
+  if(tool==='block'||tool==='erase')h.push(el('h3',{},T('Brush','Pinceau')),el('label',{class:'rng'},el('span',{},T('Size','Taille')),el('input',{type:'range',min:1,max:9,value:brush,oninput:e=>{brush=+e.target.value;draw()}})),el('p',{class:'hint'},T('Shift does the opposite. + and - change the size.','Maj fait l\'inverse. + et - changent la taille.')));
+  if(tool==='bot')h.push(el('h3',{},T('Character to add','Personnage à ajouter')),el('label',{},'Funkey',el('select',{onchange:e=>{botId=e.target.value}},people().map(([a,b])=>el('option',{value:a,selected:a===botId},b)))),el('p',{class:'hint'},T('Click the map. ★ = your Funkeys.','Clique sur la carte. ★ = tes Funkeys.')));
+  if(S.sel.size>1)h.push(el('h3',{},S.sel.size+T(' selected',' sélectionnés')),el('p',{class:'hint'},T('Drag to move them together, arrows for one pixel.','Glisse pour les déplacer ensemble, flèches pour un pixel.')),btns());
+  else if(one===S.start)h.push(el('h3',{},T('Start','Départ')),el('p',{class:'hint'},T('The player arrives here.','Le joueur arrive ici.')));
+  else if(one&&isBot(one))h.push(el('h3',{},T('Character','Personnage')),sel('Funkey',one,'id',people(),panel),sel(T('Behaviour','Comportement'),one,'walk',[['0',T('Stays there','Reste sur place')],['',T('Walks around','Se promène')]],()=>{if(one.walk==='')delete one.walk}),btns());
+  else if(one){const o=one,t=TYPES();h.push(el('h3',{},T('Object','Objet')),inp(T('Name','Nom'),o,'name'),sel('Type',o,'type',Object.entries(t),panel));
+    if(o.type==='portal')h.push(sel(T('Goes to','Mène à'),o,'kind',DB.zones.map(z=>[z.id,z.name])),sel(T('Open','Ouvert'),o,'enabled',[['1',T('Yes','Oui')],['0',T('No (broken portal)','Non (portail cassé)')]]));
+    else if(o.type==='mart')h.push(sel(T('Shop','Boutique'),o,'kind',DB.marts.map(m=>[m.id,(m.mod?'★ ':'')+m.name+' ('+m.id+')'])));
+    else if(o.type==='game-room')h.push(sel(T('Room','Salle'),o,'kind',DB.rooms.map(m=>[m.id,m.name])));
+    else if(o.type==='game')h.push(sel(T('Mini-game','Mini-jeu'),o,'kind',DB.games.map(m=>[m.id,m.name])));
+    else if(o.type==='decor')h.push(el('label',{class:'chk'},el('input',{type:'checkbox',checked:/top/i.test(o.kind||''),onchange:e=>{push();o.kind=e.target.checked?'top':'';draw()}}),T('Always above the Funkeys','Toujours au-dessus des Funkeys')));
+    else h.push(inp(T('Kind (used by the scripts)','Genre (utilisé par les scripts)'),o,'kind'));
+    const box=el('canvas',{width:264,height:150,class:'cells','aria-label':T('Cells blocked by this object. Click to change.','Cases bloquées par cet objet. Clique pour changer.')});h.push(el('h3',{},T('Blocked cells','Cases bloquées')),box,el('div',{class:'row'},...[[T('None','Aucune'),''],[T('1 cell','1 case'),'0:0'],['3 × 3','0:0,1:0,-1:0,0:1,0:-1,1:1,1:-1,-1:1,-1:-1']].map(([l,v])=>el('button',{class:'mini',onclick:()=>{push();o.busy=v;panel();draw()}},l))));cellBox(box,o);
+    h.push(el('details',{},el('summary',{},T('Exact values','Valeurs exactes')),inp(T('Picture (file in zones)','Image (fichier dans zones)'),o,'url'),el('div',{class:'two'},...['x','y','width','height','offsetx','offsety'].map(k=>inp(k,o,k)))),btns())}
+  else{const z=zones.find(z=>z.id===S.id);h.push(el('h3',{},T('World','Monde')),el('label',{},T('Name','Nom'),el('input',{type:'text',value:z?z.name:S.name,maxLength:40,onchange:e=>{if(!e.target.value.trim())return;S.name=e.target.value.trim();S.rename=true;setDirty(true)}})),el('p',{class:'hint'},`${S.id} · ${S.lay.w} × ${S.lay.h} px · ${S.objects.length} ${T('objects','objets')} · ${S.bots.length} Funkeys`),
+      el('div',{class:'row'},el('button',{class:'mini',onclick:openAll},T('Let every Funkey in','Laisser entrer tous les Funkeys')),el('button',{class:'mini',onclick:restore},T('Back to the original','Revenir à l\'original')),VANILLA.has(S.id)?null:el('button',{class:'mini bad',onclick:remove},T('Delete this world','Supprimer ce monde'))),
+      el('h3',{},T('Show','Afficher')),chk('imgs',T('Pictures','Images')),chk('grid',T('Grid (G)','Grille (G)')),chk('bots',T('Characters','Personnages')),chk('cells',T('Cells blocked by objects','Cases bloquées par les objets')),chk('frames',T('Frames','Cadres')),chk('snap',T('Stick to the cells (Alt: free)','Coller aux cases (Alt : libre)')),
+      el('h3',{},T('Keys','Touches')),el('p',{class:'hint'},T('Wheel: zoom. Right button or Space + drag: move the view. Shift + click: add to the selection. Ctrl+C / V: copy, also to another world. Ctrl+Z / Y: undo, redo. Arrows: move by one pixel. F: see everything.','Molette : zoom. Clic droit ou Espace + glisser : bouger la vue. Maj + clic : ajouter à la sélection. Ctrl+C / V : copier, aussi vers un autre monde. Ctrl+Z / Y : annuler, rétablir. Flèches : déplacer d\'un pixel. F : tout voir.')))}
+  P.replaceChildren(...h.filter(Boolean))}
+function cellBox(c,o){const g=c.getContext('2d'),m=rel(o.busy),span=Math.max(4,...m.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))+1)),q=Math.min(26,264/(span*2+1)),W=264,H=150;const cx=W/2,cy=H/2;const D=()=>{g.clearRect(0,0,W,H);const set=new Set(rel(o.busy).map(p=>p.join(':')));for(let x=-span;x<=span;x++)for(let y=-span;y<=span;y++){const X=cx+(x-y)*q/2,Y=cy+(x+y)*q/4;if(X<-q||X>W+q||Y<-q||Y>H+q)continue;g.beginPath();g.moveTo(X,Y-q/4);g.lineTo(X+q/2,Y);g.lineTo(X,Y+q/4);g.lineTo(X-q/2,Y);g.closePath();g.fillStyle=set.has(x+':'+y)?'#e0603f':'#fffaf0';g.fill();g.lineWidth=x||y?.6:2;g.strokeStyle=x||y?'#c9a767':'#1b2a4a';g.stroke()}};D();let add=null,pushed=false;
+  const at=e=>{const r=c.getBoundingClientRect(),a=((e.clientX-r.left)*W/r.width-cx)/(q/2),b=((e.clientY-r.top)*H/r.height-cy)/(q/4);return Math.round((a+b)/2)+':'+Math.round((b-a)/2)};const put=e=>{const k=at(e),l=rel(o.busy).map(p=>p.join(':'));if(add===null)add=!l.includes(k);if(add===l.includes(k))return;if(!pushed){push();pushed=true}o.busy=(add?[...l,k]:l.filter(x=>x!==k)).join(',');D();draw()};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);add=null;pushed=false;put(e)};c.onpointermove=e=>{if(e.buttons)put(e)}}
+
+// ---------------- catalogue
+let obs=null;function catUI(){const grid=$('#lvGrid');if(!grid||!catalog)return;const q=$('#lvQ').value.toLowerCase().trim(),t=$('#lvT').value,zn=$('#lvZ').value;const list=[...catalog.values()].filter(c=>(!t||(t==='own'?c.own:(c.tpl.type||'decor')===t))&&(!zn||c.zones.has(zn))&&(!q||c.k.includes(q)||(c.tpl.name||'').toLowerCase().includes(q))).sort((a,b)=>(b.own?1:0)-(a.own?1:0)||(a.k<b.k?-1:1));
+  $('#lvN').textContent=list.length;if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){obs.unobserve(e.target);thumb(e.target.querySelector('img'),e.target.dataset.u)}},{root:grid,rootMargin:'150px'});
+  grid.replaceChildren(...list.slice(0,500).map(c=>{const b=el('button',{class:'card',title:c.url,'aria-pressed':String(tpl&&tpl.url===c.url),onclick:()=>{tpl={...c.tpl};$$('.card',grid).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cv.focus();draw()}},el('div',{class:'im'},el('img',{alt:''})),el('small',{},(c.own?'★ ':'')+(c.tpl.name||c.url)));b.dataset.u=c.url;obs.observe(b);return b}))}
+async function importDecor(files){files=files||await pickFiles('image/*',true);if(!files.length)return;const p=await needPack();if(!p)return;try{for(const f of files){const t=trim(await fileCanvas(f,900));if(!t)continue;const c=t.c,n=f.name.replace(/\.\w+$/,'').slice(0,30);let u=p.id+'_'+(slug(n)||'image')+'.png';for(let i=2;zFiles.has(u)&&!p.decor.some(d=>d.url===u);i++)u=p.id+'_'+slug(n)+'_'+i+'.png';const by=new Uint8Array(await (await new Promise(r=>c.toBlob(r))).arrayBuffer()),w=clamp(Math.round(c.width*.7/S.g.nw),1,9),busy=[];for(let a=0;a<w;a++)for(let b=0;b<Math.ceil(w/2);b++)busy.push((a-(w>>1))+':'+(b-(w>>2)));
+      await putInPack(p,'decor',{url:u,name:n,w:c.width,h:c.height,busy:busy.join(',')},{['zones/'+u]:by});zFiles.set(u.toLowerCase(),u);sprites.delete(u.toLowerCase());tpl=own(p.decor.find(d=>d.url===u))}addOwn();$('#lvT').value='own';setTool('obj');msg(T('Click the map to place it.','Clique sur la carte pour la placer.'))}catch(e){dlg(String(e.message||e))}}
+
+// ---------------- worlds
+const VANILLA=new Set('city lava space underwater island racer stand rib night day realm ssl green testzone ashen'.split(' '));
+async function openAll(){let z=await readSys('zones');const re=new RegExp('(<zone\\b[^>]*\\bid="'+S.id+'"[^>]*>\\s*<access>)([\\s\\S]*?)(\\s*</access>)'),m=z.match(re);if(!m)return dlg(T('This world is not in zones.rdf.','Ce monde n\'est pas dans zones.rdf.'));const have=new Set([...m[2].matchAll(/id="([^"]+)"/g)].map(q=>q[1])),add=DB.funkeys.filter(f=>/^[0-9A-F]{8}$/.test(f.id)&&!have.has(f.id));if(add.length)await writeSys('zones',z.replace(re,(a,b,c,d)=>b+c+add.map(f=>`<funkey id="${f.id}"${f.mod?` mod="${f.mod}"`:''}/>`).join('')+d));msg(T('Every Funkey can go in (+','Tous les Funkeys peuvent entrer (+')+add.length+').')}
+async function restore(){const p=sysPath(S.id)+'.bak';if(!await exists(p))return msg(T('This world was never changed here.','Ce monde n\'a jamais été modifié ici.'));if(await ask(T('Put back the world as it was before the first change? Everything you did in it is lost.','Remettre le monde comme avant la première modification ? Tout ce que tu y as fait est perdu.'),T('Put back','Remettre'))){await writeBytes(sysPath(S.id),await readBytes(p));await openZone(S.id)}}
+async function remove(){if(!await ask(T(`Delete the world “${S.name}”?`,`Supprimer le monde « ${S.name} » ?`),T('Delete','Supprimer')))return;const id=S.id;let z=await readSys('zones');z=z.replace(new RegExp('\\s*<zone\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?</zone>'),'');await writeSys('zones',z);await removePath(sysPath(id));await removePath(sysPath(id)+'.bak');await removePath('zones/'+id+'_map',true);setDirty(false);await loadDB();await loadZones()}
+async function newZone(){const o={id:'',name:'',mode:'copy',base:(zones.find(z=>z.id==='city')||zones[0]).id,clear:true,file:null};const err=el('p',{class:'err'}),form=el('div',{class:'fields col'});const f=()=>{form.replaceChildren(el('label',{},T('Name','Nom'),el('input',{type:'text',value:o.name,maxLength:40,oninput:e=>{o.name=e.target.value}})),el('label',{},T('Ground','Sol'),el('select',{onchange:e=>{o.mode=e.target.value;f()}},[['copy',T('The map of a world of the game','La carte d\'un monde du jeu')],['img',T('My own picture','Ma propre image')]].map(([a,b])=>el('option',{value:a,selected:a===o.mode},b)))),
+      ...(o.mode==='copy'?[el('label',{},T('World','Monde'),el('select',{onchange:e=>{o.base=e.target.value}},zones.map(z=>el('option',{value:z.id,selected:z.id===o.base},z.name)))),el('label',{class:'chk'},el('input',{type:'checkbox',checked:o.clear,onchange:e=>{o.clear=e.target.checked}}),T('Without its objects','Sans ses objets'))]:[el('label',{},T('Picture (seen from above at an angle, 4000 px wide or more is best)','Image (vue de dessus en biais, 4000 px de large ou plus c\'est mieux)'),el('input',{type:'file',accept:'image/*',onchange:e=>{o.file=e.target.files[0]}}))]))};f();
+  const id=await dlg([el('h2',{},T('New world','Nouveau monde')),form,err],[[T('Cancel','Annuler'),null],[T('Create','Créer'),async()=>{try{err.textContent=T('Creating…','Création…');return await createZone(o)}catch(e){err.textContent=String(e.message||e)}},'pri']]);if(id){await loadDB();await loadZones(id);await buildCatalog();msg(T('World created. In the game: F8 › Worlds.','Monde créé. Dans le jeu : F8 › Mondes.'),5000)}}
+async function createZone(o){o.name=o.name.trim();if(!o.name)throw new Error(T('Give the world a name.','Donne un nom au monde.'));let id=(slug(o.name).replace(/^[^a-z]+/,'')||'world').slice(0,18);const b0=id;for(let i=2;zones.some(z=>z.id===id)||await exists(sysPath(id));i++)id=b0+'_'+i;
+  let layout,grid,busy=new Set(),start,ms='<ms id="1"/>',wiz='',objs=[];
+  if(o.mode==='copy'){const d=new DOMParser().parseFromString(await readSys(o.base),'text/xml'),L=d.querySelector('layout'),G=d.querySelector('grid'),at=(e,ks)=>ks.map(k=>k+'="'+xesc(e.getAttribute(k)||'')+'"').join(' ');layout=at(L,['id','iconurl','url','path','h','w','tw','th','vw','vh']);grid=at(G,['layer','y','x','nh','nw','h','w']);
+    const g={x:+G.getAttribute('x'),y:+G.getAttribute('y'),nw:+G.getAttribute('nw'),nh:+G.getAttribute('nh')};g.X=Math.floor(+G.getAttribute('w')/g.nw);const b=d.querySelector('grid > busy');for(const p of rel(b&&b.textContent.replace(/\s/g,'')))busy.add(key(...p));
+    for(const e of d.querySelectorAll('objects > object')){const a={};for(const t of e.attributes)a[t.name]=t.value;if(!o.clear||a.type==='portal'&&a.enabled!=='0'){objs.push(a);continue}const c=cellAt(+a.x,+a.y,g);busy.delete(key(c.a,c.b));for(const [x,y] of rel(a.busy))busy.delete(key(c.a+x,c.b+y))}
+    const st=d.querySelector('bitty-start');start={x:+st.getAttribute('x'),y:+st.getAttribute('y')};const m=d.querySelector('ms');if(m)ms=`<ms id="${xesc(m.getAttribute('id'))}"/>`;const w=d.querySelector('wizard');if(w)wiz='<wizard '+[...w.attributes].map(t=>t.name+'="'+xesc(t.value)+'"').join(' ')+'/>'}
+  else{if(!o.file)throw new Error(T('Choose a picture.','Choisis une image.'));const bm=await createImageBitmap(o.file),W=4000,tw=500,th=367,rows=clamp(Math.ceil(W*bm.height/bm.width/th),3,20),H=rows*th,g={x:0,y:0,nw:50,nh:25,X:80};
+    layout=`id="0" iconurl="" url="layout_city.swf" path="${id}_map/" h="${H}" w="${W}" tw="${tw}" th="${th}" vw="1500" vh="1101"`;grid=`layer="0" y="0" x="0" nh="25" nw="50" h="${H}" w="${W}"`;const k=Math.max(W/bm.width,H/bm.height),z=bm.width>=W*1.5?2:1,c=canvas(tw*z,th*z),q=c.getContext('2d'),ox=(bm.width*k-W)/2,oy=(bm.height*k-H)/2;q.imageSmoothingQuality='high';
+    for(let r=0;r<rows;r++)for(let i=0;i<8;i++){q.drawImage(bm,(i*tw+ox)/k,(r*th+oy)/k,tw/k,th/k,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));await writeBytes(`zones/${id}_map/${r}_${i}.jpg`,b)}
+    const a=cellAt(W/2,H/2,g);start={x:a.a,y:a.b};const x=a.a,y=a.b;wiz=`<wizard id="40000777" state="walk" start="${x-3}:${y+3},${x+3}:${y-3},${x}:${y}" area="${x-8}:${y+8},${x+8}:${y-8}"/>`;const pc=catalog&&catalog.get('portal_city.swf');if(pc){const p=centre(x+6,y,g);objs.push({...pc.tpl,x:r1(p.x),y:r1(p.y),enabled:'1'})}}
+  const xml=`<zone id="${id}" name="${xesc(o.name)}" url="Zone.swf" version="5.0.01">${ms}<bitty-start x="${start.x}" y="${start.y}"/>${wiz}<talisman location=""/><bots></bots><layout ${layout}><doors/><grid ${grid}><busy>${[...busy].sort((a,b)=>a-b).map(k=>unkey(k).join(':')).join(',')}</busy></grid></layout><objects>${objs.map(a=>'<object '+attrStr(a)+'/>').join('')}</objects></zone>`;
+  const z=await readSys('zones'),acr=o.name.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,3).toUpperCase()||'NW',acc=DB.funkeys.filter(f=>/^[0-9A-F]{8}$/.test(f.id)).map(f=>`<funkey id="${f.id}"${f.mod?` mod="${f.mod}"`:''}/>`).join('');
+  await writeBytes(sysPath(id),rdfEncode(xml));await writeSys('zones',inEnd(z,'zones',[`<zone id="${id}" name="${xesc(o.name)}" acr="${acr}" series="1"><access>${acc}</access></zone>`]));return id}
+
+// ---------------- screen
+function bar(){const s=$('#lvZone');if(!s||!S)return;s.replaceChildren(...zones.map(z=>el('option',{value:z.id,selected:z.id===S.id},z.name)));hist()}
+const B=(id,l,t,f,c)=>el('button',{id,title:t,class:c||'',onclick:f},l);
+return {get dirty(){return dirty},
+  async show(r){root=r;shown=true;const icon=p=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const q=document.createElementNS(s.namespaceURI,'path');q.setAttribute('d',p);q.setAttribute('fill-rule','evenodd');s.append(q);return s};
+    cv=el('canvas',{id:'lvCv',tabIndex:0,'aria-label':T('Map of the world','Carte du monde'),onpointerdown:down,onpointermove:move,onpointerup:up,oncontextmenu:e=>e.preventDefault(),onpointerleave:()=>{hover=hoverW=null;draw()}});cv.addEventListener('wheel',wheel,{passive:false});cv.ondragover=e=>e.preventDefault();cv.ondrop=e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(f=>/^image\//.test(f.type));if(f.length&&S)importDecor(f)};ctx=cv.getContext('2d');
+    r.replaceChildren(el('div',{class:'level'},el('div',{class:'bar'},el('select',{id:'lvZone','aria-label':T('World','Monde'),onchange:async e=>{if(dirty&&!await ask(T('Changes are not saved. Open another world anyway?','Des modifications ne sont pas enregistrées. Ouvrir quand même un autre monde ?'),T('Open','Ouvrir'))){e.target.value=S.id;return}openZone(e.target.value)}}),B('',T('New world…','Nouveau monde…'),'',newZone),B('lvUndo',T('Undo','Annuler'),'Ctrl+Z',()=>back(undo,redo)),B('lvRedo',T('Redo','Rétablir'),'Ctrl+Y',()=>back(redo,undo)),B('',T('See everything','Tout voir'),'F',fit),B('',T('Check','Vérifier'),T('Finds what cannot be reached, missing pictures, broken portals','Trouve ce qui est inaccessible, les images manquantes, les portails cassés'),check),B('',T('Try it','Essayer'),T('Walk in the world','Marcher dans le monde'),startWalk),el('span',{class:'grow'}),el('span',{id:'lvDirty',hidden:!dirty},T('Not saved','Non enregistré')),B('lvSave',T('Save','Enregistrer'),'Ctrl+S',save,'pri')),
+      el('div',{id:'lvTools',role:'toolbar'},TOOLS().map(([k,s,t,l,p])=>{const b=el('button',{title:t+' ('+s+')',onclick:()=>setTool(k)},icon(p),l);b.dataset.t=k;return b})),cv,el('div',{id:'lvPanel',class:'panel'}),
+      el('div',{id:'lvCat',hidden:true},el('div',{class:'row'},el('input',{id:'lvQ',type:'search',placeholder:T('Search: tree, lamp, portal…','Chercher : tree, lamp, portal…'),oninput:catUI}),el('select',{id:'lvT',onchange:catUI,'aria-label':'Type'},el('option',{value:''},T('Everything','Tout')),el('option',{value:'own'},T('★ My pictures','★ Mes images')),Object.entries(TYPES()).map(([a,b])=>el('option',{value:a},b))),el('select',{id:'lvZ',onchange:catUI,'aria-label':T('World','Monde')}),el('span',{id:'lvN',class:'hint'}),el('span',{class:'grow'}),el('button',{onclick:()=>importDecor()},T('Add my picture…','Ajouter mon image…'))),el('div',{id:'lvGrid',class:'cards small'})),
+      el('div',{id:'lvWalk',hidden:true},T('Click to walk. ','Clique pour marcher. '),el('button',{onclick:stopWalk},T('Back to the editor (Esc)','Retour à l\'éditeur (Échap)'))),el('div',{class:'status'},el('span',{id:'lvPos'}),el('span',{id:'lvZoom'}))));
+    if(!catalog){await loadIndex();await loadZones();await buildCatalog()}else{for(const [n,k] of await listDir('zones'))if(k==='file')zFiles.set(n.toLowerCase(),n);addOwn();bar();resize()}
+    $('#lvZ').replaceChildren(el('option',{value:''},T('All worlds','Tous les mondes')),...zones.map(z=>el('option',{value:z.id},z.name)));setTool(tool)},
+  hide(){shown=false;walk=null},
+  init(){addEventListener('resize',()=>shown&&resize());addEventListener('keydown',keydown);addEventListener('keyup',e=>{if(e.code==='Space')space=false})}}
+})();
+
+// ================= the four tabs =================
+const TABS={levels:[()=>T('Levels','Niveaux'),viewLevel],funkeys:[()=>'Funkeys',viewFunkey],items:[()=>T('Items','Objets'),viewItem],pack:[()=>T('My content','Mon contenu'),viewPack]};
+let tab=null;
+async function openTab(k,arg){if(tab&&TABS[tab][1].hide)TABS[tab][1].hide();tab=k;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));const m=$('#main');m.className='v-'+k;try{await TABS[k][1].show(m,arg)}catch(e){console.error(e);dlg(String(e.message||e))}}
+async function openGame(){if(!window.showDirectoryPicker)return dlg(T('This browser cannot open a folder. Open this page with Chrome or Edge on a computer.','Ce navigateur ne peut pas ouvrir de dossier. Ouvre cette page avec Chrome ou Edge sur un ordinateur.'));
+  let h;try{h=await showDirectoryPicker({id:'funkeys',mode:'readwrite'})}catch(e){return}dir=h;
+  if(!await exists('data/system/zones.rdf')){for(const n of ['Game','FunkeyReborn'])try{dir=await h.getDirectoryHandle(n);if(await exists('data/system/zones.rdf'))break}catch(e){}}
+  if(!await exists('data/system/zones.rdf')){dir=null;return dlg(T('This is not the game folder. Choose the folder that holds Main.swf.','Ce n\'est pas le dossier du jeu. Choisis le dossier qui contient Main.swf.'))}
+  $('#hello').hidden=true;$('#main').hidden=false;$('#main').replaceChildren(el('p',{class:'page'},T('Reading the game…','Lecture du jeu…')));await loadDB();await loadPacks();$('#tabs').hidden=false;openTab(start)}
+let start='levels';
+function hello(){const card=(k,t,d)=>el('button',{class:'big',onclick:()=>{start=k;openGame()}},el('b',{},t),el('span',{},d));
+  $('#hello').replaceChildren(el('div',{class:'page'},el('h1',{},'FunkeyReborn Studio'),el('p',{},T('Pick what you want to make, then choose the game folder (the one that holds Main.swf).','Choisis ce que tu veux faire, puis le dossier du jeu (celui qui contient Main.swf).')),el('div',{class:'bigs'},card('levels',T('Change a world','Modifier un monde'),T('Move, add and remove objects and characters, or make a new world.','Déplacer, ajouter et enlever des objets et des personnages, ou créer un monde.')),card('funkeys',T('Make a Funkey','Créer un Funkey'),T('New colours, accessories, or your own drawings that walk by themselves.','Nouvelles couleurs, accessoires, ou tes propres dessins qui marchent tout seuls.')),card('items',T('Make an item','Créer un objet'),T('Furniture, animated things and wallpapers for the crib, sold in the shops.','Des meubles, des objets animés et des papiers peints pour la maison, vendus en boutique.')),card('pack',T('Share or import','Partager ou importer'),T('Your creations in one file, and the packs of your friends.','Tes créations dans un fichier, et les packs de tes amis.'))),el('p',{class:'hint'},T('Nothing is sent anywhere: the page only reads and writes the folder you choose. The first version of each data file is kept (.bak).','Rien n\'est envoyé : la page lit et écrit seulement le dossier que tu choisis. La première version de chaque fichier de données est gardée (.bak).'))))}
+$('#tabs').append(...Object.entries(TABS).map(([k,[n]])=>{const b=el('button',{role:'tab',onclick:()=>openTab(k)},n());b.dataset.k=k;return b}));
+$('#lang').textContent=LANG==='fr'?'English':'Français';$('#lang').onclick=async()=>{if(viewLevel.dirty&&!await ask(T('The page will reload. Changes that are not saved will be lost.','La page va se recharger. Les modifications non enregistrées seront perdues.')))return;try{localStorage.setItem('fk_studio_lang',LANG==='fr'?'en':'fr')}catch(e){}location.reload()};
+viewLevel.init();hello();
+
+</script></body></html>

@@ -182,6 +182,13 @@ def _mod_roots_in_zip(z):
     return out
 
 
+def is_pack(what):
+    """a pack of the Studio: content.json without mod.json (folder or .zip)"""
+    if os.path.isdir(what): return os.path.exists(os.path.join(what, 'content.json')) and not os.path.exists(os.path.join(what, 'mod.json'))
+    if not (os.path.isfile(what) and what.lower().endswith('.zip')): return False
+    with zipfile.ZipFile(what) as z: n = [x.split('/', 1)[-1] if x.count('/') == 1 else x for x in z.namelist()]
+    return 'content.json' in n and 'mod.json' not in n
+
 def install_mod(what, dest_mods_dir, source=None):
     """install a mod into dest_mods_dir/<id>.  what = mod id (looked up in `source`), a mod folder or a .zip.  Returns the id."""
     os.makedirs(dest_mods_dir, exist_ok=True)

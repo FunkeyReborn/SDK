@@ -68,8 +68,8 @@ A zone file (`lava.rdf`, `ashen.rdf`…):
 Grid maths (isometric): with `X = floor(w / nw)`, a cell `(nx, ny)` is at map position
 `x = gx + (nx − ny + X) · nw / 2`, `y = gy + (nx + ny − X + 1) · nh / 2`  (`gx, gy` = grid `x`, `y`).
 The vanilla `lava` zone has 76 `<object>` rows; its map is a grid of 500×367 px tiles.
-`tools/rdf.py`, `tools/make_zone.py`, `tools/make_ashen.py`, `tools/render_zone.py` and the HTML level editor
-(`LevelEditor/editor.html`) all work on this format; read `make_ashen.py` for a complete generator.
+`core/rdf.py`, `core/make_zone.py`, `worlds/make_ashen.py` (Mods repository), `studio/render_zone.py` and the Studio
+(`studio/studio.html`) all work on this format; read `make_ashen.py` for a complete generator.
 
 ### funkeys.rdf
 
@@ -85,7 +85,9 @@ The vanilla `lava` zone has 76 `<object>` rows; its map is a grid of 500×367 px
 * `rarity` 0 = normal, 1 = rare (url ends `R`), 2 = very rare (url ends `V`). 86 / 45 / 45 in the vanilla file.
 * `series` 1 … 5 (and `2.5`, `3.1`… for special editions). `codex="pageN"` = codex page `misc/codex/pageN.png`
   (Funkeys without it get a generated card from `tools/fk_cards.py`).
-* The picture shown in the game is `funkeys/<url>`.
+* The picture shown in the game is `funkeys/<url>`: a flip-book of 55 × 62 pictures, 30 per second. The game jumps to fixed frames: 1 idle clip (`idle_mc`), 2 `head` (42 × 42), 3 `headlib`, 4 `headlib_` (55 × 55), then ten frames each for
+  `left_down` 5, `left` 15, `left_up` 25, `up` 35, `right_up` 45, `right` 55, `right_down` 65, `down` 75; `turns` 85 (8 frames), `appear` 93, `disappear` 100, `shake` 105. The labels inside `idle_mc`: `foot_tapping` 1, `tapping` 11, `head_move` 18, `scratch_head` 42, `scratch` 49, `look_around` 66.
+* A real toy sends the decimal value of its `id`: see `docs/HUB.md` in the FunkeyReborn repository.
 
 ### items.rdf
 
@@ -97,7 +99,11 @@ The vanilla `lava` zone has 76 `<object>` rows; its map is a grid of 500×367 px
 * `id` = number + a letter (`a`…`g`: the colour variants of one design, 7 variants share the number) ; a few ids are `P1…P5` (promo items) or digits (`1`–`5`).
 * `i` = icon SWF, `f` = the object SWF in `items/`. `loc` = `floor` | `wall` | `all` | `air`.
   `ox, oy` = registration offset, `busy` = grid cells the object blocks (`dx:dy,…`). `cost` in coins (0 = not sold in a shop).
-* `cat` and `type` are numeric codes of the original editor (`cat` 5 is 1 593 items; `type` 9 / 12 / 1 / 11 / 22 are the most common). `guide.rdf` lists the 25 crib categories (Paint, Patterns, Couches … Sweets, Quests); the mapping from `cat`/`type` to them is not documented (unverified).
+* `type` is the category of the crib menu: the `id` of `<category>` in `guide.rdf` (2 Couches, 5 Furniture, 8 Lights, 12 Pets …). 0 = paint, 1 = wallpaper or floor.
+* The letter at the end of the id is the colour: `a` = frame 1 of the SWF, `b` = frame 2, up to `z`. Ids from 70000 belong to Angus' Lab.
+* `p1="1"`: cannot be put on other items. `p2="1"` + `pa` = cells of the item where others can stand. `no_busy` or an empty `busy`: a rug.
+* `r` = 0 normal, 1 rare, 2 very rare: shops only show rare items to rare Funkeys. A shop shows `show-items` normal items, picked at random.
+* Inside the SWF, `_btn` is the clickable outline and `_mc`, when there is one, plays when the item is clicked. Wallpapers export their bitmap under the item id, and with `_IL` `_IR` `_OL` `_OR` for the corners.
 * Which items a shop sells: `marts.rdf` → `<mart><items><item id="57f"/>…`.
 * `ModAPI.giveItems(ids)` writes ids into the profile; `FunkeyReborn/core/src/item_ids.txt` is the list of all 2 675.
 

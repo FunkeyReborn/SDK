@@ -1,0 +1,7 @@
+{
+ "STOP": "this.stop();",
+ "TAP": "if (this._parent.nRepeat > 0) { this._parent.nRepeat--; this.gotoAndPlay(\"tapping\"); } else { this.stop(); }",
+ "SCRATCH": "if (this._parent.nRepeat > 0) { this._parent.nRepeat--; this.gotoAndPlay(\"scratch\"); } else { this.stop(); }",
+ "PATTERN": "this.stop(); this.onEnterFrame = function () { if (this.getBytesLoaded() < this.getBytesTotal()) { return; } this.onEnterFrame = null; var o = this._parent.init_obj; if (!o) { return; } var b = flash.display.BitmapData.loadBitmap(o.fill_str); var m = this.createEmptyMovieClip(\"container_mc\", this.getNextHighestDepth()); m.beginBitmapFill(b, o.matrix_obj, true, true); m.moveTo(0, 0); m.lineTo(0, o.height_num); m.lineTo(o.width_num, o.height_num); m.lineTo(o.width_num, 0); m.lineTo(0, 0); m.endFill(); o.ovner_mc._visible = true; };",
+ "ROOT": "this.stop(); this.idle_mc.stop();"
+}

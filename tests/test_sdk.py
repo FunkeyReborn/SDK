@@ -240,6 +240,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, '**', '*.json'), recursive=True)):
     try: json.load(open(f, encoding='utf-8')); good = True
     except ValueError: good = False
     check('%s: valid JSON' % os.path.relpath(f, ROOT), good)
+c, o = run(os.path.join(ROOT, 'studio', 'build_studio.py'), '--check', env={'FK_CORE': fkcore.CORE} if hasattr(fkcore, 'CORE') else {}); check('studio.html is up to date with studio/src', c == 0, o)
 node = shutil.which('node')
 if node:
     for f in glob.glob(os.path.join(ROOT, 'studio', '*.html')):

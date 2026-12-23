@@ -16,6 +16,10 @@ Then start the game, press **F8**: your mod is listed. Full walkthrough: [docs/0
 
 The SDK finds your game through `FK_GAME`, `--game <folder>`, or because it sits inside the game folder.
 
+## Make a Funkey, an item or a world
+
+No code: open [`studio/studio.html`](studio/README.md) with Chrome or Edge and choose your game folder.
+
 ## What's inside
 
 | Folder | |
@@ -23,7 +27,7 @@ The SDK finds your game through `FK_GAME`, `--game <folder>`, or because it sits
 | `cli/` | `fk.py`: `where`, `new`, `build`, `check`, `pack`, `install`, `serve`, `test` |
 | `docs/` | The documentation: language subset, API reference, game map, data formats, cookbook, AS3 bridge, server plugins, content without code. `docs/index.html` is a single-page site built from the `.md` files (`py docs\tools\build_docs.py`, needs `markdown` and `pygments`) |
 | `examples/` | Small commented mods, and `examples/shout_mod/`: a complete mod with a server plugin (`py cli/fk.py test examples/shout_mod`) |
-| `studio/` | Level editor (`editor.html`, no install), previews, Funkey card generator, zone tools |
+| `studio/` | **`studio.html`** (nothing to install): level editor, Funkey creator, item creator, packs to share. Also previews, card generator and zone tools |
 | `hd/` | HD pipeline: Real-ESRGAN / FSRCNN upscaling of backgrounds, Funkeys and SWF images, baking |
 
 See `studio/README.md` and `hd/README.md`.

@@ -4,7 +4,7 @@
 
 Each .swf in <Game>\\zones is played for a moment in Ruffle (headless Chrome, transparent background),
 the picture is trimmed to what is drawn and saved as <Game>\\data\\editor_thumbs\\<name>.png and packed in <Game>\\data\\editor_thumbs.pack. The editor
-(LevelEditor\\editor.html) then shows the real picture instead of a coloured frame.
+(studio.html) then uses these exact pictures instead of its own drawing.
 
 Needs:  py -m pip install playwright pillow   (+ Google Chrome).  The editor still works without the previews.
 """

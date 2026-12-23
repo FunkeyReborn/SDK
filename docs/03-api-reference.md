@@ -23,6 +23,7 @@ Contents: [Events](#events) · [ModAPI](#modapi) · [Hooks](#hooks) · [Profile 
 | `wide` | – | the widescreen mod measured a new window width (`ModAPI.ex` changed) |
 | `lang` | – | the menu language changed (`I18n.lang`) |
 | `login` | `name` | the player was logged in automatically on the current server (`ModAPI.net.logged()` is now true) |
+| `hub`, `hubunknown` | `FKHub` / `id` | the real USB hub changed (`_global.FKHub`: `state`, `toy`, `id`); a toy with no Funkey in the game was put on it |
 | `net` | – | once, when the game's server connection object exists and `ModAPI.net` is hooked in (see [Server plugins](08-server-plugins.md)) |
 
 Order of loading: `mods/mods.txt` is read top to bottom, each line `loadMovie`d. They load asynchronously so two mods
@@ -74,6 +75,7 @@ ModAPI.hook(object, "methodName", before, after);
 | `ModAPI.getCoconuts()` / `setCoconuts(n)` | coconuts |
 | `ModAPI.giveItem(id)` | adds one item (`"113g"`) to the profile XML; `true` if it was new. Not visible until the profile is reloaded |
 | `ModAPI.giveItems([ids])` | many ids, then saves; returns how many were added. All ids: `src/item_ids.txt` (2 675) |
+| `ModAPI.setFunkey(id)` | the player becomes this Funkey (8 hex digits of `funkeys.rdf`), in a world or in the main menu |
 | `ModAPI.saveProfile()` | `User.forceSaveProfile()` → the host writes `data/<profile>/profile.rdf` |
 
 For anything else use the `CUser` methods (list in [04 – Map of the game](04-game-map.md), section *CUser*): `addItem`, `setBittyByte`, `setDirtLevel`, `addMilestone`, `setQuest`…

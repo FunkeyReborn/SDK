@@ -6,7 +6,7 @@ r"""fk - tiny command line for mod authors.
     py fk.py check [DIR] [--strict]   validate a mod (mod.json, compile, swf, ModAPI names, content.json, server plugins); no game needed
     py fk.py pack DIR [--out DIR]     check, then zip the mod as <id>-<version>.zip
     py fk.py install WHAT [--source S] [--no-build]
-                                      WHAT = mod id (from the Mods repository, or --source folder/zip/URL), a mod folder or a .zip
+                                      WHAT = mod id (from the Mods repository, or --source folder/zip/URL), a mod folder, a .zip, or a pack made with the Studio
     py fk.py serve [--mods DIR ...] [--plugins DIR ...] [--server DIR] [-- server options]
                                       start FunkeyServer with your server plugins
     py fk.py test [DIR ...]           check + start the server with the mod's plugins and log in (no game needed)
@@ -111,6 +111,8 @@ def main(argv):
         pos = positional(rest)
         if len(pos) != 1: sys.exit('usage: fk.py install <mod id | mod folder | .zip> [--source FOLDER|ZIP|URL] [--no-build]')
         if not game: sys.exit('Game folder not found. Set FK_GAME or pass --game <folder>.')
+        if fkcheck.is_pack(pos[0]):                       # Funkeys and items made with studio/studio.html
+            sys.exit(subprocess.call([sys.executable, os.path.join(core_dir(game), 'content.py'), game, 'install', os.path.abspath(pos[0])]))
         mods = os.path.join(game, 'FunkeyReborn', 'mods')
         try: mid = fkcheck.install_mod(pos[0], mods, opt(rest, '--source'))
         except Exception as e: sys.exit('install failed: %s' % e)
