@@ -24,6 +24,7 @@ Contents: [Events](#events) · [ModAPI](#modapi) · [Hooks](#hooks) · [Profile 
 | `lang` | – | the menu language changed (`I18n.lang`) |
 | `login` | `name` | the player was logged in automatically on the current server (`ModAPI.net.logged()` is now true) |
 | `hub`, `hubunknown` | `FKHub` / `id` | the real USB hub changed (`_global.FKHub`: `state`, `toy`, `id`); a toy with no Funkey in the game was put on it |
+| `ifunk` | | iFunk was turned on or off, or another song starts (`FunkeyTools.on`, `FunkeyTools.playing()`) |
 | `net` | – | once, when the game's server connection object exists and `ModAPI.net` is hooked in (see [Server plugins](08-server-plugins.md)) |
 
 Order of loading: `mods/mods.txt` is read top to bottom, each line `loadMovie`d. They load asynchronously so two mods

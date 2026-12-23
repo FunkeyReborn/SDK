@@ -31,7 +31,7 @@ function applyPack(files,p){const m=p.id;for(const n in files)files[n]=files[n].
 function addPack(files,p){const m=p.id,{fk,it}=packRows(p);files.funkeys=inEnd(files.funkeys,'funkeys',fk);files.items=inEnd(files.items,'items',it);
   for(const f of p.funkeys)if(f.like)for(const n of ACCESS_FILES)files[n]=files[n].replace(new RegExp('<funkey\\s+id="'+f.like+'"\\s*/>','g'),s=>s+`<funkey id="${f.id}" mod="${m}"/>`);
   for(const i of p.items)for(const s of i.shops||[])files.marts=files.marts.replace(new RegExp('(<mart\\b[^>]*\\bid="'+s+'"[^>]*>[\\s\\S]*?<items>)'),(a)=>a+itemIds(i).map(x=>`<item id="${x}" mod="${m}"/>`).join(''));
-  if(p.shop&&p.items.length){const ids=p.items.flatMap(itemIds),s=p.shop,acc=[...new Set([...files.funkeys.matchAll(/<funkey\b[^>]*\bid="([^"]+)"/g)].map(q=>q[1]))];
+  if(p.shop&&(p.items.length||(p.shop.sells||[]).length)){const s=p.shop,ids=p.items.flatMap(itemIds).concat(s.sells||[]),acc=[...new Set([...files.funkeys.matchAll(/<funkey\b[^>]*\bid="([^"]+)"/g)].map(q=>q[1]))];
     files.marts=inEnd(files.marts,'marts',[`<mart id="${s.id}" url="${xesc(s.look)}" show-items="${ids.length}" currency="coins" mod="${m}"><access>${acc.map(a=>`<funkey id="${a}"/>`).join('')}</access><items>${ids.map(x=>`<item id="${x}"/>`).join('')}</items></mart>`]);
     files.messages=inEnd(files.messages,'messages',[`<message id="mart_${s.id}" txt="${xesc(s.name)}" mod="${m}"/>`])}
   return files}
@@ -65,8 +65,8 @@ async function exportPack(p){const base=packDir(p),files={};for(const f of await
 // -> error text or null
 function checkPack(p){const bad=T('This pack is damaged: ','Ce pack est abîmé : '),L=x=>Array.isArray(x);if(!p||!/^[a-z][a-z0-9_]{0,30}$/.test(p.id||''))return bad+'id';if(!L(p.funkeys)||!L(p.items)||!L(p.decor))return bad+'content.json';
   for(const f of p.funkeys)if(!/^[0-9A-F]{8}$/.test(f.id)||!/^[\w.-]+\.swf$/.test(f.url)||typeof f.name!=='string'||f.like&&!/^[0-9A-F]{8}$/.test(f.like))return bad+'funkeys';
-  for(const i of p.items)if(!/^\d{1,5}$/.test(i.id)||+i.id>=70000||!/^[\w.-]+\.swf$/.test(i.file)||!/^[\w.-]+\.swf$/.test(i.icon)||!L(i.variants)||!i.variants.length||i.variants.length>26||!['floor','wall','all','air'].includes(i.loc)||(i.shops||[]).some(s=>!/^\d+$/.test(s)))return bad+'items';
-  if(p.shop&&(!/^\d+$/.test(p.shop.id)||typeof p.shop.look!=='string'))return bad+'shop';return null}
+  for(const i of p.items)if(!/^\d{1,5}$/.test(i.id)||+i.id>=70000||!/^[\w. -]+\.swf$/.test(i.file)||!/^[\w. -]+\.swf$/.test(i.icon)||!L(i.variants)||!i.variants.length||i.variants.length>26||!['floor','wall','all','air'].includes(i.loc)||(i.shops||[]).some(s=>!/^\d+$/.test(s)))return bad+'items';
+  if(p.shop&&(!/^\d+$/.test(p.shop.id)||typeof p.shop.look!=='string'||!L(p.shop.sells||[])||(p.shop.sells||[]).some(s=>!/^\d{1,5}[a-z]{1,2}$/.test(s))))return bad+'shop';return null}
 async function importPack(file){const z=await zipRead(new Uint8Array(await file.arrayBuffer()));const cj=Object.keys(z).find(n=>/^([^/]+\/)?content\.json$/.test(n));if(!cj)throw new Error(T('No content.json in this zip: it is not a pack.','Pas de content.json dans ce zip : ce n\'est pas un pack.'));
   const pre=cj.slice(0,-12),p={...emptyPack('',''),...JSON.parse(new TextDecoder().decode(z[cj]))},err=checkPack(p);if(err)throw new Error(err);
   const old=packs.find(q=>q.id===p.id);if(old&&!await ask(T(`Replace “${old.name}” (version ${old.version}) with version ${p.version}?`,`Remplacer « ${old.name} » (version ${old.version}) par la version ${p.version} ?`),T('Replace','Remplacer')))return null;
