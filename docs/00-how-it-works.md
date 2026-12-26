@@ -192,4 +192,4 @@ Tests run without the game on every push (GitHub Actions): compiler, codec, prot
 
 Fan project under the MIT license, not affiliated with Mattel or Radica. It started from [OpenFK](https://github.com/GittyMac/OpenFK) (Lako, GittyMac); the RDF format comes from [UBFunkeysRDF](https://github.com/WeNeedCoffee/UBFunkeysRDF) (Daleth). Code written almost entirely by an AI (Claude), directed and tested by a human.
 
-The same explanation in English and French, with a drawn diagram: [how-it-works.html](how-it-works.html) (download it and open it in a browser).
+The same explanation in English and French, with a drawn diagram: [how-it-works.html](https://funkeyreborn.github.io/SDK/how-it-works.html).
