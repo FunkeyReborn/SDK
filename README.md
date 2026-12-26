@@ -25,7 +25,7 @@ No code: open [`studio/studio.html`](studio/README.md) with Chrome or Edge and c
 | Folder | |
 |---|---|
 | `cli/` | `fk.py`: `where`, `new`, `build`, `check`, `pack`, `install`, `serve`, `test` |
-| `docs/` | The documentation: language subset, API reference, game map, data formats, cookbook, AS3 bridge, server plugins, content without code. `docs/index.html` is a single-page site built from the `.md` files (`py docs\tools\build_docs.py`, needs `markdown` and `pygments`) |
+| `docs/` | The documentation: language subset, API reference, game map, data formats, cookbook, AS3 bridge, server plugins, content without code. `docs/how-it-works.html` explains how the whole project works (English and French; open it in a browser). `docs/index.html` is a single-page site built from the `.md` files (`py docs\tools\build_docs.py`, needs `markdown` and `pygments`) |
 | `examples/` | Small commented mods, and `examples/shout_mod/`: a complete mod with a server plugin (`py cli/fk.py test examples/shout_mod`) |
 | `studio/` | **`studio.html`** (nothing to install): level editor, Funkey creator, item creator, packs to share. Also previews, card generator and zone tools |
 | `hd/` | HD pipeline: Real-ESRGAN / FSRCNN upscaling of backgrounds, Funkeys and SWF images, baking |

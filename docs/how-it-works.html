@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FunkeyReborn works</title>
+<meta name="description" content="Technical overview of FunkeyReborn: SWF patching, ModAPI, compiler, Ruffle host, AS3 bridge, Arkone protocol.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161a);--ink:light-dark(#1b1f27,#dfe3ea);--mute:light-dark(#5b6472,#98a1b0);--line:light-dark(#d5dae2,#323844);--box:light-dark(#f4f6f9,#1c2027);--acc:light-dark(#b4460b,#ff9a5c);--acc2:light-dark(#fdf0e7,#33241a);--code:light-dark(#f4f6f9,#0e1013)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p,pre,table,figure{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}h3{font-size:17px;margin:26px 0 8px}
+a{color:var(--acc);text-underline-offset:3px}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}code{font-size:.89em;background:var(--box);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:14px 0}pre code{all:unset}pre i{color:var(--mute);font-style:normal}pre b{color:var(--acc);font-weight:600}
+.page{max-width:1180px;margin:auto;padding:0 24px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.top a,.top span{font-weight:650;color:var(--ink);text-decoration:none}
+.lg button{font:600 14px system-ui,sans-serif;background:none;border:1px solid var(--line);color:var(--mute);padding:9px 14px;cursor:pointer}.lg button:first-child{border-radius:6px 0 0 6px}.lg button:last-child{border-radius:0 6px 6px 0;border-left:0}.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toc{position:sticky;top:24px;align-self:start;font-size:14px;display:grid;gap:2px}.toc a{color:var(--mute);text-decoration:none;padding:5px 0}.toc a:hover{color:var(--acc)}
+main section{padding:34px 0;border-top:1px solid var(--line)}main section:first-child{border:0;padding-top:0}main p,main li{max-width:74ch}main p+p{margin-top:12px}main ul,main ol{padding-left:22px;margin:10px 0}main li{margin:6px 0}
+.lead{font-size:18px;color:var(--mute);margin-top:14px}
+.scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--ink);padding:7px 16px 7px 0}td{border-bottom:1px solid var(--line);padding:9px 16px 9px 0;vertical-align:top}td:first-child{white-space:nowrap}
+.note{border:1px solid var(--line);background:var(--acc2);border-radius:6px;padding:12px 16px;margin:16px 0;font-size:15px}
+figure{margin:20px 0}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+svg text{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--ink)}svg .t{font:650 14px system-ui,sans-serif}svg .m{fill:var(--mute);font-size:12px}svg .a{fill:var(--acc);font-size:12px}
+svg rect{fill:var(--bg);stroke:var(--line);stroke-width:1.2}svg .z{fill:var(--box);stroke:var(--ink)}svg .h{stroke:var(--acc);stroke-width:1.6}svg path{fill:none;stroke:var(--acc);stroke-width:1.6}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 16px}.toc{position:static;display:flex;overflow-x:auto;gap:16px;white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:8px}.toc a{padding:8px 0;flex:none}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>[hidden]{display:none!important}</style></head><body>
+<div class="page" lang="en">
+<div class="top"><span>FunkeyReborn</span><div class="lg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="fr">Français</button></div></div>
+<nav class="toc" aria-label="Contents"><a href="#en-ov">Overview</a><a href="#en-boot">Start-up</a><a href="#en-patch">Patching Main.swf</a><a href="#en-api">ModAPI</a><a href="#en-cc">Compiler</a><a href="#en-host">Host and saves</a><a href="#en-lang">Languages</a><a href="#en-as3">AS3 bridge</a><a href="#en-net">Network</a><a href="#en-hub">USB hub</a><a href="#en-sec">Security</a><a href="#en-repo">Repositories</a></nav>
+<main>
+<section id="en-ov"><h1>How FunkeyReborn works</h1>
+<p class="lead">U.B. Funkeys is a Flash 8 game (ActionScript 2) that needed three things which no longer exist: the Flash Player, a Windows host program and Mattel's servers. FunkeyReborn replaces all three and adds a mod loader inside the game's own movie.</p>
+<figure><div class="scroll"><svg viewBox="0 0 900 560" style="min-width:780px;width:100%" role="img" aria-label="Two processes: a browser window with two Ruffle players, and launcher.py, linked by HTTP and WebSocket">
+<defs><marker id="en-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" style="fill:var(--acc);stroke:none"/></marker></defs>
+<rect class="z" x="1" y="1" width="898" height="220" rx="8"/><text class="t" x="18" y="27">Browser process (Chromium, --app window)</text>
+<rect class="h" x="18" y="44" width="500" height="160" rx="6"/><text class="t" x="32" y="68">Ruffle 1 · AVM1</text>
+<rect x="32" y="82" width="222" height="106" rx="4"/><text x="44" y="104">Main.swf</text><text class="m" x="44" y="126">+ core.as (ModAPI)</text><text class="m" x="44" y="146">+ ui_base.as</text><text class="m" x="44" y="166">+ ui_widgets.as</text>
+<rect x="268" y="82" width="236" height="46" rx="4"/><text x="280" y="110">mods/*.swf</text>
+<rect x="268" y="142" width="236" height="46" rx="4"/><text x="280" y="170">rufflehost.swf</text>
+<rect x="640" y="44" width="242" height="160" rx="6"/><text class="t" x="654" y="68">Ruffle 2 · AVM2 (hidden)</text><text x="654" y="100">as3shell.swf</text><text class="m" x="654" y="124">├ MainAS3.swf (AS3)</text><text class="m" x="654" y="146">└ lcrelay.swf (AS2)</text>
+<path d="M522 122H634" marker-start="url(#en-ar)" marker-end="url(#en-ar)"/><text class="a" x="578" y="112" text-anchor="middle">LocalConn.</text>
+<path d="M130 226V300" marker-start="url(#en-ar)" marker-end="url(#en-ar)"/><text class="a" x="140" y="258">POST /__host</text><text class="m" x="140" y="276">fscommand</text>
+<path d="M330 226V300" marker-end="url(#en-ar)" marker-start="url(#en-ar)"/><text class="a" x="340" y="258">GET</text><text class="m" x="340" y="276">swf, jpg, mp3</text>
+<path d="M530 226V300" marker-start="url(#en-ar)" marker-end="url(#en-ar)"/><text class="a" x="540" y="258">WS /ws</text><text class="m" x="540" y="276">XMLSocket</text>
+<path d="M740 300V226" marker-end="url(#en-ar)"/><text class="a" x="750" y="258">GET /__hub</text><text class="m" x="750" y="276">long poll</text>
+<rect class="z" x="1" y="306" width="898" height="142" rx="8"/><text class="t" x="18" y="332">launcher.py · 127.0.0.1:8765 · Python (standard library only)</text>
+<rect x="18" y="348" width="250" height="84" rx="4"/><text x="30" y="372">host()</text><text class="m" x="30" y="394">rdf.py · RDF codec</text><text class="m" x="30" y="414">lang.py · texts</text>
+<rect x="282" y="348" width="150" height="84" rx="4"/><text x="294" y="372">do_GET</text><text class="m" x="294" y="394">game files</text><text class="m" x="294" y="414">Ruffle</text>
+<rect x="446" y="348" width="236" height="84" rx="4"/><text x="458" y="372">mpserver.py</text><text class="m" x="458" y="394">Arkone protocol</text><text class="m" x="458" y="414">chat, trunk, mpgames, plugins</text>
+<rect x="696" y="348" width="186" height="84" rx="4"/><text x="708" y="372">hub.py</text><text class="m" x="708" y="394">USB 0E4C:7288</text>
+<path d="M130 452V498" marker-start="url(#en-ar)" marker-end="url(#en-ar)"/><path d="M357 452V498" marker-start="url(#en-ar)"/><path d="M564 452V498" marker-start="url(#en-ar)" marker-end="url(#en-ar)"/><path d="M789 452V498" marker-start="url(#en-ar)" marker-end="url(#en-ar)"/>
+<text x="18" y="522">data/*/*.rdf</text><text x="282" y="522">game folder</text><text x="446" y="522">FunkeyServer (TCP 7777)</text><text class="m" x="446" y="542">only after "Join a server"</text><text x="696" y="522">physical hub</text></svg></div>
+<figcaption>Two processes on the same machine. The game believes it still talks to its Windows host and to Mattel's server.</figcaption></figure>
+<div class="scroll"><table><tr><th>Original part</th><th>Replaced by</th><th>Written in</th></tr>
+<tr><td>Flash Player</td><td><a href="https://ruffle.rs">Ruffle</a> 0.8.0, unmodified</td><td>Rust / WebAssembly</td></tr>
+<tr><td>Windows host</td><td><code>launcher/launcher.py</code>, started by a small native program</td><td>Python 3.10+, Go</td></tr>
+<tr><td>Arkone servers</td><td><code>server/mpserver.py</code> and its modules</td><td>Python</td></tr>
+<tr><td>(did not exist)</td><td>ModAPI, UI toolkit and mods</td><td>AS2 subset, compiled by <code>modc.py</code></td></tr></table></div></section>
+
+<section id="en-boot"><h2>Start-up sequence</h2>
+<ol><li>The native starter (<code>launcher/native/main.go</code>) resolves the game folder, finds the bundled Python in <code>FunkeyReborn/runtime</code> and runs <code>launcher.py</code>.</li>
+<li><code>ensure_built()</code>: runs <code>core/build.py</code> if <code>mods/mods.txt</code> or <code>Main.swf.orig</code> is missing. The packages are already built.</li>
+<li><code>ensure_ruffle()</code>: downloads Ruffle from the npm registry if it is not in the package.</li>
+<li>An HTTP server binds <code>127.0.0.1:8765</code>. The port stays the same between launches because Ruffle keeps SharedObjects (the mods' settings) in browser storage, which is tied to the address.</li>
+<li>Edge, Chrome, Brave or Chromium opens with <code>--app=</code> and its own profile. The page creates the Ruffle player with <code>Main.swf</code> as root movie.</li>
+<li>In frame 1, ModAPI starts and loads each SWF of <code>mods.txt</code>. The launcher adds <code>rufflehost.swf</code> to that list on the fly, so the file on disk never mentions it.</li>
+<li>The page pings the launcher. After 12 s without a ping, the window is considered closed and everything stops.</li></ol></section>
+
+<section id="en-patch"><h2>Patching Main.swf</h2>
+<p>A SWF is a header followed by a list of tags. The first frame ends at the first <code>ShowFrame</code> tag, and code of the main timeline is in <code>DoAction</code> tags (type 12). <code>patch_main()</code> decompresses the file, inserts three <code>DoAction</code> tags after the last one of frame 1, and compresses it again. The bootstrap therefore runs once the game's own classes exist.</p>
+<pre><code>Main.swf.orig                      Main.swf
+  …                                  …
+  DoAction   game classes            DoAction   game classes
+                                     <b>DoAction   core.as        ModAPI</b>
+                                     <b>DoAction   ui_base.as     drawing</b>
+                                     <b>DoAction   ui_widgets.as  windows, lists, sliders</b>
+  …                                  …
+  ShowFrame                          ShowFrame</code></pre>
+<ul><li>The original is copied once to <code>Main.swf.orig</code>, and every build starts from that copy. Two builds in a row give the same result.</li>
+<li>Each inserted tag starts by pushing the marker <code>ModSDK-bootstrap</code> and popping it. It does nothing at run time, but lets the patcher recognise and remove its own tags.</li>
+<li>Two shapes of the toolbar also get an instance name, so the widescreen mod can reach them.</li></ul></section>
+
+<section id="en-api"><h2>ModAPI: how a mod changes the game</h2>
+<p>AVM1 has no private members and its prototypes can be changed at run time. ModAPI relies on that: it replaces a method by a function that calls the original.</p>
+<pre><code>ModAPI.hook = function (obj, name, before, after) {
+    var orig = obj[name];
+    if (!orig) { return false; }
+    obj[name] = function (a, b, c, d, e) {
+        if (before) { before(this, a, b, c, d, e); }
+        var r = orig.call(this, a, b, c, d, e);
+        if (after) { after(this, r, a, b, c, d, e); }
+        return r;
+    };
+    return true;
+};
+
+<i>// the "balance" event is one hook on the class of the player</i>
+ModAPI.hook(_global.CUser.prototype, "setBalance", null,
+    function (self, r, n, cur) { ModAPI.emit("balance", n, cur); });</code></pre>
+<p>Each mod is a separate SWF 8 loaded in its own clip (<code>mod_1</code>, <code>mod_2</code>…). Its variables belong to that clip; anything shared goes on <code>_global</code>. It subscribes with <code>ModAPI.on("frame" | "key" | "balance" | …)</code> and announces itself with <code>ModAPI.register()</code>, which puts it in the F8 menu.</p></section>
+
+<section id="en-cc"><h2>modc: the compiler</h2>
+<p><code>core/modc.py</code> needs no Adobe tool. It is one short Python file: a regex lexer, a recursive descent parser that builds a tree of tuples, and a generator that writes AVM1 bytecode. AVM1 is a stack machine: arguments are pushed in reverse order, then their count, the object and the method name.</p>
+<pre><code>ModAPI.on("balance", function (n) { label.text = n + " coins"; });
+
+<i>9B</i>  DefineFunction  "" (n)
+<i>96</i>    Push "label"      <i>1C</i>  GetVariable
+<i>96</i>    Push "text"
+<i>96</i>    Push "n"          <i>1C</i>  GetVariable
+<i>96</i>    Push " coins"
+<i>47</i>    Add2
+<i>4F</i>    SetMember
+<i>96</i>  Push "balance"
+<i>96</i>  Push 2              <i>; number of arguments</i>
+<i>96</i>  Push "ModAPI"       <i>1C</i>  GetVariable
+<i>96</i>  Push "on"
+<i>52</i>  CallMethod
+<i>17</i>  Pop</code></pre>
+<p>Only a subset of the language is accepted: no <code>break</code>, <code>continue</code>, <code>switch</code>, bit operators or classes. Most of these are refused with a line number. A few (<code>do…while</code>, <code>try</code>, <code>delete</code>) are not detected and compile to something else; the SDK documentation lists them.</p>
+<p>Worlds, Funkeys and items made in the Studio are JSON (<code>content.json</code>). At build time <code>core/content.py</code> checks them and turns them into mod code.</p></section>
+
+<section id="en-host"><h2>Host commands and save files</h2>
+<p>The game cannot touch the disk. It sends XML through <code>fscommand</code>, and the host used to answer by setting the variable <code>_level0.msg</code>. Ruffle has no <code>SetVariable</code>, so <code>rufflehost.swf</code> exposes an <code>ExternalInterface</code> callback, <code>h_msg</code>, that does the same from the page. Requests are chained: an answer is delivered before the next command is sent.</p>
+<pre><code>game      → fscommand  load  (section, name)
+page     → POST /__host
+launcher → data/&lt;name&gt;/&lt;section&gt;.rdf → rdf.decode → lang.apply
+page     ← &lt;commands&gt;&lt;load section="…" name="…" result="0" reason=""&gt;…&lt;/load&gt;&lt;/commands&gt;
+game      ← h_msg → _level0.msg</code></pre>
+<div class="scroll"><table><tr><th>Command</th><th>What the launcher does</th></tr>
+<tr><td><code>load</code> / <code>save</code></td><td>Reads or writes a section of a profile or of the game database.</td></tr>
+<tr><td><code>createuser</code></td><td>Adds a row to <code>data/system/users.rdf</code>.</td></tr>
+<tr><td><code>loaded</code></td><td>Answers with the id of the default Funkey (<code>bitybyte</code>).</td></tr>
+<tr><td><code>checkupdate</code></td><td>Always "up to date".</td></tr>
+<tr><td><code>as3_load</code> / <code>as3_close</code></td><td>Shows or hides the second player.</td></tr></table></div>
+<p><strong>RDF.</strong> The data files are Latin-1 XML hidden by a substitution cipher: 8 tables of 256 bytes, chosen by the position of the byte modulo 8, plus a fixed header and an end block. It is obfuscation, not encryption. Saves are written to a temporary file, then moved in place, and the first save of a session keeps the previous file as <code>.bak</code>.</p></section>
+
+<section id="en-lang"><h2>Languages without touching the files</h2>
+<p>Translation happens in <code>load</code>, on the decoded XML. <code>lang.py</code> knows which attributes and tags hold text for the player. Each English text gives a key, and the key finds the translation, so the repository contains no text of the game.</p>
+<pre><code>key = sha1(lowercase(collapse_spaces(english)))[:10]
+lang/fr.txt:   &lt;key&gt; TAB &lt;text&gt;</code></pre>
+<p>French and Spanish cover the 6,464 texts of the data files. Text drawn inside the SWFs, the mini-games and the voices are out of reach of this method.</p></section>
+
+<section id="en-as3"><h2>AS3 bridge: two players for one game</h2>
+<p>The Paradox Green games and the game makers use ActionScript 3. An AS2 movie cannot load an AS3 movie in Ruffle, and the original also used two Flash controls that talked through <code>LocalConnection</code>. Two Ruffle players do not share <code>LocalConnection</code>, so the page relays the messages.</p>
+<pre><code>AS2 → AS3   Comm.lc_send.send()  (replaced by rufflehost.swf)
+            → fk_lc_to_as3(method, arg)          page
+            → lcrelay.swf → LocalConnection → MainAS3.swf
+
+AS3 → AS2   MainAS3.swf → LocalConnection → lcrelay.swf
+            → fk_as3_to_as2(method, arg)         page
+            → h_lc() → _level0.lc_recieve
+
+message     getReady() · transferData(39,000-character pieces) · callMethodAS3()</code></pre>
+<p><code>as3shell.swf</code>, which holds both movies, is assembled directly in AVM2 bytecode by <code>as3shell.py</code>. The game makers of 2009 also need small fixes: <code>abcpatch.py</code> edits their AS3 methods while the launcher serves them, and the files on disk stay as they are.</p></section>
+
+<section id="en-net"><h2>Network: the Arkone protocol</h2>
+<p>The game opens an <code>XMLSocket</code> to its original address on port 80. Ruffle's <code>socketProxy</code> option turns it into a WebSocket to <code>/ws</code> on the launcher, and the bytes arrive unchanged. Messages are XML ended by a NUL byte; what goes to a plugin carries a routing suffix.</p>
+<pre><code>client → server   &lt;tag …/&gt;SID|BID|PID|#\0      <i>PID plugin, BID board or game</i>
+server → client   &lt;h{PID}_{BID}&gt;&lt;tag …/&gt;&lt;/h{PID}_{BID}&gt;\0</code></pre>
+<div class="scroll"><table><tr><th>PID</th><th>Service</th></tr>
+<tr><td>0, 1</td><td>Core and users: login, accounts, friends, private messages, invitations</td></tr>
+<tr><td>2</td><td>Chat, crib visits, presence, world sync</td></tr>
+<tr><td>7</td><td>Galaxy: profile save, leaderboards</td></tr>
+<tr><td>10</td><td>Trunk: Angus' Lab</td></tr>
+<tr><td>3 4 5 6 8 9 11 12</td><td>The eight games for two</td></tr>
+<tr><td>13</td><td>Ours: gifts from the admin panel</td></tr>
+<tr><td>30–99</td><td>Free for mods (server plugins in Python)</td></tr></table></div>
+<p><strong>Local or remote.</strong> <code>mpserver.py</code> knows nothing about HTTP: a transport gives it bytes and a function to answer. By default that transport is the WebSocket, inside the launcher. When you join a server, the launcher becomes a pipe between the WebSocket and a TCP connection to a <a href="https://github.com/FunkeyReborn/FunkeyServer">FunkeyServer</a> (port 7777). Servers of the local network are found by UDP broadcast on port 7778.</p></section>
+
+<section id="en-hub"><h2>The USB hub</h2>
+<p>A toy is four resistors, one per digit. The hub (<code>0E4C:7288</code>) sends 7-byte reports when a measure changes: four 10-bit measures and a reference.</p>
+<pre><code>ohms   = (measure − reference) × 100000 / (1023 − measure)
+number = a + 10·b + 100·c        d = last digit of (a + b + c)
+
+71 → 0x47 → id "00000047" in funkeys.rdf → Scratch</code></pre>
+<p>The check digit does more than detect errors: if one contact is dirty, the missing digit can be worked out from the other three. The page keeps a request open on <code>/__hub</code> and passes each change to the game.</p></section>
+
+<section id="en-sec"><h2>Security and limits</h2>
+<ul><li>The game's HTTP server only listens on <code>127.0.0.1</code>, and file paths cannot leave the game folder.</li>
+<li>Sensitive routes, such as the admin panel, need the header <code>X-Fk</code>, which another website cannot send.</li>
+<li>Server passwords are stored as salted PBKDF2-SHA256 (60,000 rounds). A client that sends 1 MB without ending its message is disconnected.</li>
+<li>Traffic to a FunkeyServer is plain TCP, without TLS. Use a VPN if you do not trust the network, and a password you use nowhere else.</li>
+<li>A mod runs with all the rights of the game, and a server plugin with those of the server. Install only what you trust.</li>
+<li>The F8 overlay is hidden while an AS3 game covers the main player. The AS3 bridge still has glitches.</li></ul></section>
+
+<section id="en-repo"><h2>Repositories and tests</h2>
+<p>The core never depends on the SDK or on the extra mods; they find it through <code>FK_CORE</code> or <code>FK_GAME</code>.</p>
+<div class="scroll"><table>
+<tr><td><a href="https://github.com/FunkeyReborn/FunkeyReborn">FunkeyReborn</a></td><td>Patcher, compiler, ModAPI, essential mods, launcher, local server, test bench (headless Ruffle + Playwright)</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/SDK">SDK</a></td><td>Command line <code>fk.py</code>, Studio, API reference, HD pipeline</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/Mods">Mods</a></td><td>Extra mods and world generators</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/FunkeyServer">FunkeyServer</a></td><td>The same server modules, standalone, with an admin panel, Docker and protocol notes</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/FunkeyLauncher">FunkeyLauncher</a></td><td>Mirror of the launcher code with checksums, for review</td></tr></table></div>
+<p>Tests run without the game on every push (GitHub Actions): compiler, codec, protocol, multiplayer games, hub readings, translations.</p>
+<p style="color:var(--mute);font-size:14.5px;margin-top:26px">Fan project under the MIT license, not affiliated with Mattel or Radica. It started from <a href="https://github.com/GittyMac/OpenFK">OpenFK</a> (Lako, GittyMac); the RDF format comes from <a href="https://github.com/WeNeedCoffee/UBFunkeysRDF">UBFunkeysRDF</a> (Daleth). Code written almost entirely by an AI (Claude), directed and tested by a human.</p></section>
+</main>
+</div>
+<div class="page" lang="fr" hidden>
+<div class="top"><span>FunkeyReborn</span><div class="lg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="fr">Français</button></div></div>
+<nav class="toc" aria-label="Sommaire"><a href="#fr-ov">Vue d'ensemble</a><a href="#fr-boot">Démarrage</a><a href="#fr-patch">Patch de Main.swf</a><a href="#fr-api">ModAPI</a><a href="#fr-cc">Compilateur</a><a href="#fr-host">Hôte et sauvegardes</a><a href="#fr-lang">Langues</a><a href="#fr-as3">Pont AS3</a><a href="#fr-net">Réseau</a><a href="#fr-hub">Hub USB</a><a href="#fr-sec">Sécurité</a><a href="#fr-repo">Dépôts</a></nav>
+<main>
+<section id="fr-ov"><h1>Fonctionnement de FunkeyReborn</h1>
+<p class="lead">U.B. Funkeys est un jeu Flash 8 (ActionScript 2) qui avait besoin de trois choses disparues : le Flash Player, un programme hôte Windows et les serveurs de Mattel. FunkeyReborn remplace les trois et ajoute un chargeur de mods à l'intérieur même du film du jeu.</p>
+<figure><div class="scroll"><svg viewBox="0 0 900 560" style="min-width:780px;width:100%" role="img" aria-label="Deux processus : une fenêtre de navigateur avec deux lecteurs Ruffle, et launcher.py, reliés par HTTP et WebSocket">
+<defs><marker id="fr-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" style="fill:var(--acc);stroke:none"/></marker></defs>
+<rect class="z" x="1" y="1" width="898" height="220" rx="8"/><text class="t" x="18" y="27">Processus navigateur (Chromium, fenêtre --app)</text>
+<rect class="h" x="18" y="44" width="500" height="160" rx="6"/><text class="t" x="32" y="68">Ruffle 1 · AVM1</text>
+<rect x="32" y="82" width="222" height="106" rx="4"/><text x="44" y="104">Main.swf</text><text class="m" x="44" y="126">+ core.as (ModAPI)</text><text class="m" x="44" y="146">+ ui_base.as</text><text class="m" x="44" y="166">+ ui_widgets.as</text>
+<rect x="268" y="82" width="236" height="46" rx="4"/><text x="280" y="110">mods/*.swf</text>
+<rect x="268" y="142" width="236" height="46" rx="4"/><text x="280" y="170">rufflehost.swf</text>
+<rect x="640" y="44" width="242" height="160" rx="6"/><text class="t" x="654" y="68">Ruffle 2 · AVM2 (caché)</text><text x="654" y="100">as3shell.swf</text><text class="m" x="654" y="124">├ MainAS3.swf (AS3)</text><text class="m" x="654" y="146">└ lcrelay.swf (AS2)</text>
+<path d="M522 122H634" marker-start="url(#fr-ar)" marker-end="url(#fr-ar)"/><text class="a" x="578" y="112" text-anchor="middle">LocalConn.</text>
+<path d="M130 226V300" marker-start="url(#fr-ar)" marker-end="url(#fr-ar)"/><text class="a" x="140" y="258">POST /__host</text><text class="m" x="140" y="276">fscommand</text>
+<path d="M330 226V300" marker-end="url(#fr-ar)" marker-start="url(#fr-ar)"/><text class="a" x="340" y="258">GET</text><text class="m" x="340" y="276">swf, jpg, mp3</text>
+<path d="M530 226V300" marker-start="url(#fr-ar)" marker-end="url(#fr-ar)"/><text class="a" x="540" y="258">WS /ws</text><text class="m" x="540" y="276">XMLSocket</text>
+<path d="M740 300V226" marker-end="url(#fr-ar)"/><text class="a" x="750" y="258">GET /__hub</text><text class="m" x="750" y="276">long poll</text>
+<rect class="z" x="1" y="306" width="898" height="142" rx="8"/><text class="t" x="18" y="332">launcher.py · 127.0.0.1:8765 · Python (bibliothèque standard seulement)</text>
+<rect x="18" y="348" width="250" height="84" rx="4"/><text x="30" y="372">host()</text><text class="m" x="30" y="394">rdf.py · codec RDF</text><text class="m" x="30" y="414">lang.py · textes</text>
+<rect x="282" y="348" width="150" height="84" rx="4"/><text x="294" y="372">do_GET</text><text class="m" x="294" y="394">fichiers du jeu</text><text class="m" x="294" y="414">Ruffle</text>
+<rect x="446" y="348" width="236" height="84" rx="4"/><text x="458" y="372">mpserver.py</text><text class="m" x="458" y="394">protocole Arkone</text><text class="m" x="458" y="414">chat, trunk, mpgames, plugins</text>
+<rect x="696" y="348" width="186" height="84" rx="4"/><text x="708" y="372">hub.py</text><text class="m" x="708" y="394">USB 0E4C:7288</text>
+<path d="M130 452V498" marker-start="url(#fr-ar)" marker-end="url(#fr-ar)"/><path d="M357 452V498" marker-start="url(#fr-ar)"/><path d="M564 452V498" marker-start="url(#fr-ar)" marker-end="url(#fr-ar)"/><path d="M789 452V498" marker-start="url(#fr-ar)" marker-end="url(#fr-ar)"/>
+<text x="18" y="522">data/*/*.rdf</text><text x="282" y="522">dossier du jeu</text><text x="446" y="522">FunkeyServer (TCP 7777)</text><text class="m" x="446" y="542">seulement après « Rejoindre »</text><text x="696" y="522">hub physique</text></svg></div>
+<figcaption>Deux processus sur la même machine. Le jeu croit toujours parler à son hôte Windows et au serveur de Mattel.</figcaption></figure>
+<div class="scroll"><table><tr><th>Pièce d'origine</th><th>Remplacée par</th><th>Écrit en</th></tr>
+<tr><td>Flash Player</td><td><a href="https://ruffle.rs">Ruffle</a> 0.8.0, non modifié</td><td>Rust / WebAssembly</td></tr>
+<tr><td>Hôte Windows</td><td><code>launcher/launcher.py</code>, lancé par un petit programme natif</td><td>Python 3.10+, Go</td></tr>
+<tr><td>Serveurs Arkone</td><td><code>server/mpserver.py</code> et ses modules</td><td>Python</td></tr>
+<tr><td>(n'existait pas)</td><td>ModAPI, interface et mods</td><td>Sous-ensemble d'AS2, compilé par <code>modc.py</code></td></tr></table></div></section>
+
+<section id="fr-boot"><h2>Séquence de démarrage</h2>
+<ol><li>Le lanceur natif (<code>launcher/native/main.go</code>) trouve le dossier du jeu et le Python fourni dans <code>FunkeyReborn/runtime</code>, puis exécute <code>launcher.py</code>.</li>
+<li><code>ensure_built()</code>: exécute <code>core/build.py</code> si <code>mods/mods.txt</code> ou <code>Main.swf.orig</code> manque. Les paquets sont déjà construits.</li>
+<li><code>ensure_ruffle()</code>: télécharge Ruffle depuis le registre npm s'il n'est pas dans le paquet.</li>
+<li>Un serveur HTTP écoute sur <code>127.0.0.1:8765</code>. Le port ne change pas d'un lancement à l'autre, car Ruffle garde les SharedObjects (réglages des mods) dans le stockage du navigateur, lié à l'adresse.</li>
+<li>Edge, Chrome, Brave ou Chromium s'ouvre avec <code>--app=</code> et son propre profil. La page crée le lecteur Ruffle avec <code>Main.swf</code> comme film racine.</li>
+<li>À l'image 1, ModAPI démarre et charge chaque SWF de <code>mods.txt</code>. Le lanceur ajoute <code>rufflehost.swf</code> à cette liste à la volée : le fichier sur le disque n'en parle pas.</li>
+<li>La page envoie un signal régulier au lanceur. Après 12 s sans signal, la fenêtre est considérée comme fermée et tout s'arrête.</li></ol></section>
+
+<section id="fr-patch"><h2>Le patch de Main.swf</h2>
+<p>Un SWF est un en-tête suivi d'une liste de tags. La première image se termine au premier tag <code>ShowFrame</code>, et le code du scénario principal est dans des tags <code>DoAction</code> (type 12). <code>patch_main()</code> décompresse le fichier, insère trois tags <code>DoAction</code> après le dernier de l'image 1, puis recompresse. L'amorce s'exécute donc quand les classes du jeu existent déjà.</p>
+<pre><code>Main.swf.orig                      Main.swf
+  …                                  …
+  DoAction   classes du jeu          DoAction   classes du jeu
+                                     <b>DoAction   core.as        ModAPI</b>
+                                     <b>DoAction   ui_base.as     dessin</b>
+                                     <b>DoAction   ui_widgets.as  fenêtres, listes, curseurs</b>
+  …                                  …
+  ShowFrame                          ShowFrame</code></pre>
+<ul><li>L'original est copié une seule fois dans <code>Main.swf.orig</code>, et chaque construction repart de cette copie. Deux constructions de suite donnent le même résultat.</li>
+<li>Chaque tag inséré commence par empiler puis dépiler le marqueur <code>ModSDK-bootstrap</code>. Il n'a aucun effet à l'exécution, mais permet au patcheur de reconnaître et de retirer ses propres tags.</li>
+<li>Deux formes de la barre d'outils reçoivent aussi un nom d'instance, pour que le mod écran large puisse les atteindre.</li></ul></section>
+
+<section id="fr-api"><h2>ModAPI : comment un mod modifie le jeu</h2>
+<p>AVM1 n'a pas de membres privés et ses prototypes se modifient pendant l'exécution. ModAPI s'appuie là-dessus : il remplace une méthode par une fonction qui appelle l'originale.</p>
+<pre><code>ModAPI.hook = function (obj, name, before, after) {
+    var orig = obj[name];
+    if (!orig) { return false; }
+    obj[name] = function (a, b, c, d, e) {
+        if (before) { before(this, a, b, c, d, e); }
+        var r = orig.call(this, a, b, c, d, e);
+        if (after) { after(this, r, a, b, c, d, e); }
+        return r;
+    };
+    return true;
+};
+
+<i>// l'événement « balance » est un hook sur la classe du joueur</i>
+ModAPI.hook(_global.CUser.prototype, "setBalance", null,
+    function (self, r, n, cur) { ModAPI.emit("balance", n, cur); });</code></pre>
+<p>Chaque mod est un SWF 8 séparé, chargé dans son propre clip (<code>mod_1</code>, <code>mod_2</code>…). Ses variables appartiennent à ce clip ; ce qui est partagé va dans <code>_global</code>. Il s'abonne avec <code>ModAPI.on("frame" | "key" | "balance" | …)</code> et se déclare avec <code>ModAPI.register()</code>, ce qui le fait apparaître dans le menu F8.</p></section>
+
+<section id="fr-cc"><h2>modc : le compilateur</h2>
+<p><code>core/modc.py</code> n'a besoin d'aucun outil Adobe. C'est un court fichier Python : un lexer à expressions régulières, un analyseur récursif descendant qui construit un arbre de tuples, et un générateur de bytecode AVM1. AVM1 est une machine à pile : les arguments sont empilés à l'envers, puis leur nombre, l'objet et le nom de la méthode.</p>
+<pre><code>ModAPI.on("balance", function (n) { label.text = n + " coins"; });
+
+<i>9B</i>  DefineFunction  "" (n)
+<i>96</i>    Push "label"      <i>1C</i>  GetVariable
+<i>96</i>    Push "text"
+<i>96</i>    Push "n"          <i>1C</i>  GetVariable
+<i>96</i>    Push " coins"
+<i>47</i>    Add2
+<i>4F</i>    SetMember
+<i>96</i>  Push "balance"
+<i>96</i>  Push 2              <i>; nombre d'arguments</i>
+<i>96</i>  Push "ModAPI"       <i>1C</i>  GetVariable
+<i>96</i>  Push "on"
+<i>52</i>  CallMethod
+<i>17</i>  Pop</code></pre>
+<p>Seul un sous-ensemble du langage est accepté : pas de <code>break</code>, <code>continue</code>, <code>switch</code>, opérateurs binaires ni classes. La plupart sont refusés avec un numéro de ligne. Quelques-uns (<code>do…while</code>, <code>try</code>, <code>delete</code>) ne sont pas détectés et donnent un autre code ; la documentation du SDK les liste.</p>
+<p>Les mondes, Funkeys et objets faits dans le Studio sont du JSON (<code>content.json</code>). À la construction, <code>core/content.py</code> les vérifie et les transforme en code de mod.</p></section>
+
+<section id="fr-host"><h2>Commandes de l'hôte et sauvegardes</h2>
+<p>Le jeu ne peut pas toucher au disque. Il envoie du XML avec <code>fscommand</code>, et l'hôte répondait en modifiant la variable <code>_level0.msg</code>. Ruffle n'a pas <code>SetVariable</code> : <code>rufflehost.swf</code> expose donc un rappel <code>ExternalInterface</code>, <code>h_msg</code>, qui fait la même chose depuis la page. Les requêtes sont enchaînées : une réponse est livrée avant l'envoi de la commande suivante.</p>
+<pre><code>jeu      → fscommand  load  (section, name)
+page     → POST /__host
+launcher → data/&lt;name&gt;/&lt;section&gt;.rdf → rdf.decode → lang.apply
+page     ← &lt;commands&gt;&lt;load section="…" name="…" result="0" reason=""&gt;…&lt;/load&gt;&lt;/commands&gt;
+jeu      ← h_msg → _level0.msg</code></pre>
+<div class="scroll"><table><tr><th>Commande</th><th>Ce que fait le lanceur</th></tr>
+<tr><td><code>load</code> / <code>save</code></td><td>Lit ou écrit une section d'un profil ou de la base du jeu.</td></tr>
+<tr><td><code>createuser</code></td><td>Ajoute une ligne à <code>data/system/users.rdf</code>.</td></tr>
+<tr><td><code>loaded</code></td><td>Répond avec l'identifiant du Funkey par défaut (<code>bitybyte</code>).</td></tr>
+<tr><td><code>checkupdate</code></td><td>Toujours « à jour ».</td></tr>
+<tr><td><code>as3_load</code> / <code>as3_close</code></td><td>Affiche ou cache le deuxième lecteur.</td></tr></table></div>
+<p><strong>RDF.</strong> Les fichiers de données sont du XML en Latin-1, masqué par substitution : 8 tables de 256 octets, choisies selon la position de l'octet modulo 8, plus un en-tête fixe et un bloc de fin. C'est de l'obfuscation, pas du chiffrement. Une sauvegarde est écrite dans un fichier temporaire puis mise en place, et la première de la session garde l'ancien fichier en <code>.bak</code>.</p></section>
+
+<section id="fr-lang"><h2>Les langues sans toucher aux fichiers</h2>
+<p>La traduction se fait dans <code>load</code>, sur le XML décodé. <code>lang.py</code> sait quels attributs et quelles balises contiennent du texte pour le joueur. Chaque texte anglais donne une clé, et la clé trouve la traduction : le dépôt ne contient donc aucun texte du jeu.</p>
+<pre><code>key = sha1(lowercase(collapse_spaces(english)))[:10]
+lang/fr.txt:   &lt;key&gt; TAB &lt;texte&gt;</code></pre>
+<p>Le français et l'espagnol couvrent les 6 464 textes des fichiers de données. Les textes dessinés dans les SWF, les mini-jeux et les voix échappent à cette méthode.</p></section>
+
+<section id="fr-as3"><h2>Pont AS3 : deux lecteurs pour un seul jeu</h2>
+<p>Les jeux de Paradox Green et les créateurs de jeux utilisent ActionScript 3. Dans Ruffle, un film AS2 ne peut pas charger un film AS3, et l'original utilisait déjà deux contrôles Flash qui se parlaient par <code>LocalConnection</code>. Deux lecteurs Ruffle ne partagent pas <code>LocalConnection</code> : c'est la page qui relaie.</p>
+<pre><code>AS2 → AS3   Comm.lc_send.send()  (remplacé par rufflehost.swf)
+            → fk_lc_to_as3(method, arg)          page
+            → lcrelay.swf → LocalConnection → MainAS3.swf
+
+AS3 → AS2   MainAS3.swf → LocalConnection → lcrelay.swf
+            → fk_as3_to_as2(method, arg)         page
+            → h_lc() → _level0.lc_recieve
+
+message     getReady() · transferData(morceaux de 39 000 caractères) · callMethodAS3()</code></pre>
+<p><code>as3shell.swf</code>, qui contient les deux films, est assemblé directement en bytecode AVM2 par <code>as3shell.py</code>. Les créateurs de jeux de 2009 demandent aussi de petites corrections : <code>abcpatch.py</code> modifie leurs méthodes AS3 au moment où le lanceur les sert, et les fichiers du disque restent tels quels.</p></section>
+
+<section id="fr-net"><h2>Réseau : le protocole Arkone</h2>
+<p>Le jeu ouvre un <code>XMLSocket</code> vers son adresse d'origine, port 80. L'option <code>socketProxy</code> de Ruffle le transforme en WebSocket vers <code>/ws</code> sur le lanceur, et les octets arrivent sans modification. Les messages sont du XML terminé par un octet nul ; ceux qui visent un plugin portent un suffixe de routage.</p>
+<pre><code>client → serveur   &lt;tag …/&gt;SID|BID|PID|#\0      <i>PID plugin, BID salon ou partie</i>
+serveur → client   &lt;h{PID}_{BID}&gt;&lt;tag …/&gt;&lt;/h{PID}_{BID}&gt;\0</code></pre>
+<div class="scroll"><table><tr><th>PID</th><th>Service</th></tr>
+<tr><td>0, 1</td><td>Noyau et utilisateurs : connexion, comptes, amis, messages privés, invitations</td></tr>
+<tr><td>2</td><td>Chat, visites de maisons, présence, synchronisation des mondes</td></tr>
+<tr><td>7</td><td>Galaxy : sauvegarde du profil, classements</td></tr>
+<tr><td>10</td><td>Trunk : labo d'Angus</td></tr>
+<tr><td>3 4 5 6 8 9 11 12</td><td>Les huit jeux à deux</td></tr>
+<tr><td>13</td><td>Le nôtre : cadeaux du panel admin</td></tr>
+<tr><td>30–99</td><td>Libres pour les mods (plugins serveur en Python)</td></tr></table></div>
+<p><strong>Local ou distant.</strong> <code>mpserver.py</code> ne connaît pas HTTP : un transport lui donne des octets et une fonction pour répondre. Par défaut, ce transport est le WebSocket, dans le lanceur. Quand tu rejoins un serveur, le lanceur devient un tuyau entre le WebSocket et une connexion TCP vers un <a href="https://github.com/FunkeyReborn/FunkeyServer">FunkeyServer</a> (port 7777). Les serveurs du réseau local se trouvent par diffusion UDP sur le port 7778.</p></section>
+
+<section id="fr-hub"><h2>Le hub USB</h2>
+<p>Une figurine, c'est quatre résistances, une par chiffre. Le hub (<code>0E4C:7288</code>) envoie des rapports de 7 octets quand une mesure change : quatre mesures sur 10 bits et une référence.</p>
+<pre><code>ohms   = (measure − reference) × 100000 / (1023 − measure)
+numéro = a + 10·b + 100·c        d = dernier chiffre de (a + b + c)
+
+71 → 0x47 → id "00000047" dans funkeys.rdf → Scratch</code></pre>
+<p>Le chiffre de contrôle fait plus que détecter les erreurs : si un contact est sale, le chiffre manquant se déduit des trois autres. La page garde une requête ouverte sur <code>/__hub</code> et transmet chaque changement au jeu.</p></section>
+
+<section id="fr-sec"><h2>Sécurité et limites</h2>
+<ul><li>Le serveur HTTP du jeu n'écoute que sur <code>127.0.0.1</code>, et les chemins de fichiers ne peuvent pas sortir du dossier du jeu.</li>
+<li>Les routes sensibles, comme le panel admin, exigent l'en-tête <code>X-Fk</code>, qu'un autre site web ne peut pas envoyer.</li>
+<li>Les mots de passe du serveur sont stockés en PBKDF2-SHA256 salé (60 000 tours). Un client qui envoie 1 Mo sans terminer son message est déconnecté.</li>
+<li>Le trafic vers un FunkeyServer est du TCP en clair, sans TLS. Passe par un VPN si tu n'as pas confiance dans le réseau, et prends un mot de passe qui ne sert nulle part ailleurs.</li>
+<li>Un mod a tous les droits du jeu, et un plugin serveur ceux du serveur. N'installe que ce en quoi tu as confiance.</li>
+<li>L'interface F8 est cachée quand un jeu AS3 recouvre le lecteur principal. Le pont AS3 a encore des bugs.</li></ul></section>
+
+<section id="fr-repo"><h2>Dépôts et tests</h2>
+<p>Le cœur ne dépend jamais du SDK ni des mods supplémentaires ; ce sont eux qui le trouvent par <code>FK_CORE</code> ou <code>FK_GAME</code>.</p>
+<div class="scroll"><table>
+<tr><td><a href="https://github.com/FunkeyReborn/FunkeyReborn">FunkeyReborn</a></td><td>Patcheur, compilateur, ModAPI, mods essentiels, lanceur, serveur local, banc de test (Ruffle sans fenêtre + Playwright)</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/SDK">SDK</a></td><td>Ligne de commande <code>fk.py</code>, Studio, référence de l'API, chaîne HD</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/Mods">Mods</a></td><td>Mods supplémentaires et générateurs de mondes</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/FunkeyServer">FunkeyServer</a></td><td>Les mêmes modules serveur, en autonome, avec panel admin, Docker et notes sur le protocole</td></tr>
+<tr><td><a href="https://github.com/FunkeyReborn/FunkeyLauncher">FunkeyLauncher</a></td><td>Miroir du code du lanceur avec sommes de contrôle, pour relecture</td></tr></table></div>
+<p>Les tests tournent sans le jeu à chaque envoi (GitHub Actions) : compilateur, codec, protocole, jeux multijoueurs, lectures du hub, traductions.</p>
+<p style="color:var(--mute);font-size:14.5px;margin-top:26px">Projet de fans sous licence MIT, sans lien avec Mattel ou Radica. Il est parti d'<a href="https://github.com/GittyMac/OpenFK">OpenFK</a> (Lako, GittyMac) ; le format RDF vient d'<a href="https://github.com/WeNeedCoffee/UBFunkeysRDF">UBFunkeysRDF</a> (Daleth). Code écrit presque entièrement par une IA (Claude), dirigé et testé par un humain.</p></section>
+</main>
+</div>
+<script>
+{
+const pages=[...document.querySelectorAll('.page')],btns=[...document.querySelectorAll('.lg button')];
+const show=(l,keep)=>{const from=pages.find(p=>!p.hidden),y=[...from.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<120).pop();
+  pages.forEach(p=>p.hidden=p.lang!==l);btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.documentElement.lang=l;
+  document.title=l==='fr'?'Fonctionnement de FunkeyReborn':'How FunkeyReborn works';
+  if(keep&&y&&scrollY>200)document.getElementById(l+y.id.slice(2)).scrollIntoView()};
+btns.forEach(b=>b.onclick=()=>{try{localStorage.setItem('fr_lang',b.dataset.l)}catch(e){}show(b.dataset.l,true)});
+let s=null;try{s=localStorage.getItem('fr_lang')}catch(e){}
+const h=location.hash.slice(1,3),q=new URLSearchParams(location.search).get('lang');
+show([h,q,s,...(navigator.languages||[]).map(x=>x.slice(0,2))].find(x=>x==='fr'||x==='en')||'en');
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script></body></html>
