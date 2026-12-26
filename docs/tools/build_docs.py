@@ -8,7 +8,8 @@ from pygments.formatters import HtmlFormatter
 
 DOCS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # SDK/docs (the .md sources)
 OUT = os.path.join(DOCS, 'index.html')
-PAGES = [('01-getting-started', 'Getting started', 'Install, first mod, dev loop'),
+PAGES = [('00-how-it-works', 'How it works', 'The whole project, explained'),
+         ('01-getting-started', 'Getting started', 'Install, first mod, dev loop'),
          ('02-language', 'The language', 'What the compiler accepts'),
          ('03-api-reference', 'API reference', 'Events, ModAPI, UI'),
          ('04-game-map', 'Map of the game', 'Architecture and classes'),
@@ -41,7 +42,7 @@ def icon(name):
     t = re.sub(r'<!--.*?-->|<metadata>.*?</metadata>', '', t, flags=re.S).replace(' xmlns:c2pa="http://c2pa.org/manifest"', '')
     t = re.sub(r'\s+', ' ', t).replace('class="lucide lucide-%s"' % name, 'class="lu"').replace('width="24" height="24"', '')
     return t.strip()
-PAGE_ICON = {'01-getting-started': 'rocket', '02-language': 'code-xml', '03-api-reference': 'braces', '04-game-map': 'map',
+PAGE_ICON = {'00-how-it-works': 'map', '01-getting-started': 'rocket', '02-language': 'code-xml', '03-api-reference': 'braces', '04-game-map': 'map',
              '05-data-formats': 'database', '06-cookbook': 'chef-hat', '07-as3-bridge': 'plug', '08-server-plugins': 'blocks', '09-content-without-code': 'database'}
 sections, nav = [], []
 for key, title, sub in PAGES:
